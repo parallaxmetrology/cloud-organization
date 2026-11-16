@@ -1,0 +1,44 @@
+{
+ "protocol": "VM: does the kernel see where two production cloud products (MODIS Aqua MYD06, VIIRS SNPP CLDPROP) disagree in place, on near-coincident pixels?",
+ "declared": "2026-10-31/11-01, before any statistic relating any kernel reading to any MODIS-VIIRS outcome. Known at declaration: entries 1-12 (SK2c: window-median kernel predicts image-vs-MODIS cancelling disagreement beyond cover, mainly generic coordinates, not glint); the draft DRAFT_PROTOCOL_VM.md; the 6-day pilot (data/pilot_vm); CMR timing survey (about 25% of days within 10 min); outcome-only pipeline checks of s44 (pass counts, cover levels, D_cancel_VM by dt bin) which use no kernel reading. Changes from the draft: blocks are 5 x 5 grid pixels (about 11 km; 1050 x 700 does not divide by 4); comparator B is the s11 conventional set (image statistics, 14 conventional organization metrics, region-season, day of year) as in SK1/SK2; coverage eroded by 10 pixels (footprints approximate); wind = ERA5 10 m speed at the Aqua pass (cached point files), not MERRA-2 850 hPa. Outcome-only checks seen before freezing (no kernel): passes entering, A 929 and B 1,065 over 10 years each (55 to 135 per year); D_cancel_VM block-weighted by dt bin rises with the gap (A: 0.024, 0.024, 0.033, 0.056, 0.076 for 0-5, 5-10, 10-20, 20-40, >40 min; B: 0.017, 0.015, 0.022, 0.044, 0.058), flat within 10 min, which supports the 10-min cut. Noise-outcome dry run (out/s46_vm_dry.json): reading NOT_FOUND_IN_TESTED_SCOPE; ridge point gains within +-0.001, boosting point gains up to 0.046 on noise.",
+ "units": "Aqua passes with an image and the frozen scene reading (n_windows >= 4), 2012-2021, VIIRS available (from 2012-03-01), near-coincident common fraction of the box >= 0.25.",
+ "samples": {
+  "A": "SFFG regions 1-3, 2012-2017 (data/scenes) and 2018-2021 (data/scenes_r1)",
+  "B": "new regions 4-6, 2012-2017 (data/scenes_n1) and 2018-2021 (data/scenes_n1_late, fetched and read by s42 with the same request and scene.read_scene)"
+ },
+ "masks": "GIBS Cloud_Top_Height_Day snapshots, 1050 x 700 on the image box: cloudy = opaque pixel (retrieved cloud-top height), MODIS_Aqua_ (2 km) and VIIRS_SNPP_ (1 km). s43.",
+ "timing": "CMR day granules (MYD06_L2, CLDPROP_L2_VIIRS_SNPP) within 3 h of the expected Aqua pass; footprint polygons rasterized to the grid; pixel time = granule start; pixels covered by two granules of one product with different times excluded; coverage of both products eroded by 10 pixels. Block = 5 x 5 pixels, counted when fully covered; dt = mean |t_M - t_V|. Near-coincident: dt <= 10 min. s44.",
+ "outcome": "D_cancel_VM = 2 * min(M_only, V_only) over near-coincident blocks, M_only = mean max(fM_block - fV_block, 0), V_only the reverse.",
+ "comparator_Cv": "B + fM, fV, fM*fV, fM(1-fM), fV(1-fV), near-coincident fraction, mean dt, Aqua glint-area fractions < 25 and < 40 deg (glint.py) over near-coincident blocks, ERA5 10 m wind speed at the Aqua pass (s45).",
+ "kernel": "29 window-median kernel coordinates (out/s09_subset.json); generic = k_tex_*, k_tonal_*, k_blob_*, k_edge_density (14); distinctive = the other 15.",
+ "tests": {
+  "VM1": "Gain on D_cancel_VM from the 29 kernel coordinates over Cv; samples A and B (primary).",
+  "VM2": "Gain from the 15 distinctive coordinates over Cv + the 14 generic (primary, the lens's own part).",
+  "VM3": "Transfer (primary): ridge fitted once on SK2c data (image-vs-MODIS D_cancel, Terra passes, SFFG 2007-2017, Cs + kernel); lift = kernel part of the fitted linear predictor (coefficient x standardised value, summed over kernel coordinates). Spearman of lift with the Cv ridge out-of-fold residual of D_cancel_VM; year-bootstrap 95% interval (2000); declared positive.",
+  "VM4": "Reported: D_cancel_VM block-weighted by dt bin (0-5, 5-10, 10-20, 20-40, > 40 min); VM1 point gain (ridge) on 20-40 min blocks."
+ },
+ "machinery": "Leave one year out; ridge and boosting (s11) co-primary; refit year bootstrap (ridge 500, boosting 200, folds = original year); a test passes if, for either model, the point gain > 0 and the 1.25th percentile > 0. Conditional permutation of the added block (ridge, 200) reported. Boosting point gains read only through bounds.",
+ "readings_declared_in_advance": {
+  "PRODUCT_DISAGREEMENT_SEEN (replicated)": "VM1 passes in A and B",
+  "PRODUCT_DISAGREEMENT_SEEN (one sample)": "VM1 passes in one",
+  "NOT_FOUND_IN_TESTED_SCOPE": "neither; operating window: the kernel sees where a simple threshold mask struggles, not where two production products disagree in place, at 11 km blocks within 10 min",
+  "suffixes": "'lens-specific' when VM2 passes in both samples; 'transfers' when VM3 is positive with interval above 0 in both"
+ },
+ "use_readout": "Per sample: share of the 10% of passes flagged by Cv and by Cv + kernel (ridge, out of fold) in the true top 10% of D_cancel_VM; D_cancel_VM by kernel-lift decile; contact sheet (sample B, 6 most and 6 least flagged, with the MODIS-only / VIIRS-only map).",
+ "seeds": "numpy default_rng(20261104) + fixed offsets",
+ "scripts": [
+  "scripts/s42_fetch_n1_late.py",
+  "scripts/s43_fetch_vm.py",
+  "scripts/s44_vm_outcome.py",
+  "scripts/s45_vm_wind.py",
+  "scripts/s46_vm.py",
+  "scripts/s36_seek.py (unchanged)"
+ ],
+ "outputs": [
+  "out/vm_outcome.csv",
+  "out/vm_wind.csv",
+  "out/features_vm.csv",
+  "out/s46_vm.json",
+  "out/writeup_fig/vm_contact.jpg"
+ ]
+}

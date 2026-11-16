@@ -1,0 +1,3 @@
+2026-11-15, after the run. The last two lines of PROTOCOL_EMB4_P2.sha256 (the DINOv3 weight files) are written with
+"~" for the home directory, which `shasum -c` does not expand, so a plain check reports them as unreadable. Checked
+with the home directory substituted: both OK. All other entries OK. The frozen file is left as written.

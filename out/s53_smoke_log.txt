@@ -1,0 +1,12 @@
+assembled {'n_pairs': 69, 'n_orig': {'rows': 4659, 'years': 11, 'block_missing_share': 0.884309937754883}, 'n_r1': {'rows': 3554, 'years': 8, 'block_missing_share': 0.8899831176139561}, 'n_n1': {'rows': 5978, 'years': 11, 'block_missing_share': 0.8885915021746403}} 14
+point AQ1_orig fixed penalty 10 {'ridge': -0.0047, 'hgb': 0.0017} 33
+point AQ4_orig fixed penalty 10 {'ridge': -0.0053, 'hgb': 0.0139} 53
+point AQ1_r1 fixed penalty 10 {'ridge': -0.0094, 'hgb': -0.0061} 67
+point AQ4_r1 fixed penalty 10 {'ridge': -0.0075, 'hgb': -0.0122} 79
+point AQ1_n1 fixed penalty 10 {'ridge': -0.0033, 'hgb': -0.0051} 101
+point AQ4_n1 fixed penalty 10 {'ridge': -0.0026, 'hgb': -0.0052} 123
+bootstrap done 280
+AQ2/3/use orig {'share_same_sign': 0.34782608695652173, 'pairs_tested': 69, 'null_mean': 0.5347826086956522, 'null_q99': 0.8620289855072463, 'passes': False} 302
+AQ2/3/use r1 {'share_same_sign': 0.6521739130434783, 'pairs_tested': 69, 'null_mean': 0.5217391304347826, 'null_q99': 0.8233333333333334, 'passes': False} 314
+AQ2/3/use n1 {'share_same_sign': 0.43478260869565216, 'pairs_tested': 69, 'null_mean': 0.5398550724637682, 'null_q99': 0.8205797101449275, 'passes': False} 336
+READING NOT_CONFIRMED_IN_TESTED_SCOPE 336

@@ -1,0 +1,6 @@
+assembled {'orig': {'rows': 9318, 'years': 11, 'regions': {'Region3': 3768, 'Region1': 3708, 'Region2': 1842}}, 'r1': {'rows': 7108, 'years': 8, 'regions': {'Region1': 2864, 'Region3': 2826, 'Region2': 1418}}, 'n1': {'rows': 11956, 'years': 11, 'regions': {'Region6': 4004, 'Region5': 3990, 'Region4': 3962}}} 2
+points orig {'SK1a': {'ridge': -0.0001, 'hgb': -0.0}, 'SK1b': {'ridge': 0.0052, 'hgb': -0.0011}} 27
+points r1 {'SK1a': {'ridge': -0.0, 'hgb': 0.0003}, 'SK1b': {'ridge': 0.0033, 'hgb': -0.0016}} 43
+points n1 {'SK1a': {'ridge': 0.0001, 'hgb': 0.0003}, 'SK1b': {'ridge': 0.0027, 'hgb': -0.0011}} 72
+bootstrap done 1534
+READING DIRECT_ONLY [] ['r1', 'n1'] 1696

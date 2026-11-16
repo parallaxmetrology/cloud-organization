@@ -1,0 +1,14 @@
+{
+ "high3_max": 0.1,
+ "ice_max": 0.05,
+ "note": "set 2026-11-03 from outcome-free distributions: about 40% of box-days per sample are shallow; NADIR = Terra box-mean view zenith at or below the sample median",
+ "orig": {
+  "vza_t_median": 39.20213189036852
+ },
+ "r1": {
+  "vza_t_median": 39.27486704666659
+ },
+ "n1": {
+  "vza_t_median": 39.775479677483645
+ }
+}

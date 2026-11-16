@@ -1,0 +1,15 @@
+{
+ "decode_gray_ms_per_scene": 13.3,
+ "CONV_ms_per_scene": 3433.5,
+ "K_ms_per_scene": 3863.1,
+ "E_tiles_prep_ms_per_scene": 87.8,
+ "E_mps_ms_per_scene": 98.9,
+ "E_cpu_ms_per_scene": 758.7,
+ "scenes": 100,
+ "E_cpu_scenes": 20,
+ "threads": 1,
+ "machine": "arm64 Apple M1 Max 32 GB",
+ "torch": "2.12.0.dev20260315",
+ "timm": "1.0.30",
+ "note": "E_tiles_prep includes RGB decode and resizing 24 tiles; decode_gray is the grey decode used by CONV and K"
+}

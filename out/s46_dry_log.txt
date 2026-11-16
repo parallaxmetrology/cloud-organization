@@ -1,0 +1,7 @@
+assembled {'n_A': {'rows': 929, 'years': 10, 'per_year': {2012: 55, 2013: 96, 2014: 105, 2015: 92, 2016: 93, 2017: 96, 2018: 102, 2019: 100, 2020: 91, 2021: 99}}, 'n_B': {'rows': 1065, 'years': 10, 'per_year': {2012: 85, 2013: 104, 2014: 133, 2015: 135, 2016: 115, 2017: 102, 2018: 97, 2019: 100, 2020: 95, 2021: 99}}} 3
+point VM1_A {'ridge': 0.0008, 'hgb': 0.028} 8
+point VM2_A {'ridge': 0.0008, 'hgb': 0.0464} 14
+point VM1_B {'ridge': -0.001, 'hgb': 0.0238} 20
+point VM2_B {'ridge': -0.0006, 'hgb': 0.0162} 26
+bootstrap done 56
+READING NOT_FOUND_IN_TESTED_SCOPE 57

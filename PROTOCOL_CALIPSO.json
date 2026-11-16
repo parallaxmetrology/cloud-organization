@@ -1,0 +1,44 @@
+{
+  "name": "CALIPSO: which measurement carries the persistent shared leftover?",
+  "frozen": "2026-11-02, before any CALIPSO cloud value was read (one granule opened for format only: variable names, shapes, profile count in Region4)",
+  "question": "Entries 16-29 found that about 40% of the leftover cancelling disagreement (image mask vs MODIS cloud fraction) is shared by the Terra and Aqua passes of a box and persists 1-3 days, and that it sits in fields of small scattered cumulus (s76). Using the CALIPSO lidar as a referee at Aqua time, does the shared part go with the image mask's error, MODIS's error, both, or neither?",
+  "sample": {
+    "boxes": "new regions n1 (Region4, Region5, Region6), 2007-2017, all box-days with s56 leftovers (out/s56_groups.csv, mode n1)",
+    "lidar": "CAL_LID_L2_333mMLay-Standard-V5-00 daytime granules (CMR, LARC_CLOUD) intersecting the box on the same UTC date as the Aqua image; CALIPSO trails Aqua by about 73 s in the A-Train over this period",
+    "inclusion": "box-day kept if at least 100 map pixels (2.2 km) on the track are valid: inside the MODIS common area mc (as in s67), Aqua glint angle >= 40 deg, and at least 3 lidar profiles in the pixel"
+  },
+  "definitions": {
+    "lidar_cloud_profile": "a 333 m profile is cloudy if any layer (index < Number_Layers_Found) has feature type cloud (Feature_Classification_Flags & 7 == 2) and CAD_Score >= 20; Day_Night_Flag == 0 only",
+    "L": "lidar cloud fraction of a map pixel = share of its profiles that are cloudy",
+    "I": "image cloud mask (scene.cloud_mask, threshold 30, stored background) block-averaged to the 700 x 1050 map grid, Aqua image",
+    "M": "MODIS Aqua cloud fraction on the map grid (data/modis_cf, decode as in s34)",
+    "E_I": "mean |I - L| over valid track pixels",
+    "E_M": "mean |M - L| over valid track pixels",
+    "FP_pixels": "track pixels with I - M >= 0.5 (image cloud, MODIS clear)",
+    "FN_pixels": "track pixels with M - I >= 0.5 (MODIS cloud, image clear)",
+    "shared_proxy": "resid (the TERRA-pass leftover from s56): it is about 3 h before the lidar, so its association with Aqua-time quantities reflects only what the two passes share"
+  },
+  "primary": {
+    "statistics": "rho_I = Spearman(resid_t, E_I), rho_M = Spearman(resid_t, E_M), and diff = rho_M - rho_I; partial versions with ranks residualised on track-mean L, I and M",
+    "interval": "year-block bootstrap, 2000 draws, seed 20261102; 95% percentile interval",
+    "readings": {
+      "MODIS_SIDE": "partial rho_M > 0 with lower bound > 0, and partial diff lower bound > 0",
+      "IMAGE_SIDE": "partial rho_I > 0 with lower bound > 0, and partial diff upper bound < 0",
+      "BOTH": "partial rho_M and rho_I both have lower bound > 0 and partial diff interval includes 0",
+      "NEITHER": "otherwise"
+    }
+  },
+  "secondary": [
+    "same statistics with the Aqua leftover resid_a",
+    "mean L in FP_pixels and in FN_pixels, overall and for s56 groups high vs low (who the lidar sides with inside the disagreement)",
+    "low-cloud-only lidar definition (all cloudy layers with top < 4 km and no higher cloud layer in the profile)",
+    "CAD_Score >= 70 instead of 20",
+    "by region (partial solves: each region read on its own)"
+  ],
+  "caveats_declared": [
+    "the lidar samples a line, not the pixel area: L is noisy per pixel; aggregation over the track is the unit",
+    "the lidar detects thin cloud and haze edges that neither passive measurement is designed to see; a 'both wrong' reading can reflect definitional differences",
+    "glint exclusion removes near-nadir track sections in some seasons"
+  ],
+  "status": "exploratory follow-up with a frozen reading; result recorded whichever way it falls"
+}

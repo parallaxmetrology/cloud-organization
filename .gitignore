@@ -1,0 +1,16 @@
+# Credentials: never commit.
+secrets/
+*.netrc
+# Inputs are re-created by the fetch scripts (about 73 GB).
+data/
+# Environments, model weights and local caches
+.venv/
+env_convml/
+weights/
+__pycache__/
+.DS_Store
+# Large derived tables and embeddings (not in this repository; see README)
+out/*.csv
+out/*.npz
+out/*/
+further-embeddings/out/*.npz

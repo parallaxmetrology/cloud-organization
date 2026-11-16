@@ -1,0 +1,18 @@
+images 2193
+fetch 0 {'ok': 1} 17:34
+fetch 500 {'ok': 501} 17:38
+fetch 1000 {'ok': 1001} 17:41
+fetch 1500 {'ok': 1501} 17:45
+fetch 2000 {'ok': 2001} 17:48
+fetched {'ok': 2193}
+to extract 2193
+extract 0 17:50
+extract 250 17:55
+extract 500 18:00
+extract 750 18:05
+extract 1000 18:10
+extract 1250 18:14
+extract 1500 18:18
+extract 1750 18:22
+extract 2000 18:27
+done; features 2193 of 2193

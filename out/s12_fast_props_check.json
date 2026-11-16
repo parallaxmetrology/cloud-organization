@@ -1,0 +1,21 @@
+{
+ "windows": 48,
+ "t_ref": 39.1,
+ "t_fast": 16.3,
+ "max_rel_diff": {
+  "cf_w": 0.0,
+  "iorg": 0.0,
+  "scai": 0.0,
+  "cop": 0.0,
+  "open_sky": 0.0,
+  "num_obj": 0.0,
+  "mean_len": 0.0,
+  "max_len": 0.0,
+  "mean_ecc": 1.399165428872653e-13,
+  "orientation": 0.0,
+  "fractal_dim": 0.0,
+  "spec_slope": 0.0,
+  "spec_len_median": 0.0,
+  "spec_aniso": 0.0
+ }
+}

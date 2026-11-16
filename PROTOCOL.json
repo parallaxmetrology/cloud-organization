@@ -1,0 +1,51 @@
+{
+  "protocol": "cloud-organization/declared-test-1",
+  "declared": "2026-10-29",
+  "status_at_declaration": "No kernel or comparator reading has been related to any outcome. The P2 outcome (box IoU) distribution and its Terra/Aqua repeatability were seen in the feasibility pass (labels only). The P1 outcome has not been computed.",
+  "claim_track": "empirical (P2) and scientific measurement / prediction (P1), split per qualification v3",
+  "questions": {
+    "P1_primary": "Does the morning (Terra, ~10:30 local) scene's arrangement, read by the frozen kernel subset, add held-out information about the change in cloud cover by the afternoon (Aqua, ~13:30) pass, beyond current cover, brightness distribution, viewing geometry, region-season, day of year and the expert organization metrics?",
+    "P2_secondary": "Does the scene's arrangement add held-out information about how much trained labelers disagree (pairwise box IoU) beyond the same image-only comparator and the number of labelers?"
+  },
+  "data": {
+    "images": "labelers' 2100x1400 JPEGs from the Zooniverse CDN for all 9,744 labelled scenes (subjects file sha256 in data/labels/SHA256SUMS)",
+    "P1_units": "day-region pairs with both Terra and Aqua scenes (4,757 available)",
+    "P2_units": "scenes with >= 3 classifications (6,976)",
+    "exclusions": ["scenes with fewer than 4 valid windows", "P1 pairs with common valid area below 50% of the tile"]
+  },
+  "representation": {
+    "module": "scripts/scene.py (sha256 recorded in PROTOCOL.sha256)",
+    "window": 256, "max_windows": 16, "aggregate": "median over windows",
+    "kernel": "stk-measurement-repair/1.0.0 measure(), hashes a106e5d3..., a562b1c7..., 4e45f673...",
+    "cloud_mask": "local excess over 10th-percentile background > 30 grey levels (scene.cloud_mask)",
+    "note": "cloudmetrics 0.3.0 used with np.trapz aliased to np.trapezoid (NumPy 2.4 rename)"
+  },
+  "kernel_subset_rule": "Computed from images only, before outcomes: keep kernel coordinates whose median |change|/SD on the 12 control tiles is < 0.5 for each of jpeg_q40, worldview and grid_shift, with SD taken over all Terra base scenes of the study set; drop coordinates with > 5% missing or zero variance. Blur and resize are not stability criteria: they remove the ~1 km cumulus signal by construction.",
+  "comparators": {
+    "A_conventional": ["cf_tile", "g_mean", "g_sd", "g_p10", "g_p25", "g_p50", "g_p75", "g_p90", "cloud_bright", "gap_frac", "gap_x", "region_season one-hot", "sin/cos day of year"],
+    "B_primary": "A + expert organization metrics (cloudmetrics): cf_w, iorg, scai, cop, open_sky, num_obj, mean_len, max_len, mean_ecc, orientation, fractal_dim, spec_slope, spec_aniso, spec_len_median",
+    "P1_extra": ["Terra cloud fraction on pixels valid in both tiles", "Aqua gap_frac", "Aqua gap_x"],
+    "P2_extra": ["n_classifications"],
+    "P2_secondary_comparator": "B + labelled pattern area shares (uses the labels; strictness check only)"
+  },
+  "outcomes": {
+    "P1": "dCF = cloud fraction (scene.cloud_mask) of Aqua minus Terra, over pixels valid in both tiles",
+    "P1_secondary": "change in mean grey level over pixels valid in both tiles",
+    "P2": "iou_mean from out/scene_disagreement.csv"
+  },
+  "model": {
+    "primary": "median imputation + standardisation + RidgeCV(alphas=logspace(-3,4,30)), all fitted inside training folds",
+    "secondary": "HistGradientBoostingRegressor(random_state=0), defaults"
+  },
+  "validation": "leave-one-year-out (11 folds, 2007-2017); all scenes of a year in one fold",
+  "primary_metric": "pooled out-of-fold R2; contribution dR2 = R2(B + kernel subset) - R2(B)",
+  "uncertainty": "bootstrap over year-folds (2,000 resamples of the 11 years) of pooled dR2 from saved out-of-fold predictions; 95% interval",
+  "decision_rule": {
+    "SCOPED_CONTRIBUTION_DEMONSTRATED": "ridge dR2 >= 0.02 and 95% lower bound > 0",
+    "DETECTABLE_BELOW_WORTHWHILE": "95% lower bound > 0 but dR2 < 0.02",
+    "NOT_SUPPORTED_IN_TESTED_SCOPE": "otherwise"
+  },
+  "null_check": "200 within-fold permutations of the kernel block across units; report where the real dR2 falls",
+  "also_reported": ["R2 of A, B, kernel alone, A + kernel", "per region-season dR2 (descriptive only)", "secondary model and secondary outcomes (cannot rescue a failed primary)"],
+  "reopening": "A null here applies to this representation, window size, mask and outcome; reopen only with a materially different representation or independent data, not by re-tuning on these scenes."
+}

@@ -1,0 +1,69 @@
+{
+ "name": "EMB4 part 1: a cloud-trained embedding (convml-tt, Denby 2020) against the metrics and against the general-purpose embedding",
+ "date": "2026-11-15",
+ "status": "frozen before the run; hashes in PROTOCOL_EMB4_P1.sha256",
+ "source_draft": "DRAFT_PROTOCOL_EMB4.md revision 2 (snapshot DRAFT_PROTOCOL_EMB4_rev2_snapshot.md, hashes in DRAFT_PROTOCOL_EMB4_rev2.sha256, taken 2026-11-15T14:19:42Z before any part was run). This file freezes the convml-tt half of that draft without change to rows, model, readings or rules.",
+ "split": {
+  "declared": "2026-11-15, by Russell's agreement, after the rev-2 draft was hashed and before any new embedding was related to an outcome",
+  "reason": "the convml-tt embeddings were complete and the DINOv3 embeddings were still being computed",
+  "part_1": "every quantity of the draft with no DINOv3 block: readings R16 to R19 and the unread quantities listed below",
+  "part_2": "every quantity with a DINOv3 block (E4, E5): readings R20 to R23; to be frozen as PROTOCOL_EMB4_P2.json when those embeddings are complete",
+  "consequence": "part 2 will be frozen with part 1's results known. Its arms, readings and rules are fixed by the hashed rev-2 draft; any departure from that draft in part 2 is a declared amendment.",
+  "rows": "both parts use the same rows. The row restriction of the draft names all four new arms; E3b, E4 and E5 share one tiling and one validity rule, so the restriction by E3 and E3b equals the restriction by all four. Part 2's script asserts this."
+ },
+ "motivation": "The paper draft's limitations state that satellite-pretrained models were not tested. Denby (2020), cited in the paper, trained an embedding on GOES-16 cloud imagery to describe cloud organization. Part 1 asks whether it predicts afternoon cloud-fraction change beyond the 13 organization metrics, and whether the general-purpose embedding (DINOv2) and it each add beyond the other.",
+ "prior_exposure": {
+  "known": "all results of entries 33 and 37 to 40 on these rows (sample A: DINOv2 beyond CONV +0.069; beyond all controls +0.020)",
+  "not_known": "no E3 or E3b value has been related to the outcome or to any other block",
+  "outcome_free_checks_done": "embedding file checks (shapes, valid-tile counts, missing values); scripts/s110_neighbour_check.py on E3 and E3b, sample A (variance shares, region and season of nearest scenes, picture of nearest scenes). These read no outcome and no other block."
+ },
+ "model_E3": {
+  "name": "convml-tt fixednorm-stage-2",
+  "source": "Zenodo 10.5281/zenodo.23045532, CC-BY-4.0, described there as the model of Denby (2020)",
+  "weights_sha256": "4c8b53adf426b596b0beed86bdbd8045d6a5d9fac21e498f8bee0f416f162b84",
+  "loaded_with": "convml-tt 0.14.3; output dimension 100; 11,755,684 parameters. Denby (2020) names ResNet-34; the parameter count of the published file is closer to a ResNet-18 backbone. Recorded as found.",
+  "training_data": "256 x 256 pixel tiles of 200 km, satpy RGB composites of GOES-16 channels 1 to 3, tropical Atlantic 60 W to 30 W and 10 N to 30 N, 1 November 2018 to 31 January 2019, 10,000 triplets",
+  "input_here": "256 x 256, ImageNet normalisation",
+  "differences_from_these_scenes": "GOES-16 composite versus MODIS corrected-reflectance true colour; geostationary versus polar-orbiting view; region 1 lies almost entirely inside the training domain, the other five regions do not; the training period falls inside sample B's years"
+ },
+ "data": {
+  "scenes": "Terra scenes of the original data/scenes, data/scenes_r1, data/scenes_n1, read in place",
+  "E3": "convml-tt on T180: 11 x 7 grid of 180-pixel tiles (about 200 km, the training scale), offsets 60 and 70 pixels, resized to 256; tile median over valid tiles; out/emb3_{orig,r1,n1}.npz",
+  "E3b": "convml-tt on T350: the 6 x 4 grid of 350-pixel tiles E and E2 were read on, resized to 256; out/emb3b_{orig,r1,n1}.npz",
+  "tile_validity": "fewer than 10% near-black pixels (max channel < 8), as s81_embed.py",
+  "reduction": "29 principal components per arm, fitted without the outcome on the Terra scenes of sample A with enough valid tiles",
+  "unchanged_blocks": "E, C0, CONV, CONVM, GEOM, SPL (amendment A1 knots), MP3, HIGH, built by the original s105_emb3_test.build() imported in place"
+ },
+ "rows": "P1 rows of entries 38 and 39 (A = orig 4,659; B = r1 3,554; C = n1 5,978), restricted to scenes with at least 13 of 77 valid T180 tiles and at least 4 of 24 valid T350 tiles. Counts before and after are reported.",
+ "model": "ridge (RidgeCV over logspace(-3, 4, 30), median imputation, standard scaling within training folds), leave one calendar year out, each sample separately, using the original s36_seek.ridge, _oof and _r2; refit year-block bootstrap, 500 draws, seed 20261115. BOUNDED = point estimate > 0 and 2.5% bootstrap quantile > 0.",
+ "tests_and_readings": {
+  "ALL": "C0 + CONV + CONVM + GEOM + SPL + MP3 + HIGH, as entry 39",
+  "rule": "the first name if bounded in at least 2 of 3 samples, else the second",
+  "R16_DOMAIN_MODEL": ["g_E3_over_CONV", "DOMAIN_MODEL_BEYOND_METRICS", "DOMAIN_MODEL_NOT_BEYOND_METRICS"],
+  "R17_GENERAL_BEYOND_DOMAIN (primary)": ["g_E_over_CONV_E3", "GENERAL_ADDS_BEYOND_DOMAIN", "GENERAL_NOT_BEYOND_DOMAIN"],
+  "R18_DOMAIN_BEYOND_GENERAL": ["g_E3_over_CONV_E", "DOMAIN_ADDS_BEYOND_GENERAL", "DOMAIN_NOT_BEYOND_GENERAL"],
+  "R19_DOMAIN_ALL": ["g_E3_over_ALL", "DOMAIN_SURVIVES_ALL_CONTROLS", "DOMAIN_NOT_BEYOND_ALL_CONTROLS"],
+  "combination_R16_R17_R18": [
+   ["beyond", "not beyond", "adds", "The cloud-trained embedding carries what the general one carries, and more"],
+   ["beyond", "adds", "adds", "Each carries prediction the other lacks"],
+   ["beyond", "adds", "not beyond", "The general embedding carries what the cloud-trained one carries, and more"],
+   ["not beyond", "adds", "not beyond", "The cloud-trained embedding does not predict the outcome beyond the metrics; the general one does"],
+   ["beyond", "not beyond", "not beyond", "The two are interchangeable at this reduction"],
+   ["not beyond", "not beyond", "any", "Conflicts with entries 38 and 39 on the restricted rows; checked as a pipeline or row-restriction fault before any reading is reported"]
+  ],
+  "other_combinations": "reported as found, reading by reading, with no summary description"
+ },
+ "secondary_reported_not_tested": "g_E_over_CONV and g_E_over_ALL on the restricted rows (replication of entries 38 and 39); g_E3_over_C0; g_E3_over_CONVM; g_E3b_over_CONV, g_E_over_CONV_E3b, g_E3b_over_CONV_E; g_E_over_ALL_E3, g_E3_over_ALL_E; g_E and g_E3 beyond CONV within SHALLOW and within DEEP (entry 39 thresholds, unchanged); E3 and E3b with all 100 dimensions beyond CONV (point only)",
+ "interpretation_limits_written_in_advance": [
+  "29 components are taken from embeddings of 100 (E3) and 384 (E) dimensions; the all-dimension points are there for that reason.",
+  "A convml-tt result below the general embedding does not separate 'cloud-specific training carries less' from 'a model trained on one region, one season and another sensor's composite transfers poorly'. The paper states both."
+ ],
+ "dry_run": "outcomes replaced by standard-normal noise, 12 draws (s109_emb4_test.py p1 dry); log out/s109_log_p1_dry.txt and out/s109_emb4_p1_dry.json kept. Any non-null reading is a pipeline fault to fix before freezing.",
+ "scripts": {
+  "scripts/emb_common.py": "tilings, validity rule, aggregation",
+  "scripts/s107_embed_convml.py": "E3 and E3b; env_convml (Python 3.12.11, torch 2.5.1, numpy 1.26.4, pytorch-lightning 1.9.5, convml-tt 0.14.3)",
+  "scripts/s109_emb4_test.py": "the test, run as 'p1 run' with the original project's Python; imports the original s105_emb3_test and s36_seek in place with bytecode writing off; writes only to this folder's out/",
+  "scripts/s110_neighbour_check.py": "outcome-free check, not part of the test"
+ },
+ "original_project": "read in place at /Volumes/Temp_flex/cloud-organization and not modified. ORIGINAL_INPUTS.sha256 lists the SHA-256 of every csv, npz, json and py file at the top level of its out/ and scripts/ (422 files). A checksum over modification time, size and path of every file in its out/ and scripts/ (out/ORIG_state_before.txt) matched at freezing and is taken again after the run."
+}

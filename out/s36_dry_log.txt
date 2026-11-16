@@ -1,0 +1,6 @@
+assembled {'orig': {'rows': 9318, 'years': 11, 'regions': {'Region3': 3768, 'Region1': 3708, 'Region2': 1842}}, 'r1': {'rows': 7108, 'years': 8, 'regions': {'Region1': 2864, 'Region3': 2826, 'Region2': 1418}}, 'n1': {'rows': 11956, 'years': 11, 'regions': {'Region6': 4004, 'Region5': 3990, 'Region4': 3962}}} 2
+points orig {'SK1a': {'ridge': 0.0, 'hgb': -0.0026}, 'SK1b': {'ridge': -0.0006, 'hgb': -0.0116}} 21
+points r1 {'SK1a': {'ridge': -0.0001, 'hgb': 0.0048}, 'SK1b': {'ridge': -0.0001, 'hgb': 0.0097}} 34
+points n1 {'SK1a': {'ridge': -0.0001, 'hgb': 0.0019}, 'SK1b': {'ridge': 0.0002, 'hgb': -0.0001}} 45
+bootstrap done 112
+READING DIFFERENT_AMBIGUITIES [] [] 149

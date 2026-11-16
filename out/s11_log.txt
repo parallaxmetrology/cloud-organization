@@ -1,0 +1,191 @@
+P1 {
+ "n": 4663,
+ "years": 11,
+ "R2_A": 0.3289625574716234,
+ "R2_B": 0.3691801755051134,
+ "R2_kernel": 0.2865376094331459,
+ "R2_A+kernel": 0.4286182632699509,
+ "R2_B+kernel": 0.44102448477589595,
+ "dR2_ridge": 0.07184430927078256,
+ "dR2_ridge_ci95": [
+  0.026841868998496395,
+  0.12235279315226594
+ ],
+ "dR2_A+kernel_vs_B": 0.0594380877648375,
+ "decision": "SCOPED_CONTRIBUTION_DEMONSTRATED",
+ "null_dR2_q95": -0.0024076396203002574,
+ "null_dR2_mean": -0.006064242517128872,
+ "real_above_null_frac": 1.0,
+ "HGB_R2_B": 0.4620655269095506,
+ "HGB_R2_B+kernel": 0.4870098391344644,
+ "HGB_dR2": 0.02494431222491378,
+ "HGB_dR2_ci95": [
+  0.001637497585071357,
+  0.04896258464941057
+ ]
+}
+{
+ "kernel_subset": [
+  "k_r_v",
+  "k_mu",
+  "k_rho_r",
+  "k_theta",
+  "k_g2_void",
+  "k_g2_nvoids",
+  "k_g2_AR",
+  "k_g2_cut",
+  "k_g4_oent",
+  "k_g4_slope",
+  "k_tex_entropy_fine",
+  "k_tex_homogeneity_fine",
+  "k_tex_energy_fine",
+  "k_tex_contrast_coarse",
+  "k_tex_entropy_coarse",
+  "k_tex_homogeneity_coarse",
+  "k_tex_energy_coarse",
+  "k_blob_count",
+  "k_blob_density",
+  "k_blob_size_mean",
+  "k_island_spread",
+  "k_drain_confidence",
+  "k_edge_density",
+  "k_nils",
+  "k_gap_theta",
+  "k_tonal_shadow",
+  "k_tonal_mid",
+  "k_tonal_high",
+  "k_g1_centroid_path_length"
+ ],
+ "P1_dCF": {
+  "n": 4663,
+  "years": 11,
+  "R2_A": 0.3289625574716234,
+  "R2_B": 0.3691801755051134,
+  "R2_kernel": 0.2865376094331459,
+  "R2_A+kernel": 0.4286182632699509,
+  "R2_B+kernel": 0.44102448477589595,
+  "dR2_ridge": 0.07184430927078256,
+  "dR2_ridge_ci95": [
+   0.026841868998496395,
+   0.12235279315226594
+  ],
+  "dR2_A+kernel_vs_B": 0.0594380877648375,
+  "decision": "SCOPED_CONTRIBUTION_DEMONSTRATED",
+  "null_dR2_q95": -0.0024076396203002574,
+  "null_dR2_mean": -0.006064242517128872,
+  "real_above_null_frac": 1.0,
+  "HGB_R2_B": 0.4620655269095506,
+  "HGB_R2_B+kernel": 0.4870098391344644,
+  "HGB_dR2": 0.02494431222491378,
+  "HGB_dR2_ci95": [
+   0.001637497585071357,
+   0.04896258464941057
+  ],
+  "dR2_by_region_season": {
+   "Region1_DJF": 0.0664,
+   "Region1_MAM": 0.0605,
+   "Region2_DJF": 0.092,
+   "Region3_DJF": 0.1648,
+   "Region3_SON": 0.0003
+  }
+ },
+ "P1_dGrey_secondary": {
+  "n": 4663,
+  "years": 11,
+  "R2_A": 0.16504185928357862,
+  "R2_B": 0.20852848234888843,
+  "R2_kernel": 0.10744229628098045,
+  "R2_A+kernel": 0.21354754384162922,
+  "R2_B+kernel": 0.2258648338763216,
+  "dR2_ridge": 0.01733635152743318,
+  "dR2_ridge_ci95": [
+   0.00048644130560667484,
+   0.03848746320260863
+  ],
+  "dR2_A+kernel_vs_B": 0.005019061492740784,
+  "decision": "DETECTABLE_BELOW_WORTHWHILE",
+  "null_dR2_q95": 0.0011087226340675655,
+  "null_dR2_mean": -0.0038130531449472004,
+  "real_above_null_frac": 1.0,
+  "HGB_R2_B": 0.3859475651745181,
+  "HGB_R2_B+kernel": 0.40913566946404545,
+  "HGB_dR2": 0.023188104289527334,
+  "HGB_dR2_ci95": [
+   0.004952413166606553,
+   0.04071952457147194
+  ],
+  "dR2_by_region_season": {
+   "Region1_DJF": -0.1168,
+   "Region1_MAM": 0.1148,
+   "Region2_DJF": 0.1036,
+   "Region3_DJF": 0.15,
+   "Region3_SON": -0.0571
+  }
+ },
+ "P2_iou": {
+  "n": 6784,
+  "years": 11,
+  "R2_A": 0.023124166206592967,
+  "R2_B": 0.05368828318591512,
+  "R2_kernel": 0.031083232311347242,
+  "R2_A+kernel": 0.04596351112192332,
+  "R2_B+kernel": 0.06087121679636642,
+  "dR2_ridge": 0.007182933610451303,
+  "dR2_ridge_ci95": [
+   -0.000432333003735491,
+   0.015336545734700375
+  ],
+  "dR2_A+kernel_vs_B": -0.007724772063991803,
+  "decision": "NOT_SUPPORTED_IN_TESTED_SCOPE",
+  "null_dR2_q95": -0.0025079397826127726,
+  "null_dR2_mean": -0.005407817130842174,
+  "real_above_null_frac": 1.0,
+  "HGB_R2_B": 0.03315515853387563,
+  "HGB_R2_B+kernel": 0.06477043098325896,
+  "HGB_dR2": 0.031615272449383336,
+  "HGB_dR2_ci95": [
+   0.010661884826302174,
+   0.051755872566394766
+  ],
+  "dR2_by_region_season": {
+   "Region1_DJF": -0.0055,
+   "Region1_MAM": 0.0133,
+   "Region2_DJF": 0.0141,
+   "Region3_DJF": 0.0016,
+   "Region3_SON": 0.0168
+  }
+ },
+ "P2_iou_with_shares": {
+  "n": 6784,
+  "years": 11,
+  "R2_A": 0.04137629421593303,
+  "R2_B": 0.06549248571174549,
+  "R2_kernel": 0.031083232311347242,
+  "R2_A+kernel": 0.06358491487128981,
+  "R2_B+kernel": 0.07456285987074085,
+  "dR2_ridge": 0.009070374158995365,
+  "dR2_ridge_ci95": [
+   0.002168178575195101,
+   0.016230171498386
+  ],
+  "dR2_A+kernel_vs_B": -0.0019075708404556746,
+  "decision": "DETECTABLE_BELOW_WORTHWHILE",
+  "null_dR2_q95": -0.0026218263506232694,
+  "null_dR2_mean": -0.004118349805356125,
+  "real_above_null_frac": 1.0,
+  "HGB_R2_B": 0.19970881686146058,
+  "HGB_R2_B+kernel": 0.2208821642357801,
+  "HGB_dR2": 0.02117334737431953,
+  "HGB_dR2_ci95": [
+   0.010323821385545745,
+   0.033443203337053966
+  ],
+  "dR2_by_region_season": {
+   "Region1_DJF": 0.001,
+   "Region1_MAM": 0.0173,
+   "Region2_DJF": 0.0137,
+   "Region3_DJF": 0.0032,
+   "Region3_SON": 0.0136
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "protocol": "AU1 bounded audit of the MODIS cloud-change gain (external review, lab book entry 10)",
+ "declared": "2026-10-31, before any audit statistic was computed. Only a timing run on a random outcome was made (scratchpad/timing.py). Existing results (MET1 orig/r1, N1) are known; the audit asks whether they survive stricter procedures, with readings fixed here.",
+ "samples": {
+  "orig": "SFFG regions 2007-2017, the MET1 sample (n 4,659)",
+  "r1": "SFFG regions, untouched years 2003-2006 + 2018-2021, the MET1 sample (n 3,554)",
+  "n1": "new regions R4-R6 2007-2017, the N1 sample (n 5,978)"
+ },
+ "outcome": "dCFm (MODIS cloud change, as M1/MET1/N1)",
+ "comparator_C": "B + P1x + Mc + W + MET, exactly as MET1/N1 (Mc includes cfm_terra_common: MODIS morning cloud fraction on the outcome's own pixels)",
+ "kernel_K": "the 29 frozen coordinates (out/s09_subset.json)",
+ "machinery_unchanged": "s11 oof (leave-one-year-out), ridge = impute + scale + RidgeCV(logspace(-3,4,30)), hgb = impute + HistGradientBoosting(random_state=0), r2 pooled over held-out predictions",
+ "tests": {
+  "AU1_conditional_permutation": "For each sample: regress K on C (impute + scale + RidgeCV, full sample, no outcome used) to get fitted F and residuals E. Null draw: permute the rows of E within year (jointly across coordinates), K* = F + E*. dR2* = R2(C + K*) - R2(C) by LOYO. Ridge 500 draws; HGB 100 draws. p = (1 + #{dR2* >= dR2}) / (1 + draws). Preserves the linear relation of K to C; nonlinear dependence of K on C is not preserved (stated limitation).",
+  "AU2_refit_bootstrap": "Resample years with replacement (same number of years); on each resample rerun LOYO with folds = original year (duplicated years held out together), refitting both models; dR2 on the resample. 95% percentile interval. Ridge 1,000 draws; HGB 200 draws.",
+  "AU2_cluster_t": "From the original out-of-fold predictions: per-year contribution c_t = (SSE_C,t - SSE_CK,t) / SST, dR2 = sum c_t; interval = G * mean(c) +- t(0.975, G-1) * G * sd(c) / sqrt(G). Also the number of years with c_t > 0. Ridge and HGB.",
+  "AU2a_yearblocked_tuning": "Ridge with the penalty chosen by inner leave-one-year-out over the same 30-value grid (instead of generalized CV): dR2 and its AU2_cluster_t interval.",
+  "AU3_nonlinear_morning": "C_nl = C + cubic B-spline bases (SplineTransformer, 5 knots at quantiles of the full sample, no outcome used) of cfm_terra_common and of cf_terra_common, + the product cfm_terra_common * cf_terra_common. Declared machinery run(): ridge with year bootstrap, HGB, 50 within-year permutations (diagnostic).",
+  "AU4_attribution": "Gen = kernel coordinates k_tex_* (7), k_tonal_* (3), k_blob_* (3), k_edge_density: generic texture, tonal, object and edge descriptors (14). Dist = the remaining 15. AU4a: Dist over C + Gen. AU4b: Gen over C + Dist. AU4c: Gen over C; Dist over C. Declared machinery run(), ridge + HGB, 50 permutations."
+ },
+ "readings_declared_in_advance": {
+  "per_sample_ridge": "SURVIVES_AUDIT if AU1 ridge p < 0.05 AND AU2 ridge refit lower bound > 0 AND AU3 ridge lower bound > 0. Otherwise NARROWED, naming which part fails; reported as an operating window.",
+  "n1_boosting": "SURVIVES_UNDER_BOOSTING if AU1 HGB p < 0.05 AND AU2 HGB refit lower bound > 0 AND AU3 HGB lower bound > 0 (n1 only; orig and r1 HGB reported descriptively since their boosting gains already include zero).",
+  "attribution": "DISTINCTIVE_BEYOND_GENERIC if AU4a ridge lower bound > 0 (per sample); GENERIC_CARRIES_IT if AU4a lower bound <= 0 and AU4b lower bound > 0; SHARED if neither. HGB reported alongside.",
+  "AU2_cluster_t and AU2a": "reported; not part of the decision"
+ },
+ "seeds": "numpy default_rng(20261031) for permutations and resamples, separate streams per test via fixed offsets",
+ "scripts": ["scripts/s35_audit.py"]
+}

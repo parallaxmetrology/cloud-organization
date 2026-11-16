@@ -1,0 +1,112 @@
+{
+ "per_run": {
+  "high n1 Region4 20130504|False": {
+   "wind": 6.343,
+   "fp": 0.04,
+   "fp_g40_share": 0.387,
+   "area_g40": 0.407
+  },
+  "high n1 Region4 20130504|True": {
+   "wind": 4.727,
+   "fp": 0.051,
+   "fp_g40_share": 0.524,
+   "area_g40": 0.374
+  },
+  "high n1 Region5 20161024|False": {
+   "wind": 6.714,
+   "fp": 0.023,
+   "fp_g40_share": 0.323,
+   "area_g40": 0.391
+  },
+  "high n1 Region5 20161024|True": {
+   "wind": 4.586,
+   "fp": 0.051,
+   "fp_g40_share": 0.718,
+   "area_g40": 0.473
+  },
+  "high n1 Region6 20131114|False": {
+   "wind": 6.684,
+   "fp": 0.029,
+   "fp_g40_share": 0.461,
+   "area_g40": 0.45
+  },
+  "high n1 Region6 20131114|True": {
+   "wind": 6.165,
+   "fp": 0.055,
+   "fp_g40_share": 0.561,
+   "area_g40": 0.432
+  },
+  "high r1 Region1 20030430|False": {
+   "wind": 7.724,
+   "fp": 0.021,
+   "fp_g40_share": 0.382,
+   "area_g40": 0.392
+  },
+  "high r1 Region1 20030430|True": {
+   "wind": 7.609,
+   "fp": 0.026,
+   "fp_g40_share": 0.479,
+   "area_g40": 0.385
+  },
+  "high r1 Region2 20040126|False": {
+   "wind": 7.815,
+   "fp": 0.038,
+   "fp_g40_share": 0.195,
+   "area_g40": 0.23
+  },
+  "high r1 Region2 20040126|True": {
+   "wind": 7.198,
+   "fp": 0.05,
+   "fp_g40_share": 0.24,
+   "area_g40": 0.261
+  },
+  "high r1 Region3 20190220|False": {
+   "wind": 5.68,
+   "fp": 0.064,
+   "fp_g40_share": 0.593,
+   "area_g40": 0.504
+  },
+  "high r1 Region3 20190220|True": {
+   "wind": 5.535,
+   "fp": 0.072,
+   "fp_g40_share": 0.613,
+   "area_g40": 0.489
+  },
+  "low n1 Region5 20090919|False": {
+   "wind": 6.643,
+   "fp": 0.038,
+   "fp_g40_share": 0.404,
+   "area_g40": 0.386
+  },
+  "low n1 Region5 20090919|True": {
+   "wind": 4.754,
+   "fp": 0.031,
+   "fp_g40_share": 0.37,
+   "area_g40": 0.384
+  },
+  "low r1 Region1 20210312|False": {
+   "wind": 7.484,
+   "fp": 0.029,
+   "fp_g40_share": 0.302,
+   "area_g40": 0.351
+  },
+  "low r1 Region1 20210312|True": {
+   "wind": 5.595,
+   "fp": 0.031,
+   "fp_g40_share": 0.317,
+   "area_g40": 0.347
+  }
+ },
+ "high_runs_observed": {
+  "n1": 74,
+  "r1": 45
+ },
+ "high_runs_shuffled_mean": {
+  "r1": 10.43,
+  "n1": 17.095
+ },
+ "high_runs_shuffled_q99": {
+  "r1": 18.0,
+  "n1": 25.0
+ }
+}

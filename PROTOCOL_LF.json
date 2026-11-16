@@ -1,0 +1,32 @@
+{
+  "name": "LF: does the kernel flag scenes where both passive cloud measurements depart from the lidar?",
+  "frozen": "2026-11-02, after a noise-outcome dry run (out/s80_lf_dry.json) and before any statistic relating a kernel coordinate to lidar error",
+  "declared_exposure": "Known at declaration: entries 1-31. Entry 31 computed the lidar track errors E_I and E_M for these box-days and their rank relation to the Terra leftover, and group means by s56 high/low; no relation between any kernel coordinate (or the AQ1 block) and E_I, E_M or any lidar quantity has been computed. The 29 coordinates and the AQ1 block were fixed on earlier, different outcomes.",
+  "question": "Entry 31 found the persistent shared leftover goes with both the image mask's and MODIS's departure from the CALIPSO lidar. If the kernel, read on the Aqua image alone, predicts that departure beyond everything the passive data already give, it can flag scenes that cloud products find hard without a lidar.",
+  "units": "n1 Aqua passes (Region4-6, 2007-2017) with entry-31 lidar features (>= 100 valid track pixels, no error) and the SK1 scene requirements (common area >= 0.5): 4,947 box-days, 11 years.",
+  "outcomes": {
+    "primary": "E_P = (E_I + E_M) / 2, the mean absolute departure of the image mask and of the MODIS Aqua cloud fraction from the lidar cloud fraction along the valid track (definitions as PROTOCOL_CALIPSO)",
+    "secondary": ["E_I alone", "E_M alone"]
+  },
+  "comparator": "C = sample base B (33 columns of s36 machinery, incl. region-season terms) + scene cover terms (cimg, cfm, cimg*cfm, cimg(1-cimg), cfm(1-cfm), MODIS common fraction, Aqua glint-area fractions < 25 and < 40 deg) + passive track terms (track-mean I and M, track D_cancel, track FP and FN shares, track pixel count). No lidar quantity is in C.",
+  "added": "K = the 29 window-median kernel coordinates on the Aqua image.",
+  "models": "ridge (RidgeCV, as s36) and histogram gradient boosting (as s36); out-of-fold predictions leaving one year out; gain dR2 = R2(C + K) - R2(C).",
+  "intervals": "refit year-block bootstrap, ridge 500 draws, boosting 200 draws, seed 20261103; ridge conditional permutation (K replaced by its C-explained part plus within-year permuted remainder), 200 draws",
+  "reading": {
+    "FLAG_SUPPORTED": "for E_P, point dR2 > 0 and the 1.25% bootstrap quantile > 0 (Bonferroni over two models) under ridge or boosting",
+    "NOT_SUPPORTED_IN_TESTED_SCOPE": "otherwise"
+  },
+  "secondary_analyses": [
+    "E_I and E_M separately (same test)",
+    "C plus track-mean lidar cloud fraction L (does the kernel add beyond lidar cover as well)",
+    "K plus the AQ1 16-column block",
+    "by region (each region read on its own; ridge point gain and 95% interval)",
+    "use readout: precision of the top-decile flag for the top decile of E_P, C against C + K, boosting"
+  ],
+  "caveats_declared": [
+    "the lidar samples a line; E_P is a noisy per-day quantity",
+    "E_P depends mechanically on cloud amount; C holds passive cover but not lidar cover (secondary adds L)",
+    "same days and regions as entry 31, so this is not independent of that sample"
+  ],
+  "status": "frozen; result recorded whichever way it falls"
+}

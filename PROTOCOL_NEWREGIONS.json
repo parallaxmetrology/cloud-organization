@@ -1,0 +1,27 @@
+{
+ "protocol": "declared-test-1 new-region confirmation (N1)",
+ "declared": "2026-10-30 ~22:00, before any image, cloud-fraction, wind or MERRA-2 value for an N1 date was fetched. Checks made only on out-of-scope dates (2022-01-15 for Region4, 2022-07-15 for Regions 5 and 6): the three boxes are open ocean with trade cumulus (visual check of one Terra image each), scene code runs (16 windows each), MERRA-2 index ranges match the boxes.",
+ "question": "Does the kernel's gain on independently detected afternoon cloud change, over cloud statistics + wind + large-scale meteorology (MET1: 0.014 in 2007-2017, 0.020 in the untouched years), hold in regions never used for anything?",
+ "why_not_a_sensor_swap": "GIBS has no non-MODIS true-colour layer from a morning pass: VIIRS (SNPP, NOAA-20/21) passes at about 13:30; Sentinel-3 is served only as false-colour band combinations; GOES GeoColor only for recent months. The input stays Terra MODIS; the confirmation is across regions.",
+ "regions": {
+  "Region4": "NE Pacific trades east of Hawaii, lon -150..-129, lat 12..26; DJF + MAM",
+  "Region5": "South Atlantic SE trades, lon -28..-7, lat -24..-10; JJA + SON",
+  "Region6": "South Indian Ocean SE trades, lon 65..86, lat -24..-10; JJA + SON",
+  "rule": "same box size as the originals (21 x 14 deg), open ocean, trade-cumulus regime, seasons of strongest trades (northern winter-spring, southern winter-spring); every calendar day in the blocks"
+ },
+ "years": "2007-2017 (11 years, leave-one-year-out)",
+ "frozen_unchanged": ["scene.py representation, W=256, NMAX=16", "fast_props", "29 kernel coordinates from out/s09_subset.json (NOT re-selected)", "comparators A, B, P1x, Mc", "exclusions: <4 windows; common valid area <50%; MODIS common area <50%", "M1 outcome definition (s24)", "wind features (s16, corrected timing)", "MET features (merra2.py, PROTOCOL_MET.json)", "ridge RidgeCV logspace(-3,4,30), leave-one-year-out, 2,000 year-bootstrap, within-year kernel permutations, HGB secondary", "decision rule: dR2 >= 0.02 and lower 95% bound > 0 -> SCOPED; lower bound > 0 -> DETECTABLE_BELOW_WORTHWHILE; else NOT_SUPPORTED"],
+ "primary": "N1: kernel gain on MODIS cloud change dCFm over B + P1x + Mc + W + MET, within the new regions, 200 permutations.",
+ "secondary": {
+  "N1_ref": "dCFm over B + P1x + Mc (as M1)",
+  "N1_P1, N1_P1_met": "image cloud change dCF over B + P1x, and over B + P1x + W + MET",
+  "N1_transfer": "ridge and HGB fitted on the original regions 2007-2017 (MODIS outcome, comparator B + P1x + Mc + W + MET without region dummies, with and without the kernel), applied unchanged to the new regions; dR2 with a year bootstrap",
+  "by region-season": "descriptive"
+ },
+ "readings_declared_in_advance": {
+  "N1 SCOPED": "confirmed in new regions at worthwhile size",
+  "N1 DETECTABLE_BELOW_WORTHWHILE": "confirmed present in new regions, below the worthwhile threshold (the size seen so far, 0.014-0.020, sits at that threshold)",
+  "N1 NOT_SUPPORTED": "not confirmed outside the three SFFG regions; reported as an operating window"
+ },
+ "scripts": ["scripts/regions_n1.py", "scripts/s29_fetch_n1.py", "scripts/s30_extract_n1.py", "scripts/s31_fetch_n1_met.py", "scripts/s33_fetch_n1_cf.py", "scripts/s34_n1_test.py"]
+}

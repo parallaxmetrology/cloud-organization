@@ -1,0 +1,3 @@
+orig 4659 errors 0
+r1 3554 errors 0
+n1 5978 errors 0

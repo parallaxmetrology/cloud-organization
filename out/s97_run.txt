@@ -1,0 +1,17 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+orig 0 9744 15
+orig 2000 9744 219
+orig 4000 9744 435
+orig 6000 9744 658
+orig 8000 9744 888
+r1 0 7260 15
+r1 2000 7260 222
+r1 4000 7260 443
+r1 6000 7260 675
+n1 0 12062 14
+n1 2000 12062 213
+n1 4000 12062 411
+n1 6000 12062 621
+n1 8000 12062 817
+n1 10000 12062 1026
+n1 12000 12062 1218

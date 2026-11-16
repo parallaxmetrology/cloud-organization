@@ -1,0 +1,27 @@
+{
+ "name": "EMB2: a second embedding model and Level-3 microphysics (paper preparation, after entry 37)",
+ "date": "2026-11-03",
+ "status": "frozen 2026-11-03 after the noise dry run (nothing bounded; out/s101_log_dry.txt), before the run stage",
+ "motivation": "PAPER_OUTLINE.md section 7: with one embedding model, the P1 result could be a property of DINOv2; the entry 37 microphysics control used values decoded from quantized GIBS colour images rather than retrieval products. This protocol repeats the comparison with a second model of different training data and objective, and with the MODIS atmosphere team's Level-3 daily product (MOD08_D3, built from Level-2 retrievals).",
+ "prior_exposure": "Entry 37 results (out/s98_emb.json) on the same rows are known, including that GIBS-decoded microphysics leaves +0.027/+0.029/+0.033 of the DINOv2 gain. No CLIP embedding or MOD08_D3 value has been computed for these scenes.",
+ "data": {
+  "E2": "CLIP ViT-B/16 (timm vit_base_patch16_clip_224.openai, OpenAI language-image weights), s100: same 6x4 tiling, tile validity rule and tile median as s81; 29 PCA components fitted on SFFG Terra scenes with >= 4 valid tiles.",
+  "MP3": "MOD08_D3 collection 6.1 via NASA Harmony (variable subsetting), s99. Per box-day over the box's 1-degree cells: liquid cloud optical thickness, liquid water path and daytime cloud-top height (mean, median, 90th percentile over cells with a value; fewer than 10 cells -> missing) plus retrieved fraction (mean liquid retrieval fraction for optical thickness and water path; share of cells with a value for cloud-top height). 12 variables.",
+  "MP": "entry 37 GIBS-decoded microphysics (unchanged)."
+ },
+ "rows": "P1 orig/r1/n1 rows of s98 (entry 37) restricted to scenes with >= 4 valid E2 tiles; comparator C0 + CONV as entry 37.",
+ "model": "ridge (RidgeCV logspace(-3,4,30), median imputation, standard scaling) as s98, leave one year out; refit year-block bootstrap 500 draws, seed 20261111; BOUNDED = point > 0 and 2.5% quantile > 0.",
+ "tests_and_readings": {
+  "R7_SECOND_MODEL": "g_E2_over_CONV. SECOND_MODEL_REPLICATES if bounded in >= 2 of 3 samples; else SECOND_MODEL_DOES_NOT_REPLICATE.",
+  "R8_L3_CONTROL": "g_E_over_CONV_MP3. E_BEYOND_L3_MICROPHYSICS if bounded in >= 2 of 3; else E_ABSORBED_BY_L3_MICROPHYSICS. Retention g_E_over_CONV_MP3 / g_E_over_CONV reported.",
+  "R9_SECOND_MODEL_L3": "g_E2_over_CONV_MP3. E2_BEYOND_L3_MICROPHYSICS if bounded in >= 2 of 3; else E2_ABSORBED_BY_L3_MICROPHYSICS.",
+  "reported_without_reading": "g_E_over_CONV (replication on these rows), g_MP3_over_CONV, g_E_over_CONV_MP_MP3 (both microphysics sets), g_E2_over_CONV_E, g_E_over_CONV_E2."
+ },
+ "descriptive_not_tested": "Spearman agreement between GIBS-decoded and Level-3 values of each microphysics variable, per sample.",
+ "dry_run": "s101 dry: outcomes replaced by standard-normal noise, 12 draws; any non-null reading is a pipeline fault to fix before freezing.",
+ "scripts": [
+  "scripts/s99_fetch_mod08.py",
+  "scripts/s100_embed_clip.py",
+  "scripts/s101_emb2_test.py"
+ ]
+}

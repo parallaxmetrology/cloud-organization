@@ -1,0 +1,428 @@
+{
+ "stage": "run",
+ "scorer": {
+  "n_train": 6784,
+  "target": "1 - iou_mean",
+  "inputs": "kernel subset only (29)",
+  "model": "HGB(random_state=0), fitted once"
+ },
+ "n_orig": {
+  "rows": 9318,
+  "years": 11,
+  "regions": {
+   "Region3": 3768,
+   "Region1": 3708,
+   "Region2": 1842
+  }
+ },
+ "n_r1": {
+  "rows": 7108,
+  "years": 8,
+  "regions": {
+   "Region1": 2864,
+   "Region3": 2826,
+   "Region2": 1418
+  }
+ },
+ "n_n1": {
+  "rows": 11956,
+  "years": 11,
+  "regions": {
+   "Region6": 4004,
+   "Region5": 3990,
+   "Region4": 3962
+  }
+ },
+ "reading": "DIRECT_ONLY",
+ "SK1a_passing_samples": [],
+ "SK1b_passing_samples": [
+  "r1",
+  "n1"
+ ],
+ "SK1a_orig": {
+  "ridge": {
+   "R2_C": 0.9329797797853311,
+   "dR2": -6.54770142333172e-05,
+   "draws": 500,
+   "ci95": [
+    -0.0003930117642127862,
+    0.0002681361133725995
+   ],
+   "lower_bonferroni": -0.00047277667610970685,
+   "boot_mean": -4.7089587436307533e-05
+  },
+  "hgb": {
+   "R2_C": 0.9425133333747504,
+   "dR2": -1.8715654378498314e-06,
+   "draws": 200,
+   "ci95": [
+    -0.0016971011410009534,
+    0.0014104992659487786
+   ],
+   "lower_bonferroni": -0.001879890811388514,
+   "boot_mean": -0.00013770367998442001
+  },
+  "passes": false,
+  "direction": {
+   "spearman_amb_vs_residual": 0.015421269176441165,
+   "ci95": [
+    -0.016008771354057604,
+    0.041108802036629574
+   ],
+   "spearman_amb_vs_Dinst_raw": 0.09929116890614836
+  }
+ },
+ "SK1b_orig": {
+  "ridge": {
+   "R2_C": 0.9329797797853311,
+   "dR2": 0.005246277668714883,
+   "draws": 500,
+   "ci95": [
+    -0.02477715956556367,
+    0.009121268919033802
+   ],
+   "lower_bonferroni": -0.04286984450807967,
+   "boot_mean": 0.0008958763113569153,
+   "cond_perm": {
+    "draws": 200,
+    "null_mean": -0.0002338935004906717,
+    "null_q95": -0.00011799983260440973,
+    "p": 0.004975124378109453
+   }
+  },
+  "hgb": {
+   "R2_C": 0.9425133333747504,
+   "dR2": -0.0011064875198735225,
+   "draws": 200,
+   "ci95": [
+    -0.007815790032959735,
+    -0.0005291653852937268
+   ],
+   "lower_bonferroni": -0.00800408277782286,
+   "boot_mean": -0.0035203897952783385
+  },
+  "passes": false
+ },
+ "SK1a_r1": {
+  "ridge": {
+   "R2_C": 0.9611749659428661,
+   "dR2": -3.425484811425683e-05,
+   "draws": 500,
+   "ci95": [
+    -0.00018124914886059328,
+    2.4120593720489123e-05
+   ],
+   "lower_bonferroni": -0.00022037592613880218,
+   "boot_mean": -5.6848276443792976e-05
+  },
+  "hgb": {
+   "R2_C": 0.9505273351729825,
+   "dR2": 0.0003392363203505999,
+   "draws": 200,
+   "ci95": [
+    -0.0010932764908868574,
+    0.001702631307125447
+   ],
+   "lower_bonferroni": -0.001231066179084174,
+   "boot_mean": 0.00013478119453106896
+  },
+  "passes": false,
+  "direction": {
+   "spearman_amb_vs_residual": -0.023403097640516006,
+   "ci95": [
+    -0.06663819908970847,
+    0.018615577942626426
+   ],
+   "spearman_amb_vs_Dinst_raw": 0.10207663452343588
+  }
+ },
+ "SK1b_r1": {
+  "ridge": {
+   "R2_C": 0.9611749659428661,
+   "dR2": 0.003257002696819944,
+   "draws": 500,
+   "ci95": [
+    0.00185070764150084,
+    0.00407157591500687
+   ],
+   "lower_bonferroni": 0.0016728781957085631,
+   "boot_mean": 0.0031073364351007857,
+   "cond_perm": {
+    "draws": 200,
+    "null_mean": -0.0001673821099533701,
+    "null_q95": -6.531833347581127e-05,
+    "p": 0.004975124378109453
+   }
+  },
+  "hgb": {
+   "R2_C": 0.9505273351729825,
+   "dR2": -0.0016164991864341394,
+   "draws": 200,
+   "ci95": [
+    -0.006091424381052962,
+    0.00021008545416480764
+   ],
+   "lower_bonferroni": -0.006600919532907344,
+   "boot_mean": -0.0023785127146261093
+  },
+  "passes": true
+ },
+ "SK1a_n1": {
+  "ridge": {
+   "R2_C": 0.9740962546102666,
+   "dR2": 7.09643981099406e-05,
+   "draws": 500,
+   "ci95": [
+    2.5843470116745926e-05,
+    0.00011675125823359664
+   ],
+   "lower_bonferroni": 2.017517787396145e-05,
+   "boot_mean": 6.604755973254761e-05
+  },
+  "hgb": {
+   "R2_C": 0.958879402500726,
+   "dR2": 0.00033997176154965114,
+   "draws": 200,
+   "ci95": [
+    -0.0012703918920972889,
+    0.0007490143553931794
+   ],
+   "lower_bonferroni": -0.0013734019800065236,
+   "boot_mean": -0.00019840979953318627
+  },
+  "passes": true,
+  "direction": {
+   "spearman_amb_vs_residual": 0.010392174926782674,
+   "ci95": [
+    -0.011685931442027325,
+    0.03358046933767067
+   ],
+   "spearman_amb_vs_Dinst_raw": 0.18100775998615196
+  }
+ },
+ "SK1b_n1": {
+  "ridge": {
+   "R2_C": 0.9740962546102666,
+   "dR2": 0.0026646002208585706,
+   "draws": 500,
+   "ci95": [
+    0.0020213461575895155,
+    0.0033291035547083265
+   ],
+   "lower_bonferroni": 0.0018670016154110514,
+   "boot_mean": 0.0026356839643523694,
+   "cond_perm": {
+    "draws": 200,
+    "null_mean": -6.519795964885999e-05,
+    "null_q95": -3.317127346392786e-05,
+    "p": 0.004975124378109453
+   }
+  },
+  "hgb": {
+   "R2_C": 0.958879402500726,
+   "dR2": -0.0010794160753277993,
+   "draws": 200,
+   "ci95": [
+    -0.004877597771820871,
+    -0.0004332292732183738
+   ],
+   "lower_bonferroni": -0.005380404666137058,
+   "boot_mean": -0.002247502713205809
+  },
+  "passes": true
+ },
+ "USE_orig": {
+  "comparator (boosting)": {
+   "precision": 0.8894849785407726,
+   "lift": 8.892941019359355,
+   "mean_Dinst_flagged": 0.33024583554872156,
+   "mean_Dinst_all": 0.2131956688194869
+  },
+  "comparator + ambiguity score (boosting)": {
+   "precision": 0.8916309012875536,
+   "lift": 8.91439564184273,
+   "mean_Dinst_flagged": 0.3302791761089686,
+   "mean_Dinst_all": 0.2131956688194869
+  },
+  "comparator + kernel (boosting)": {
+   "precision": 0.880901287553648,
+   "lift": 8.80712252942585,
+   "mean_Dinst_flagged": 0.3298253184313983,
+   "mean_Dinst_all": 0.2131956688194869
+  },
+  "ambiguity score alone": {
+   "precision": 0.2145922746781116,
+   "lift": 2.1454622483376005,
+   "mean_Dinst_flagged": 0.2362316385369259,
+   "mean_Dinst_all": 0.2131956688194869
+  },
+  "Dinst_by_ambiguity_decile": [
+   0.2112,
+   0.208,
+   0.2052,
+   0.2089,
+   0.2071,
+   0.21,
+   0.2123,
+   0.2147,
+   0.2183,
+   0.2362
+  ],
+  "by_region_precision": {
+   "Region1": {
+    "comparator (boosting)": 0.8814016172506739,
+    "comparator + ambiguity score (boosting)": 0.8814016172506739,
+    "comparator + kernel (boosting)": 0.8787061994609164,
+    "ambiguity score alone": 0.22371967654986524
+   },
+   "Region2": {
+    "comparator (boosting)": 0.8432432432432433,
+    "comparator + ambiguity score (boosting)": 0.8486486486486486,
+    "comparator + kernel (boosting)": 0.8540540540540541,
+    "ambiguity score alone": 0.21081081081081082
+   },
+   "Region3": {
+    "comparator (boosting)": 0.8514588859416445,
+    "comparator + ambiguity score (boosting)": 0.8514588859416445,
+    "comparator + kernel (boosting)": 0.8488063660477454,
+    "ambiguity score alone": 0.13527851458885942
+   }
+  }
+ },
+ "USE_r1": {
+  "comparator (boosting)": {
+   "precision": 0.8874824191279888,
+   "lift": 8.87232775690822,
+   "mean_Dinst_flagged": 0.31595666094803104,
+   "mean_Dinst_all": 0.2111313234819988
+  },
+  "comparator + ambiguity score (boosting)": {
+   "precision": 0.8860759493670886,
+   "lift": 8.858267015613595,
+   "mean_Dinst_flagged": 0.3158761346944028,
+   "mean_Dinst_all": 0.2111313234819988
+  },
+  "comparator + kernel (boosting)": {
+   "precision": 0.8748241912798875,
+   "lift": 8.745781085256597,
+   "mean_Dinst_flagged": 0.3156895377985047,
+   "mean_Dinst_all": 0.2111313234819988
+  },
+  "ambiguity score alone": {
+   "precision": 0.2419127988748242,
+   "lift": 2.4184475026754577,
+   "mean_Dinst_flagged": 0.23435957984865147,
+   "mean_Dinst_all": 0.2111313234819988
+  },
+  "Dinst_by_ambiguity_decile": [
+   0.2064,
+   0.2065,
+   0.2077,
+   0.2069,
+   0.2058,
+   0.2058,
+   0.2086,
+   0.2128,
+   0.2164,
+   0.2344
+  ],
+  "by_region_precision": {
+   "Region1": {
+    "comparator (boosting)": 0.9024390243902439,
+    "comparator + ambiguity score (boosting)": 0.8954703832752613,
+    "comparator + kernel (boosting)": 0.8850174216027874,
+    "ambiguity score alone": 0.2613240418118467
+   },
+   "Region2": {
+    "comparator (boosting)": 0.8591549295774648,
+    "comparator + ambiguity score (boosting)": 0.8873239436619719,
+    "comparator + kernel (boosting)": 0.8450704225352113,
+    "ambiguity score alone": 0.19718309859154928
+   },
+   "Region3": {
+    "comparator (boosting)": 0.8551236749116607,
+    "comparator + ambiguity score (boosting)": 0.8657243816254417,
+    "comparator + kernel (boosting)": 0.8904593639575972,
+    "ambiguity score alone": 0.1625441696113074
+   }
+  }
+ },
+ "USE_n1": {
+  "comparator (boosting)": {
+   "precision": 0.9063545150501672,
+   "lift": 9.060513864498159,
+   "mean_Dinst_flagged": 0.3269875016835601,
+   "mean_Dinst_all": 0.21736831018876812
+  },
+  "comparator + ambiguity score (boosting)": {
+   "precision": 0.9096989966555183,
+   "lift": 9.093947494994463,
+   "mean_Dinst_flagged": 0.32709800419498375,
+   "mean_Dinst_all": 0.21736831018876812
+  },
+  "comparator + kernel (boosting)": {
+   "precision": 0.9105351170568562,
+   "lift": 9.10230590261854,
+   "mean_Dinst_flagged": 0.3270956142352579,
+   "mean_Dinst_all": 0.21736831018876812
+  },
+  "ambiguity score alone": {
+   "precision": 0.2265886287625418,
+   "lift": 2.2651284661245397,
+   "mean_Dinst_flagged": 0.24435106359015865,
+   "mean_Dinst_all": 0.21736831018876812
+  },
+  "Dinst_by_ambiguity_decile": [
+   0.2138,
+   0.2136,
+   0.2131,
+   0.2111,
+   0.2091,
+   0.2124,
+   0.2124,
+   0.2177,
+   0.2261,
+   0.2444
+  ],
+  "by_region_precision": {
+   "Region4": {
+    "comparator (boosting)": 0.9269521410579346,
+    "comparator + ambiguity score (boosting)": 0.9319899244332494,
+    "comparator + kernel (boosting)": 0.924433249370277,
+    "ambiguity score alone": 0.163727959697733
+   },
+   "Region5": {
+    "comparator (boosting)": 0.8796992481203008,
+    "comparator + ambiguity score (boosting)": 0.8796992481203008,
+    "comparator + kernel (boosting)": 0.8796992481203008,
+    "ambiguity score alone": 0.23809523809523808
+   },
+   "Region6": {
+    "comparator (boosting)": 0.8902743142144638,
+    "comparator + ambiguity score (boosting)": 0.8827930174563591,
+    "comparator + kernel (boosting)": 0.8778054862842892,
+    "ambiguity score alone": 0.2169576059850374
+   }
+  }
+ },
+ "SK1c": {
+  "n": 6554,
+  "raw": 0.07243738438656598,
+  "raw_ci95": [
+   0.04049515163252656,
+   0.10042006740279932
+  ],
+  "partial": 0.012961478804543475,
+  "partial_ci95": [
+   -0.01275349493254947,
+   0.03737265488898955
+  ]
+ },
+ "SK1d": {
+  "note": "exploratory; labelled scenes already seen in P2",
+  "R2_B": 0.03315515853390816,
+  "dR2_all": 0.031615272449310394,
+  "dR2_Gen": 0.017352286331792532,
+  "dR2_Dist": 0.035501215106317985
+ }
+}

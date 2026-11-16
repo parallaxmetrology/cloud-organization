@@ -1,0 +1,63 @@
+# start 2026-11-03 08:58 years [2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021] (all jobs submitted first, parallel downloads)
+2003 job cc3b820b-a46c-4670-b909-60f536df972b
+2004 job 3bc1bbea-ee97-4e38-be01-05e761f06c34
+2005 job f2f66ee8-900d-40b9-ad52-87d42467cfda
+2006 job a47b2aaa-ba12-40e3-bf53-ce0b560ca195
+2007 job aa7d20b7-6501-49a9-b0bd-9494413d713f
+2008 job 223b032a-39c5-4c85-89a1-fb5d43704889
+2009 job 1cd39231-4269-4496-ad9b-430a1b32e74c
+2010 job c8c18c71-13fb-435b-a33a-366f662007cc
+2011 job 3772caab-1309-480c-b9b7-913c56f8058c
+2012 job 32d691af-6ad3-4f59-a0db-07524fbda54a
+2013 job 364a0e0d-ad95-44f5-8270-a37d060ddfb8
+2014 job 70f7d3f3-a1eb-44e2-9aae-335eb49608bf
+2015 job 1e468f12-e7b3-40fb-a5c2-d8c384c0d882
+2016 job 4e5f48db-a380-4a33-bf7b-f0749b5971a9
+2017 job 8fc3b133-26c2-4499-a08e-5c5f8e28ce0f
+2018 job 116d417c-14b7-492c-b8ad-bed8225e2535
+2019 job 19fb8ed9-0495-48bb-b52e-e0cdb6277e49
+2020 job 17e9ca53-a23f-40c1-9bbe-cec9ee44e37b
+2021 job a3a81936-c0a8-4977-a75f-a781c1e9fb5c
+2003 successful files 359 downloaded 359 failed 0
+2006 successful files 366 downloaded 366 failed 0
+2007 successful files 366 downloaded 366 failed 0
+2008 successful files 365 downloaded 365 failed 0
+2009 successful files 366 downloaded 366 failed 0
+2010 successful files 366 downloaded 366 failed 0
+2011 successful files 366 downloaded 366 failed 0
+2012 successful files 367 downloaded 367 failed 0
+2013 successful files 366 downloaded 366 failed 0
+2014 successful files 366 downloaded 366 failed 0
+2015 successful files 366 downloaded 366 failed 0
+2016 successful files 358 downloaded 358 failed 0
+2017 successful files 366 downloaded 366 failed 0
+2018 successful files 366 downloaded 366 failed 0
+2019 successful files 366 downloaded 366 failed 0
+2020 successful files 367 downloaded 367 failed 0
+2021 successful files 366 downloaded 366 failed 0
+# start 2026-11-03 09:43 years [2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021] (all jobs submitted first, parallel downloads)
+2003 job cc3b820b-a46c-4670-b909-60f536df972b
+2004 job 3bc1bbea-ee97-4e38-be01-05e761f06c34
+2005 job f2f66ee8-900d-40b9-ad52-87d42467cfda
+2006 have 365
+2007 have 365
+2008 job 223b032a-39c5-4c85-89a1-fb5d43704889
+2009 have 365
+2010 have 365
+2011 have 365
+2012 have 366
+2013 have 365
+2014 have 365
+2015 have 365
+2016 job 4e5f48db-a380-4a33-bf7b-f0749b5971a9
+2017 have 365
+2018 have 365
+2019 have 365
+2020 have 366
+2021 have 365
+2003 successful files 359 downloaded 359 failed 0
+2004 successful files 367 downloaded 367 failed 0
+2005 successful files 366 downloaded 366 failed 0
+2008 successful files 365 downloaded 365 failed 0
+2016 successful files 358 downloaded 358 failed 0
+done

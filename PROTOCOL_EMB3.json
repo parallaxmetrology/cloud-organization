@@ -1,0 +1,36 @@
+{
+ "name": "EMB3: viewing geometry, a fair metric arm, nonlinear cover and high cloud (external reviews of the paper draft)",
+ "date": "2026-11-03",
+ "status": "frozen 2026-11-03 after the noise dry run (all readings null; out/s105_log_dry.txt) and the outcome-free thresholds (out/s105_thresholds.json), before the run stage",
+ "motivation": "Two external reviews of paper/main.tex (entry 39): (1) the outcome is Aqua minus Terra MODIS cloud fraction, which depends on each pass's viewing geometry, and the Terra image carries that geometry; (2) the conventional metrics were computed on the project's own brightness mask in 256-px windows, not the way the literature does; (3) the embedding's extra prediction tracks cloud-top height, which may mean high or mid-level cloud rather than shallow trade cumulus; (4) morning cover enters the comparator linearly although its effect on change is nonlinear.",
+ "prior_exposure": "Entries 33, 37 and 38 results on the same rows are known (DINOv2 beyond CONV +0.069/+0.073/+0.045; beyond CONV + Level-3 cloud properties +0.029/+0.031/+0.026). No geometry, MODIS-field metric, spline or high-cloud quantity has been related to the outcome. Threshold distributions (Terra view zenith, high-cloud share, ice fraction) were inspected without the outcome.",
+ "data": {
+  "GEOM": "Region x 16-day repeat-cycle phase indicators (Terra and Aqua each repeat their ground track every 16 days, so the phase fixes both passes' geometry for a box; region x phase explains R2 0.995 of Terra box-mean view zenith in a 1,500-row check) plus Terra box means from MOD08_D3 (s103): view zenith, sun zenith, cos and sin of relative azimuth, glint angle, view-zenith spread. Aqua angles are not available: NASA Harmony's variable names for MYD08_D3 angles do not match the file contents and its subsetter returns none.",
+  "CONVM": "The 13 conventional metrics recomputed with cloudmetrics on the MODIS Terra cloud-fraction field (GIBS, 1050x700) over the whole scene: mask = cloud fraction >= 0.5 for object metrics; spectra on the field (mean of left and right 700x700 squares); plus valid fraction and mean cloud fraction (s104).",
+  "SPL": "Cubic B-splines with fixed knots on [0,1] of morning MODIS cloud fraction, image cover and their product (24 columns; no data-dependent fitting).",
+  "HIGH": "Share of retrieved GIBS cloud-top-height pixels above 3 km and above 5 km (s104); MOD08_D3 / MYD08_D3 ice retrieval fraction, Terra and Aqua (s103).",
+  "MP3": "As entry 38."
+ },
+ "rows": "P1 rows of entry 38 (orig/r1/n1). Subsets: NADIR = Terra box-mean view zenith at or below its sample median; SHALLOW = high-cloud share (> 3 km) <= high3_max and Terra ice fraction <= ice_max; DEEP = its complement. Thresholds written to out/s105_thresholds.json before freezing, from outcome-free distributions. CERES albedo rows of entry 37 (orig, r1).",
+ "model": "ridge as entries 37-38, leave one year out, refit year-block bootstrap 500 draws, seed 20261112; BOUNDED = point > 0 and 2.5% quantile > 0; each sample fitted separately.",
+ "tests_and_readings": {
+  "R14_ALL (primary)": "g_E_over_ALL, ALL = C0 + CONV + CONVM + GEOM + SPL + MP3 + HIGH. SURVIVES_ALL_CONTROLS if bounded in >= 2 of 3 samples; else NOT_BEYOND_ALL_CONTROLS.",
+  "R10_GEOMETRY": "g_E_over_CONV_GEOM. SURVIVES_VIEW_GEOMETRY if bounded in >= 2 of 3; else ABSORBED_BY_VIEW_GEOMETRY.",
+  "R10b_NEAR_NADIR": "g_E_over_CONV within NADIR. HOLDS_NEAR_NADIR if bounded in >= 2 of 3; else NOT_SHOWN_NEAR_NADIR.",
+  "R11_FAIR_METRICS": "g_E_over_CONVM (comparator C0 + CONVM, without CONV). BEYOND_MODIS_FIELD_METRICS if bounded in >= 2 of 3; else NOT_BEYOND_MODIS_FIELD_METRICS.",
+  "R12_SHALLOW": "g_E_over_CONV within SHALLOW. HOLDS_IN_SHALLOW_SCENES if bounded in >= 2 of 3; else NOT_SHOWN_IN_SHALLOW_SCENES.",
+  "R13_COVER_SPLINES": "g_E_over_CONV_SPL. SURVIVES_NONLINEAR_COVER if bounded in >= 2 of 3; else ABSORBED_BY_NONLINEAR_COVER.",
+  "R15_ALBEDO_GEOMETRY": "CERES albedo change, entry 37 comparator + GEOM: g_E_over_GEOM. ALBEDO_SURVIVES_GEOMETRY if bounded in both orig and r1; else ALBEDO_NOT_SHOWN_BEYOND_GEOMETRY.",
+  "reported_without_reading": "g_CONV_over_C0, g_CONVM_over_C0, g_CONVM_over_CONV, g_E_over_CONV_CONVM, g_GEOM_over_CONV, g_ALL_over_CONV, g_E2_over_ALL; g_E_over_CONV within DEEP; g_GEOM on albedo."
+ },
+ "secondary_reported_not_tested": {
+  "pca_in_fold": "Sample A: embedding PCA fitted within each outer training fold (other years' SFFG Terra scenes), gain beyond C0 + CONV (point only).",
+  "boosted_trees": "HistGradientBoosting (300 iterations, learning rate 0.05, 15 leaves, min 40 per leaf, l2 1.0), predictions averaged over 3 seeds, gain of E beyond C0 + CONV + MP3 (point only), with the same gain on 5 standard-normal outcomes as a noise floor."
+ },
+ "dry_run": "s105 dry: outcomes replaced by noise, 12 draws; any non-null reading is a pipeline fault to fix before freezing.",
+ "scripts": [
+  "scripts/s103_fetch_geom.py",
+  "scripts/s104_conv_modis.py",
+  "scripts/s105_emb3_test.py"
+ ]
+}

@@ -1,0 +1,24 @@
+r1 L1+context, scene background {'meanD_t': 0.0668, 'R2_t': 0.8982, 'cimg_t': 0.361, 'meanD_a': 0.0814, 'R2_a': 0.9134, 'cimg_a': 0.3548, 'persist': 0.3431, 'lag1': 0.1306}
+r1 L1+context + background predictors {'meanD_t': 0.0668, 'R2_t': 0.9139, 'cimg_t': 0.361, 'meanD_a': 0.0814, 'R2_a': 0.9251, 'cimg_a': 0.3548, 'persist': 0.3297, 'lag1': 0.1106}
+r1 L1+context, background p5 {'meanD_t': 0.0823, 'R2_t': 0.8959, 'cimg_t': 0.3885, 'meanD_a': 0.1008, 'R2_a': 0.9005, 'cimg_a': 0.3861, 'persist': 0.3408, 'lag1': 0.1423}
+r1 L1+context, background w75 {'meanD_t': 0.0605, 'R2_t': 0.9342, 'cimg_t': 0.3391, 'meanD_a': 0.0745, 'R2_a': 0.9463, 'cimg_a': 0.3325, 'persist': 0.4557, 'lag1': 0.207}
+r1 L1+context, background w301 {'meanD_t': 0.1016, 'R2_t': 0.8775, 'cimg_t': 0.402, 'meanD_a': 0.1179, 'R2_a': 0.8654, 'cimg_a': 0.3982, 'persist': 0.397, 'lag1': 0.1615}
+r1 L1+context, background clear {'meanD_t': 0.123, 'R2_t': 0.6634, 'cimg_t': 0.5847, 'meanD_a': 0.1162, 'R2_a': 0.7277, 'cimg_a': 0.5863, 'persist': 0.4094, 'lag1': 0.2407}
+r1 desc bg_elev {'mean': 25.2775, 'ta_corr': 0.8788, 'spearman_rb': -0.0737, 'hi': 26.683, 'lo': 28.3169}
+r1 desc bg_sd {'mean': 25.6857, 'ta_corr': 0.9161, 'spearman_rb': -0.1165, 'hi': 26.6393, 'lo': 29.5122}
+r1 desc bg_elev_cl {'mean': 29.3975, 'ta_corr': 0.8697, 'spearman_rb': -0.1342, 'hi': 29.6136, 'lo': 34.0791}
+r1 desc bg_hi {'mean': 0.4983, 'ta_corr': 0.6287, 'spearman_rb': -0.0353, 'hi': 0.5119, 'lo': 0.521}
+r1 desc clear_lvl {'mean': 13.9073, 'ta_corr': 0.8339, 'spearman_rb': -0.0393, 'hi': 13.9606, 'lo': 14.2992}
+r1 check FP 0.0
+n1 L1+context, scene background {'meanD_t': 0.0571, 'R2_t': 0.9071, 'cimg_t': 0.5114, 'meanD_a': 0.0675, 'R2_a': 0.9178, 'cimg_a': 0.5004, 'persist': 0.3742, 'lag1': 0.1026}
+n1 L1+context + background predictors {'meanD_t': 0.0571, 'R2_t': 0.9154, 'cimg_t': 0.5114, 'meanD_a': 0.0675, 'R2_a': 0.9271, 'cimg_a': 0.5004, 'persist': 0.3929, 'lag1': 0.1216}
+n1 L1+context, background p5 {'meanD_t': 0.0654, 'R2_t': 0.8816, 'cimg_t': 0.5521, 'meanD_a': 0.0796, 'R2_a': 0.883, 'cimg_a': 0.5417, 'persist': 0.3423, 'lag1': 0.1089}
+n1 L1+context, background w75 {'meanD_t': 0.0546, 'R2_t': 0.9516, 'cimg_t': 0.4771, 'meanD_a': 0.0646, 'R2_a': 0.9492, 'cimg_a': 0.4673, 'persist': 0.4556, 'lag1': 0.1982}
+n1 L1+context, background w301 {'meanD_t': 0.0686, 'R2_t': 0.8768, 'cimg_t': 0.5478, 'meanD_a': 0.0807, 'R2_a': 0.8859, 'cimg_a': 0.5358, 'persist': 0.3659, 'lag1': 0.1224}
+n1 L1+context, background clear {'meanD_t': 0.1056, 'R2_t': 0.7428, 'cimg_t': 0.68, 'meanD_a': 0.1064, 'R2_a': 0.7623, 'cimg_a': 0.6786, 'persist': 0.3523, 'lag1': 0.1779}
+n1 desc bg_elev {'mean': 36.4905, 'ta_corr': 0.9008, 'spearman_rb': -0.0484, 'hi': 39.7096, 'lo': 41.3274}
+n1 desc bg_sd {'mean': 38.1585, 'ta_corr': 0.8821, 'spearman_rb': -0.0496, 'hi': 40.0375, 'lo': 42.1747}
+n1 desc bg_elev_cl {'mean': 40.5953, 'ta_corr': 0.8807, 'spearman_rb': -0.0682, 'hi': 42.1041, 'lo': 45.9487}
+n1 desc bg_hi {'mean': 0.5354, 'ta_corr': 0.8194, 'spearman_rb': -0.0502, 'hi': 0.5493, 'lo': 0.5803}
+n1 desc clear_lvl {'mean': 15.1813, 'ta_corr': 0.8238, 'spearman_rb': -0.0732, 'hi': 15.1171, 'lo': 16.1081}
+n1 check FP 0.0

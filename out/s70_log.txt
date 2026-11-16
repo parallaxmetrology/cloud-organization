@@ -1,0 +1,20 @@
+r1 L1 {'meanD_t': 0.0668, 'R2_t': 0.84, 'meanD_a': 0.0814, 'R2_a': 0.8613, 'persist': 0.3768, 'lag1': 0.1492}
+r1 L1+context {'meanD_t': 0.0668, 'R2_t': 0.8982, 'meanD_a': 0.0814, 'R2_a': 0.9134, 'persist': 0.3431, 'lag1': 0.1306}
+r1 L1+context+blur {'meanD_t': 0.0668, 'R2_t': 0.8994, 'meanD_a': 0.0814, 'R2_a': 0.9154, 'persist': 0.3342, 'lag1': 0.1253}
+r1 L1+blur {'meanD_t': 0.0668, 'R2_t': 0.866, 'meanD_a': 0.0814, 'R2_a': 0.8948, 'persist': 0.3428, 'lag1': 0.1375}
+r1 matched outcome s3 (L1+context) {'meanD_t': 0.0492, 'R2_t': 0.8627, 'meanD_a': 0.0617, 'R2_a': 0.8785, 'persist': 0.339, 'lag1': 0.135}
+r1 matched outcome s5 (L1+context) {'meanD_t': 0.0406, 'R2_t': 0.8436, 'meanD_a': 0.0518, 'R2_a': 0.8573, 'persist': 0.3331, 'lag1': 0.1348}
+r1 matched outcome s9 (L1+context) {'meanD_t': 0.0354, 'R2_t': 0.8286, 'meanD_a': 0.0449, 'R2_a': 0.8411, 'persist': 0.3232, 'lag1': 0.1317}
+r1 matched outcome s15 (L1+context) {'meanD_t': 0.0388, 'R2_t': 0.8261, 'meanD_a': 0.0471, 'R2_a': 0.8417, 'persist': 0.3158, 'lag1': 0.1281}
+r1 matched outcome s25 (L1+context) {'meanD_t': 0.0521, 'R2_t': 0.8406, 'meanD_a': 0.0593, 'R2_a': 0.8567, 'persist': 0.3182, 'lag1': 0.1273}
+r1 corr by scale {'1': [0.703, 0.679], '3': [0.744, 0.722], '5': [0.768, 0.748], '9': [0.793, 0.774], '15': [0.801, 0.784], '25': [0.791, 0.774]} check FP 0.0
+n1 L1 {'meanD_t': 0.0571, 'R2_t': 0.8812, 'meanD_a': 0.0675, 'R2_a': 0.8841, 'persist': 0.4106, 'lag1': 0.1412}
+n1 L1+context {'meanD_t': 0.0571, 'R2_t': 0.9071, 'meanD_a': 0.0675, 'R2_a': 0.9178, 'persist': 0.3742, 'lag1': 0.1026}
+n1 L1+context+blur {'meanD_t': 0.0571, 'R2_t': 0.9079, 'meanD_a': 0.0675, 'R2_a': 0.9189, 'persist': 0.3693, 'lag1': 0.0982}
+n1 L1+blur {'meanD_t': 0.0571, 'R2_t': 0.9007, 'meanD_a': 0.0675, 'R2_a': 0.9129, 'persist': 0.3916, 'lag1': 0.1196}
+n1 matched outcome s3 (L1+context) {'meanD_t': 0.0429, 'R2_t': 0.8649, 'meanD_a': 0.0511, 'R2_a': 0.8815, 'persist': 0.3705, 'lag1': 0.0986}
+n1 matched outcome s5 (L1+context) {'meanD_t': 0.0352, 'R2_t': 0.8351, 'meanD_a': 0.0424, 'R2_a': 0.8582, 'persist': 0.3667, 'lag1': 0.0928}
+n1 matched outcome s9 (L1+context) {'meanD_t': 0.0296, 'R2_t': 0.8139, 'meanD_a': 0.0359, 'R2_a': 0.8432, 'persist': 0.3655, 'lag1': 0.0889}
+n1 matched outcome s15 (L1+context) {'meanD_t': 0.0322, 'R2_t': 0.8285, 'meanD_a': 0.0379, 'R2_a': 0.8532, 'persist': 0.3481, 'lag1': 0.0875}
+n1 matched outcome s25 (L1+context) {'meanD_t': 0.0452, 'R2_t': 0.8694, 'meanD_a': 0.0506, 'R2_a': 0.8828, 'persist': 0.3062, 'lag1': 0.0801}
+n1 corr by scale {'1': [0.671, 0.676], '3': [0.705, 0.712], '5': [0.728, 0.736], '9': [0.753, 0.761], '15': [0.764, 0.772], '25': [0.755, 0.764]} check FP 0.0

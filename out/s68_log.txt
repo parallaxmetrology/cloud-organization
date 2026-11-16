@@ -1,0 +1,50 @@
+orig boxdays 4659 check FP 0.0 cfm 0.0
+orig drop_sparse {'n': 4649, 'kept_mean': 0.428, 'FP_share': 0.371, 'persist_none': 0.102, 'persist_masked': 0.217, 'lag1_none': 0.142, 'lag1_masked': 0.158, 'R2_none': 0.749, 'R2_masked': 0.684}
+orig only_sparse {'n': 4659, 'kept_mean': 0.573, 'FP_share': 0.629, 'persist_none': 0.102, 'persist_masked': -0.013, 'lag1_none': 0.143, 'lag1_masked': 0.153, 'R2_none': 0.75, 'R2_masked': 0.826}
+orig drop_broken {'n': 4659, 'kept_mean': 0.582, 'FP_share': 0.365, 'persist_none': 0.102, 'persist_masked': 0.094, 'lag1_none': 0.143, 'lag1_masked': 0.145, 'R2_none': 0.75, 'R2_masked': 0.619}
+orig only_broken {'n': 4659, 'kept_mean': 0.418, 'FP_share': 0.635, 'persist_none': 0.102, 'persist_masked': 0.042, 'lag1_none': 0.143, 'lag1_masked': 0.089, 'R2_none': 0.75, 'R2_masked': 0.896}
+orig drop_overcast {'n': 4659, 'kept_mean': 0.719, 'FP_share': 0.803, 'persist_none': 0.102, 'persist_masked': 0.178, 'lag1_none': 0.143, 'lag1_masked': 0.175, 'R2_none': 0.75, 'R2_masked': 0.869}
+orig only_overcast {'n': 3525, 'kept_mean': 0.323, 'FP_share': 0.218, 'persist_none': 0.127, 'persist_masked': 0.054, 'lag1_none': 0.157, 'lag1_masked': 0.125, 'R2_none': 0.757, 'R2_masked': 0.662}
+orig drop_smallfield {'n': 4659, 'kept_mean': 0.75, 'FP_share': 0.748, 'persist_none': 0.102, 'persist_masked': 0.151, 'lag1_none': 0.143, 'lag1_masked': 0.136, 'R2_none': 0.75, 'R2_masked': 0.759}
+orig only_smallfield {'n': 3514, 'kept_mean': 0.28, 'FP_share': 0.275, 'persist_none': 0.136, 'persist_masked': -0.007, 'lag1_none': 0.054, 'lag1_masked': 0.054, 'R2_none': 0.759, 'R2_masked': 0.798}
+orig drop_thin {'n': 4659, 'kept_mean': 0.726, 'FP_share': 0.739, 'persist_none': 0.102, 'persist_masked': 0.104, 'lag1_none': 0.143, 'lag1_masked': 0.125, 'R2_none': 0.75, 'R2_masked': 0.741}
+orig only_thin {'n': 3617, 'kept_mean': 0.306, 'FP_share': 0.297, 'persist_none': 0.18, 'persist_masked': 0.207, 'lag1_none': 0.098, 'lag1_masked': 0.139, 'R2_none': 0.792, 'R2_masked': 0.803}
+orig drop_Sugar {'n': 4644, 'kept_mean': 0.859, 'FP_share': 0.842, 'persist_none': 0.101, 'persist_masked': 0.147, 'lag1_none': 0.142, 'lag1_masked': 0.122, 'R2_none': 0.75, 'R2_masked': 0.738}
+orig only_Sugar {'n': 1442, 'kept_mean': 0.358, 'FP_share': 0.39, 'persist_none': 0.172, 'persist_masked': 0.418, 'lag1_none': 0.145, 'lag1_masked': 0.082, 'R2_none': 0.809, 'R2_masked': 0.79}
+orig drop_Flower {'n': 4590, 'kept_mean': 0.878, 'FP_share': 0.881, 'persist_none': 0.102, 'persist_masked': 0.14, 'lag1_none': 0.144, 'lag1_masked': 0.134, 'R2_none': 0.75, 'R2_masked': 0.733}
+orig only_Flower {'n': 1244, 'kept_mean': 0.441, 'FP_share': 0.428, 'persist_none': 0.213, 'persist_masked': 0.224, 'lag1_none': 0.16, 'lag1_masked': 0.087, 'R2_none': 0.413, 'R2_masked': 0.322}
+orig drop_Fish {'n': 4622, 'kept_mean': 0.88, 'FP_share': 0.879, 'persist_none': 0.107, 'persist_masked': 0.163, 'lag1_none': 0.141, 'lag1_masked': 0.155, 'R2_none': 0.749, 'R2_masked': 0.73}
+orig only_Fish {'n': 1253, 'kept_mean': 0.4, 'FP_share': 0.403, 'persist_none': 0.071, 'persist_masked': 0.245, 'lag1_none': 0.274, 'lag1_masked': 0.219, 'R2_none': 0.796, 'R2_masked': 0.677}
+orig drop_Gravel {'n': 4597, 'kept_mean': 0.886, 'FP_share': 0.857, 'persist_none': 0.098, 'persist_masked': 0.138, 'lag1_none': 0.142, 'lag1_masked': 0.14, 'R2_none': 0.744, 'R2_masked': 0.727}
+orig only_Gravel {'n': 1135, 'kept_mean': 0.422, 'FP_share': 0.505, 'persist_none': 0.202, 'persist_masked': 0.229, 'lag1_none': 0.066, 'lag1_masked': 0.106, 'R2_none': 0.425, 'R2_masked': 0.349}
+orig only_unlab {'n': 4182, 'kept_mean': 0.569, 'FP_share': 0.531, 'persist_none': 0.095, 'persist_masked': 0.215, 'lag1_none': 0.137, 'lag1_masked': 0.103, 'R2_none': 0.734, 'R2_masked': 0.676}
+orig rung L1 {'R2_t': 0.7375, 'meanD_t': 0.07, 'R2_a': 0.763, 'meanD_a': 0.0839, 'persist': 0.1024, 'lag1': 0.1426}
+orig rung L1+context {'R2_t': 0.7763, 'meanD_t': 0.07, 'R2_a': 0.8648, 'meanD_a': 0.0839, 'persist': 0.0521, 'lag1': 0.1383}
+orig labels n 4659 L1 {'R2_t': 0.7375, 'meanD_t': 0.07, 'R2_a': 0.763, 'meanD_a': 0.0839, 'persist': 0.1024, 'lag1': 0.1426} | +labels {'R2_t': 0.7402, 'meanD_t': 0.07, 'R2_a': 0.7695, 'meanD_a': 0.0839, 'persist': 0.0904, 'lag1': 0.1415} | +context+labels {'R2_t': 0.7764, 'meanD_t': 0.07, 'R2_a': 0.8645, 'meanD_a': 0.0839, 'persist': 0.051, 'lag1': 0.1375}
+orig by dominant pattern {'Fish': {'n': 1145, 'mean_rb': -0.001, 'persist': 0.0296}, 'Flower': {'n': 1142, 'mean_rb': -0.0006, 'persist': 0.0833}, 'Gravel': {'n': 1049, 'mean_rb': 0.0021, 'persist': 0.3453}, 'Sugar': {'n': 1323, 'mean_rb': 0.0, 'persist': 0.0081}}
+r1 boxdays 3554 check FP 0.0 cfm 0.0
+r1 drop_sparse {'n': 3536, 'kept_mean': 0.406, 'FP_share': 0.336, 'persist_none': 0.377, 'persist_masked': 0.35, 'lag1_none': 0.15, 'lag1_masked': 0.131, 'R2_none': 0.849, 'R2_masked': 0.775}
+r1 only_sparse {'n': 3554, 'kept_mean': 0.595, 'FP_share': 0.665, 'persist_none': 0.377, 'persist_masked': 0.337, 'lag1_none': 0.149, 'lag1_masked': 0.137, 'R2_none': 0.851, 'R2_masked': 0.889}
+r1 drop_broken {'n': 3554, 'kept_mean': 0.585, 'FP_share': 0.394, 'persist_none': 0.377, 'persist_masked': 0.378, 'lag1_none': 0.149, 'lag1_masked': 0.143, 'R2_none': 0.851, 'R2_masked': 0.774}
+r1 only_broken {'n': 3554, 'kept_mean': 0.415, 'FP_share': 0.606, 'persist_none': 0.377, 'persist_masked': 0.181, 'lag1_none': 0.149, 'lag1_masked': 0.067, 'R2_none': 0.851, 'R2_masked': 0.933}
+r1 drop_overcast {'n': 3554, 'kept_mean': 0.727, 'FP_share': 0.818, 'persist_none': 0.377, 'persist_masked': 0.5, 'lag1_none': 0.149, 'lag1_masked': 0.191, 'R2_none': 0.851, 'R2_masked': 0.908}
+r1 only_overcast {'n': 2619, 'kept_mean': 0.316, 'FP_share': 0.202, 'persist_none': 0.375, 'persist_masked': 0.165, 'lag1_none': 0.113, 'lag1_masked': 0.037, 'R2_none': 0.835, 'R2_masked': 0.75}
+r1 drop_smallfield {'n': 3554, 'kept_mean': 0.706, 'FP_share': 0.687, 'persist_none': 0.377, 'persist_masked': 0.383, 'lag1_none': 0.149, 'lag1_masked': 0.147, 'R2_none': 0.851, 'R2_masked': 0.843}
+r1 only_smallfield {'n': 3084, 'kept_mean': 0.315, 'FP_share': 0.33, 'persist_none': 0.352, 'persist_masked': 0.339, 'lag1_none': 0.133, 'lag1_masked': 0.155, 'R2_none': 0.833, 'R2_masked': 0.855}
+r1 drop_thin {'n': 3554, 'kept_mean': 0.76, 'FP_share': 0.769, 'persist_none': 0.377, 'persist_masked': 0.428, 'lag1_none': 0.149, 'lag1_masked': 0.16, 'R2_none': 0.851, 'R2_masked': 0.853}
+r1 only_thin {'n': 2194, 'kept_mean': 0.297, 'FP_share': 0.3, 'persist_none': 0.336, 'persist_masked': 0.161, 'lag1_none': 0.091, 'lag1_masked': 0.074, 'R2_none': 0.841, 'R2_masked': 0.836}
+r1 rung L1 {'R2_t': 0.84, 'meanD_t': 0.0668, 'R2_a': 0.8613, 'meanD_a': 0.0814, 'persist': 0.3768, 'lag1': 0.1492}
+r1 rung L1+context {'R2_t': 0.8982, 'meanD_t': 0.0668, 'R2_a': 0.9134, 'meanD_a': 0.0814, 'persist': 0.3431, 'lag1': 0.1306}
+n1 boxdays 5978 check FP 0.0 cfm 0.0
+n1 drop_sparse {'n': 5978, 'kept_mean': 0.555, 'FP_share': 0.49, 'persist_none': 0.411, 'persist_masked': 0.401, 'lag1_none': 0.141, 'lag1_masked': 0.113, 'R2_none': 0.883, 'R2_masked': 0.828}
+n1 only_sparse {'n': 5967, 'kept_mean': 0.446, 'FP_share': 0.51, 'persist_none': 0.41, 'persist_masked': 0.398, 'lag1_none': 0.141, 'lag1_masked': 0.163, 'R2_none': 0.882, 'R2_masked': 0.904}
+n1 drop_broken {'n': 5978, 'kept_mean': 0.505, 'FP_share': 0.285, 'persist_none': 0.411, 'persist_masked': 0.424, 'lag1_none': 0.141, 'lag1_masked': 0.122, 'R2_none': 0.883, 'R2_masked': 0.777}
+n1 only_broken {'n': 5978, 'kept_mean': 0.495, 'FP_share': 0.714, 'persist_none': 0.411, 'persist_masked': 0.131, 'lag1_none': 0.141, 'lag1_masked': 0.075, 'R2_none': 0.883, 'R2_masked': 0.941}
+n1 drop_overcast {'n': 5978, 'kept_mean': 0.532, 'FP_share': 0.696, 'persist_none': 0.411, 'persist_masked': 0.536, 'lag1_none': 0.141, 'lag1_masked': 0.25, 'R2_none': 0.883, 'R2_masked': 0.909}
+n1 only_overcast {'n': 5920, 'kept_mean': 0.471, 'FP_share': 0.305, 'persist_none': 0.408, 'persist_masked': 0.159, 'lag1_none': 0.14, 'lag1_masked': 0.054, 'R2_none': 0.881, 'R2_masked': 0.769}
+n1 drop_smallfield {'n': 5978, 'kept_mean': 0.837, 'FP_share': 0.813, 'persist_none': 0.411, 'persist_masked': 0.407, 'lag1_none': 0.141, 'lag1_masked': 0.132, 'R2_none': 0.883, 'R2_masked': 0.878}
+n1 only_smallfield {'n': 1730, 'kept_mean': 0.253, 'FP_share': 0.271, 'persist_none': 0.362, 'persist_masked': 0.317, 'lag1_none': 0.066, 'lag1_masked': 0.073, 'R2_none': 0.827, 'R2_masked': 0.853}
+n1 drop_thin {'n': 5978, 'kept_mean': 0.81, 'FP_share': 0.858, 'persist_none': 0.411, 'persist_masked': 0.497, 'lag1_none': 0.141, 'lag1_masked': 0.22, 'R2_none': 0.883, 'R2_masked': 0.874}
+n1 only_thin {'n': 2404, 'kept_mean': 0.283, 'FP_share': 0.22, 'persist_none': 0.372, 'persist_masked': 0.12, 'lag1_none': 0.072, 'lag1_masked': 0.013, 'R2_none': 0.842, 'R2_masked': 0.817}
+n1 rung L1 {'R2_t': 0.8812, 'meanD_t': 0.0571, 'R2_a': 0.8841, 'meanD_a': 0.0675, 'persist': 0.4106, 'lag1': 0.1412}
+n1 rung L1+context {'R2_t': 0.9071, 'meanD_t': 0.0571, 'R2_a': 0.9178, 'meanD_a': 0.0675, 'persist': 0.3742, 'lag1': 0.1026}

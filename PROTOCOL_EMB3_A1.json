@@ -1,0 +1,10 @@
+{
+ "name": "EMB3 amendment A1: corrected cover splines (R13, R14 only)",
+ "date": "2026-11-03",
+ "declared": "after the frozen EMB3 run, before any corrected spline result was computed",
+ "fault": "In the frozen run, every arm containing SPL (R13 g_E_over_CONV_SPL; R14 ALL, g_E_over_ALL, g_E2_over_ALL) gave bootstrap intervals of order 1e1 to 1e7 in orig and r1 (out/s105_log.txt). Cause: fixed knots on [0,1] with morning cover never below about 0.2 leave 3-4 basis columns constant or near-constant; in some training years they vary on a few rows, and standardisation inside the ridge pipeline then multiplies held-out values by very large factors. The noise dry run did not flag it because its readings were null either way; its intervals were not checked.",
+ "change": "Knots at the 5th, 23rd, 41st, 59th, 77th and 95th percentiles of each spline variable over the sample's rows (outcome-free); basis columns with standard deviation below 1e-3 dropped. Nothing else changes: same rows, blocks, model, seed, draws and reading rules for R13 and R14.",
+ "check_before_run": "s105 a1dry on noise outcomes: readings null and widest 95% interval 0.039 (out/s105_log_a1_dry.txt).",
+ "scope": "R13 and R14 are read from out/s105_emb3_a1.json. R10, R10b, R11, R12 and R15 stand from the frozen run (out/s105_emb3.json); none of their arms contains SPL.",
+ "code_note": "scripts/s105_emb3_test.py was edited in place to add the a1 stages; with stage run/dry its code path is unchanged, but its file hash in PROTOCOL_EMB3.sha256 no longer matches the edited file. The frozen outputs are unchanged."
+}

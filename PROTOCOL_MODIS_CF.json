@@ -1,0 +1,26 @@
+{
+ "protocol": "declared-test-1 MODIS cloud-fraction addendum (M1)",
+ "declared": "2026-10-30 ~05:30, before any MODIS cloud-fraction value for an analysis date was read. One out-of-scope snapshot (Aqua, Region1 box, 2022-06-15: outside every analysis year and season) was fetched to check format and colormap decoding.",
+ "question": "The kernel's gain is 0.072 on image-derived afternoon cloud change (P1) and 0.006 on CERES total cloud change. Which of two differences carries the drop: (a) the cloud algorithm (P1 thresholds visible brightness; MODIS MOD06/MYD06 Cloud_Fraction comes from the MOD35 cloud mask, which uses infrared and visible tests) or (b) the sampling (P1 uses all pixels valid in both images; CERES uses 1-degree cells with footprints from both passes, aggregated over +-3 h)?",
+ "data": "NASA GIBS layers MODIS_Terra_Cloud_Fraction_Day and MODIS_Aqua_Cloud_Fraction_Day (MOD06_L2/MYD06_L2 5 km Cloud_Fraction, rendered on the 2 km GIBS grid), via the Worldview snapshot API: same boxes as the images, PNG 1050x700 (half the image resolution, each MODIS pixel = a 2x2 block of image pixels). Values decoded exactly from colormap MODIS_Cloud_Fraction.xml (0-100 %, 127 = fill); transparent pixels = no data.",
+ "pairs": "Only pairs in the declared P1 sets: 4,663 (2007-2017) and 3,558 (untouched years 2003-2006, 2018-2021).",
+ "outcomes": {
+  "primary": "dCFm = mean MODIS CF (Aqua) - mean MODIS CF (Terra), over MODIS pixels valid in both MODIS images and whose 2x2 image block is entirely in the P1 common mask. 2007-2017.",
+  "secondary": [
+   "S1 = image dCF (same cloud mask as P1) restricted to the CERES common 1-degree cells of that pair (frozen alignment out/ceres_alignment.json). Same algorithm, CERES sampling.",
+   "S2 = dCFm restricted to the same CERES common cells. MODIS algorithm, CERES sampling.",
+   "dCFm on the untouched years (same definition).",
+   "Spearman agreement of P1 dCF with dCFm, S1 with S2, S2 with CERES dCFc; and image cf_terra_common with MODIS cfm_terra_common."
+  ]
+ },
+ "exclusions": "P1 set as declared; plus pairs whose MODIS common pixels are < 50% of the image common area (primary), or with CERES common cells < 30% (S1, S2, as in C1).",
+ "comparator": "B + P1x + M, with M = [cfm_terra_common, mcommon_frac] (MODIS morning state and coverage). For S1/S2 additionally the C1 CERES state Cc.",
+ "kernel": "the same 29 coordinates (out/s09_subset.json).",
+ "model_and_rule": "Unchanged from declared-test-1: ridge (RidgeCV) leave-one-year-out, 2,000 year-bootstrap, within-year kernel permutations (200 primary, 50 secondary), HGB secondary; dR2 >= 0.02 with lower 95% bound > 0 -> SCOPED_CONTRIBUTION_DEMONSTRATED; lower bound > 0 and dR2 < 0.02 -> DETECTABLE_BELOW_WORTHWHILE; else NOT_SUPPORTED_IN_TESTED_SCOPE.",
+ "readings_declared_in_advance": {
+  "dCFm SCOPED and S1 near P1": "algorithm and sampling both leave the gain; the CERES drop sits in CERES-specific processing (footprints, hourly aggregation).",
+  "dCFm SCOPED and S1 near CERES dCFc": "sampling to 1-degree common cells carries the drop.",
+  "dCFm well below P1": "a large part of the P1 gain is tied to the visible-threshold cloud mask the kernel's images share with the outcome.",
+  "otherwise": "reported as measured, with the S1/S2 contrasts."
+ }
+}

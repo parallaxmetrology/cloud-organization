@@ -1,0 +1,18 @@
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}llXl@{}}
+\toprule
+Protocol & Entry & Role in this paper & SHA-256 (first 12) \\
+\midrule
+\texttt{PROTOCOL\_REPLICATION} & 4 & sample B: untouched years, declared before their data & \texttt{d4b8905833ce} \\
+\texttt{PROTOCOL\_NEWREGIONS} & 9 & sample C: new regions, declared before their data & \texttt{301494a7581a} \\
+\texttt{PROTOCOL\_H2H} & 33 & metrics, structural reader and DINOv2 on all task-samples & \texttt{ea32e45457b5} \\
+\texttt{PROTOCOL\_EMB} & 37 & decoded microphysics control; whole-scene, labels, albedo, labeller agreement & \texttt{764d6e533854} \\
+\texttt{PROTOCOL\_EMB2} & 38 & CLIP; Level-3 cloud-property control & \texttt{61051d894568} \\
+\texttt{PROTOCOL\_EMB3} & 39 & viewing geometry, MODIS-field metrics, cover splines, high cloud, all controls; albedo with geometry & \texttt{1d10a89b024b} \\
+\texttt{PROTOCOL\_EMB3\_A1} & 39 & amendment: corrected cover splines (two readings) & \texttt{d7a7dc17559a} \\
+\texttt{PROTOCOL\_NAME} & 40 & how much of the embedding's extra prediction named measures reproduce & \texttt{ebc83290876e} \\
+\texttt{PROTOCOL\_EMB4\_P1} & 41 & cloud-trained embedding against the metrics and DINOv2 & \texttt{\shaEMBfourPone} \\
+\texttt{PROTOCOL\_EMB4\_P2} & 41 & satellite-trained embedding and its web-trained twin & \texttt{\shaEMBfourPtwo} \\
+\bottomrule
+\end{tabularx}
+\end{center}

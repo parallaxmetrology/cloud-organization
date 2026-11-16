@@ -1,0 +1,36 @@
+{
+ "protocol": "declared-test-1 meteorology addendum (MET1)",
+ "declared": "2026-10-30 ~19:00, before any MERRA-2 value for an analysis date was fetched. Checks made only on out-of-scope dates (2022-06-14 to 2022-07-08): access through NASA cloud OPeNDAP with the Earthdata token, server-side box cut-out, 700 hPa level index, feature values physically plausible (LTS 11-16 K, EIS -4 to 1 K, RH700 9-62%).",
+ "question": "On MODIS cloud change (cloud algorithm independent of the image threshold) the kernel adds 0.018 (2007-2017) and 0.024 (untouched years). Does that survive the standard large-scale controls on low cloud at the time of the morning image?",
+ "timing": "Terra pass UTC = image date D 00:00 + (10.5 - box-centre lon/15) h with no wrap (scripts/passtime.py). Region2 Terra = D-1 23:12 UTC, matching the CERES alignment. The same correction is applied to the ERA5 wind features W (see PROTOCOL_AMENDMENTS.md, timing correction of 2026-10-30), and the corrected W is used here.",
+ "source": "MERRA-2 (GMAO), M2T1NXSLV hourly single-level and M2I3NPASM 3-hourly pressure-level (700 hPa), via opendap.earthdata.nasa.gov; scripts/merra2.py, scripts/s27_fetch_merra2.py.",
+ "features_MET": {
+  "sampling": "box mean over MERRA-2 grid points inside the region box; SLV = mean of hourly means within Terra time +-1.5 h; 700 hPa = linear interpolation between the bracketing 3-hourly instants",
+  "sst": "TS (skin temperature; ocean boxes)",
+  "lts": "theta700 - theta_surface (TS, PS)",
+  "eis": "Wood & Bretherton 2006: LTS - Gamma_m850 (z700 - z_LCL), z_LCL = 125 (T2M - T2MDEW)",
+  "eis_sd": "spatial SD of EIS over the box",
+  "rh700, qv700, omega700": "700 hPa relative humidity (%), specific humidity (g/kg), vertical velocity (Pa/s)",
+  "omega500": "SLV OMEGA500",
+  "tqv": "column water vapour",
+  "t2m_minus_sst": "air-sea temperature difference",
+  "rh2m, qv2m": "near-surface humidity",
+  "sst_adv": "-(U10 dSST/dx + V10 dSST/dy), K/day (cold-air advection)",
+  "pbltop": "PBL top pressure (hPa)",
+  "t850": "850 hPa temperature",
+  "excluded": "all MERRA-2 cloud variables (cloud water/ice, cloud-top pressure/temperature); no afternoon (Aqua-time) meteorology"
+ },
+ "tests": {
+  "MET1 (primary)": "kernel gain on MODIS cloud change dCFm over B + P1x + Mc + W + MET, M1 primary set (MODIS common area >= 50%), 2007-2017, 200 permutations.",
+  "MET1_ref, MET1_wind": "same rows, comparator B + P1x + Mc, and B + P1x + Mc + W (50 permutations).",
+  "MET2 (secondary)": "P1 image cloud change dCF over B + P1x + W + MET, with ref B + P1x and wind-only B + P1x + W, P1 set.",
+  "secondary": "all of the above on the untouched years (50 permutations)."
+ },
+ "model_and_rule": "Unchanged: ridge (RidgeCV) leave-one-year-out, 2,000 year-bootstrap, within-year kernel permutations, HGB secondary, median imputation inside folds, same decision labels.",
+ "readings_declared_in_advance": {
+  "retained fraction": "MET1 dR2 / MET1_ref dR2 on the same rows",
+  "MET1 SCOPED or DETECTABLE and retained > 80%": "the kernel's gain on independently detected cloud is not large-scale meteorology as measured here",
+  "retained 50-80%": "partly meteorology",
+  "retained <= 50% or MET1 NOT_SUPPORTED": "the gain on independently detected cloud is largely the large-scale state the clouds express; reported as such"
+ }
+}

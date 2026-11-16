@@ -1,0 +1,39 @@
+{
+ "protocol": "SK2: is disagreement a mixture? Seek test on spatially cancelling observer disagreement and on human disagreement, with a new across-window representation",
+ "declared": "2026-10-31, before any statistic relating the across-window representation to any outcome, and before D_cancel was computed. Known at declaration: SK1 results (entry 11), including that the kernel's window medians add ~0.003 on per-pass instrument disagreement beyond cover in r1 and n1, and that the human-trained ambiguity score ranks mixed-form scenes highest (contact sheet). The mixture hypothesis comes from that sheet. Per-window readings were extracted by s38 (images only); a dry run with noise outcomes checked the pipeline.",
+ "hypothesis": "Observers disagree where a scene holds several forms of organization at once. Scene readings so far are window medians, which discard that. The spread of kernel readings across a scene's windows (mixture) should predict where the image mask and MODIS disagree in both directions at once, and where human labelers disagree, beyond cover, the window-median kernel and the same spread computed on conventional window metrics.",
+ "units": "Terra passes of the SK1 sets (orig 2007-2017 SFFG regions, r1 untouched years, n1 new regions); scenes with >= 4 windows. Human bearing: labelled Terra scenes with >= 3 classifications (orig).",
+ "outcomes": {
+  "D_cancel": "2 * min(FP, FN) per pass on the MODIS common area: the part of image-vs-MODIS disagreement that occurs in both directions and cancels in the mean (D_inst minus |mean image cover - mean MODIS cover|). Never computed before.",
+  "dis": "1 - iou_mean (labeler disagreement), labelled Terra scenes."
+ },
+ "representation": {
+  "windows": "as scene.read_scene: W = 256, up to 16 fully valid windows (s38, cached in out/windows_sk2)",
+  "kernel_spread": "IQR across windows of each of the 29 kernel coordinates (29 columns)",
+  "k_mix": "mean pairwise Euclidean distance between windows in the 29 kernel coordinates, each standardised by the median and IQR of all windows of the orig Terra scenes (images only); pairs need at least half the coordinates present",
+  "symmetric conventional spread": "IQR across windows of the 14 cloudmetrics window metrics plus window cloud fraction, grey mean, grey SD (17 columns) and m_mix, the same distance on those 17"
+ },
+ "comparators": {
+  "SK2a": "Cs of SK1 (sample's B + cimg, cfm, cimg*cfm, cimg(1-cimg), cfm(1-cfm), MODIS common fraction, glint < 25 and < 40 deg) + 29 window-median kernel coordinates + 17 conventional spreads + m_mix",
+  "SK2b": "B + n_class + 29 window-median kernel coordinates + 17 conventional spreads + m_mix",
+  "SK2c": "Cs only (window-median kernel added; re-aims SK1b to D_cancel; reported)"
+ },
+ "tests": {
+  "SK2a_mixture_instruments": "Gain on D_cancel from adding kernel_spread + k_mix (30 columns) to the SK2a comparator; r1 and n1 primary, orig reported.",
+  "SK2b_mixture_humans": "Gain on dis from adding kernel_spread + k_mix to the SK2b comparator; labelled orig Terra scenes (labels seen in P2; representation new).",
+  "SK2c_medians": "Gain on D_cancel from the window-median kernel over Cs; all samples; reported."
+ },
+ "machinery": "Leave-one-year-out; ridge and HGB (as s11) co-primary; refit year bootstrap (ridge 500, HGB 200, folds = original year); a test passes if, for either model, the point gain > 0 and the 1.25th percentile > 0 (Bonferroni over two models). Conditional permutation of the added block (part explained by the comparator kept, remainder permuted within year), ridge, 200 draws, reported. Direction: Spearman of k_mix with the ridge comparator residual, year-bootstrap 95% interval; declared positive (more mixture, more disagreement).",
+ "readings_declared_in_advance": {
+  "MIXTURE_SEEN_BY_BOTH": "SK2a passes with positive direction in r1 or n1, and SK2b passes with positive direction",
+  "MIXTURE_SEEN_BY_INSTRUMENTS": "SK2a passes with positive direction in r1 or n1; SK2b does not",
+  "MIXTURE_SEEN_BY_HUMANS_ONLY": "SK2b passes with positive direction; SK2a does not in r1 or n1",
+  "INVERSE_MIXTURE": "else, SK2a passes with negative direction in r1 or n1",
+  "NOT_FOUND_IN_TESTED_SCOPE": "otherwise; an operating window for this representation (window size 256, IQR spread) and these outcomes",
+  "suffix": "'(replicated in both untouched samples)' when SK2a passes with positive direction in both r1 and n1"
+ },
+ "use_readout": "Per sample: share of the 10% of passes flagged by (i) full comparator, (ii) full comparator + mixture (boosting, out of fold), (iii) k_mix alone, (iv) m_mix alone that fall in the true top 10% of D_cancel; D_cancel by k_mix decile. Descriptive.",
+ "seeds": "numpy default_rng(20261102) + fixed offsets",
+ "scripts": ["scripts/s38_extract_windows.py (images only)", "scripts/s39_sk2.py (run; dry = noise outcomes, few draws)", "scripts/s36_seek.py (assembly and models, unchanged, hash in PROTOCOL_SEEK.sha256)"],
+ "outputs": ["out/windows_sk2/", "out/s39_sk2.json", "out/writeup_fig/sk2_contact.jpg"]
+}

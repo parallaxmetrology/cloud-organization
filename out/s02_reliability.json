@@ -1,0 +1,72 @@
+{
+ "D_pixel_n>=3": {
+  "pairs": 2306,
+  "spearman": 0.086,
+  "ci95": [
+   0.044,
+   0.127
+  ]
+ },
+ "D_pixel_n>=4": {
+  "pairs": 1083,
+  "spearman": 0.084,
+  "ci95": [
+   0.019,
+   0.145
+  ]
+ },
+ "iou_mean_n>=3": {
+  "pairs": 2306,
+  "spearman": 0.234,
+  "ci95": [
+   0.195,
+   0.273
+  ]
+ },
+ "iou_mean_n>=4": {
+  "pairs": 1083,
+  "spearman": 0.277,
+  "ci95": [
+   0.217,
+   0.335
+  ]
+ },
+ "touched_frac_n>=3": {
+  "pairs": 2430,
+  "spearman": 0.312,
+  "ci95": [
+   0.275,
+   0.346
+  ]
+ },
+ "touched_frac_n>=4": {
+  "pairs": 1128,
+  "spearman": 0.334,
+  "ci95": [
+   0.281,
+   0.386
+  ]
+ },
+ "pattern_share_Sugar": {
+  "pairs": 2306,
+  "spearman": 0.483
+ },
+ "pattern_share_Flower": {
+  "pairs": 2306,
+  "spearman": 0.61
+ },
+ "pattern_share_Fish": {
+  "pairs": 2306,
+  "spearman": 0.411
+ },
+ "pattern_share_Gravel": {
+  "pairs": 2306,
+  "spearman": 0.447
+ },
+ "D_by_nclass": {
+  "3": 0.222,
+  "4": 0.224,
+  "5": 0.216,
+  "6": 0.179
+ }
+}

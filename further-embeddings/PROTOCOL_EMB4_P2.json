@@ -1,0 +1,49 @@
+{
+ "name": "EMB4 part 2: a satellite-trained embedding (DINOv3 ViT-L/16, SAT-493M) and its web-trained twin (LVD-1689M)",
+ "date": "2026-11-15",
+ "status": "frozen before the run; hashes in PROTOCOL_EMB4_P2.sha256",
+ "source_draft": "DRAFT_PROTOCOL_EMB4.md revision 2 (snapshot DRAFT_PROTOCOL_EMB4_rev2_snapshot.md, hashes in DRAFT_PROTOCOL_EMB4_rev2.sha256, taken 2026-11-15T14:19:42Z before any part was run). This file freezes the DINOv3 half of that draft without change to arms, rows, model, readings or rules. The split is described in PROTOCOL_EMB4_P1.json.",
+ "prior_exposure": {
+  "known": "all results of entries 33 and 37 to 40 on these rows, and all results of part 1 (out/s109_emb4_p1.json): R16 DOMAIN_MODEL_NOT_BEYOND_METRICS, R17 GENERAL_ADDS_BEYOND_DOMAIN, R18 DOMAIN_NOT_BEYOND_GENERAL, R19 DOMAIN_NOT_BEYOND_ALL_CONTROLS",
+  "not_known": "no E4 or E5 value has been related to the outcome or to any other block",
+  "outcome_free_checks_done": "embedding file checks (shapes, valid-tile counts equal to E3b's, missing values); scripts/s110_neighbour_check.py on E4 and E5, sample A. Found there, without the outcome: 29 components hold 77% (E4) and 80% (E5) of the variance; the nearest scene beyond 5 days is from the same region for 90% (E4) and 87% (E5) of scenes, against 50% for E3. The comparator C0 and the control blocks are unchanged.",
+  "changes_since_the_rev2_draft": "scripts/s109_emb4_test.py gained the p1/p2 split, a restore of sys.argv before worker processes start, and a restriction of the all-dimension points to the part's own arms. The script hashed here is the one hashed in PROTOCOL_EMB4_P1.sha256; it was not changed after part 1 ran."
+ },
+ "models": {
+  "E4": "timm 1.0.30 vit_large_patch16_dinov3.sat493m; 1024-dimensional class-token features; input 256 x 256; mean (0.43, 0.411, 0.296), std (0.213, 0.156, 0.143). Model card: 493 million 512 x 512 Maxar RGB images at 0.6 m resolution.",
+  "E5": "timm 1.0.30 vit_large_patch16_dinov3.lvd1689m; same architecture and training method; input 256 x 256; ImageNet mean and std. Control for E4: a difference between E4 and E5 is training data.",
+  "weights": "timm's Hugging Face repositories (not gated), DINOv3 licence; held in the Hugging Face cache of the original project's Python"
+ },
+ "data": {
+  "scenes": "Terra scenes of the original data/scenes, data/scenes_r1, data/scenes_n1, read in place",
+  "tiling": "T350: the 6 x 4 grid of 350-pixel tiles E and E2 were read on, resized to 256; tile median over valid tiles (fewer than 10% near-black pixels)",
+  "files": "out/emb4_{orig,r1,n1}.npz (E4), out/emb5_{orig,r1,n1}.npz (E5)",
+  "reduction": "29 principal components per arm, fitted without the outcome on the Terra scenes of sample A with at least 4 valid tiles",
+  "unchanged_blocks": "E, C0, CONV, CONVM, GEOM, SPL (amendment A1 knots), MP3, HIGH, built by the original s105_emb3_test.build() imported in place"
+ },
+ "rows": "the rows of part 1 (A 4,657; B 3,554; C 5,978); the script asserts that E4 and E5 have enough valid tiles on every one",
+ "model": "as part 1: ridge (RidgeCV over logspace(-3, 4, 30), median imputation, standard scaling within training folds), leave one calendar year out, each sample separately; refit year-block bootstrap, 500 draws, seed 20261115. BOUNDED = point estimate > 0 and 2.5% bootstrap quantile > 0.",
+ "tests_and_readings": {
+  "ALL": "C0 + CONV + CONVM + GEOM + SPL + MP3 + HIGH, as entry 39",
+  "rule": "the first name if bounded in at least 2 of 3 samples, else the second",
+  "R20_SATELLITE_MODEL": ["g_E4_over_CONV", "SATELLITE_MODEL_BEYOND_METRICS", "SATELLITE_MODEL_NOT_BEYOND_METRICS"],
+  "R21_SATELLITE_BEYOND_WEB_TWIN": ["g_E4_over_CONV_E5", "SATELLITE_ADDS_BEYOND_WEB_TWIN", "SATELLITE_NOT_BEYOND_WEB_TWIN"],
+  "R22_WEB_TWIN_BEYOND_SATELLITE": ["g_E5_over_CONV_E4", "WEB_TWIN_ADDS_BEYOND_SATELLITE", "WEB_TWIN_NOT_BEYOND_SATELLITE"],
+  "R23_SATELLITE_ALL": ["g_E4_over_ALL", "SATELLITE_SURVIVES_ALL_CONTROLS", "SATELLITE_NOT_BEYOND_ALL_CONTROLS"],
+  "combination": "R21 and R22 are read as R17 and R18 are in part 1 (each adds; one adds and the other does not; neither adds = interchangeable at this reduction). Reported reading by reading."
+ },
+ "secondary_reported_not_tested": "g_E5_over_CONV, g_E5_over_ALL; g_E against E4 and against E5 in both directions beyond CONV; g_E_over_ALL_E4, g_E4_over_ALL_E; g_E4 beyond CONV within SHALLOW and within DEEP (entry 39 thresholds, unchanged); E4 and E5 with all 1,024 dimensions beyond CONV (point only)",
+ "interpretation_limits_written_in_advance": [
+  "29 components are taken from embeddings of 384 (E) and 1,024 (E4, E5) dimensions and hold a smaller share of the variance for E4 and E5 than for E3; the all-dimension points are there for that reason.",
+  "E4's training imagery is land at sub-metre scale; a result for E4 is a result for that satellite model, not for satellite training in general.",
+  "E4 and E5 differ from DINOv2 ViT-S/14 (E) in size and training method as well as data; comparisons of E with E4 or E5 are reported without a reading for that reason."
+ ],
+ "dry_run": "outcomes replaced by standard-normal noise, 12 draws (s109_emb4_test.py p2 dry); log out/s109_log_p2_dry.txt and out/s109_emb4_p2_dry.json kept. Any non-null reading is a pipeline fault to fix before freezing.",
+ "scripts": {
+  "scripts/emb_common.py": "tilings, validity rule, aggregation",
+  "scripts/s108_embed_dinov3.py": "E4 and E5; the original project's Python (timm 1.0.30), used and not modified",
+  "scripts/s109_emb4_test.py": "the test, run as 'p2 run'",
+  "scripts/s110_neighbour_check.py": "outcome-free check, not part of the test"
+ },
+ "original_project": "read in place at /Volumes/Temp_flex/cloud-organization and not modified; ORIGINAL_INPUTS.sha256 and the state checksum (out/ORIG_state_before.txt) are checked at freezing and after the run."
+}

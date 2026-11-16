@@ -1,0 +1,30 @@
+merra2 requests 12062
+ok data/wind_n1/Region4_-146.5_14.333.json
+ok data/wind_n1/Region4_-139.5_14.333.json
+ok data/wind_n1/Region4_-132.5_14.333.json
+ok data/wind_n1/Region4_-146.5_19.0.json
+ok data/wind_n1/Region4_-139.5_19.0.json
+ok data/wind_n1/Region4_-132.5_19.0.json
+ok data/wind_n1/Region4_-146.5_23.667.json
+ok data/wind_n1/Region4_-139.5_23.667.json
+ok data/wind_n1/Region4_-132.5_23.667.json
+ok data/wind_n1/Region5_-24.5_-21.667.json
+ok data/wind_n1/Region5_-17.5_-21.667.json
+ok data/wind_n1/Region5_-10.5_-21.667.json
+ok data/wind_n1/Region5_-24.5_-17.0.json
+ok data/wind_n1/Region5_-17.5_-17.0.json
+ok data/wind_n1/Region5_-10.5_-17.0.json
+ok data/wind_n1/Region5_-24.5_-12.333.json
+ok data/wind_n1/Region5_-17.5_-12.333.json
+ok data/wind_n1/Region5_-10.5_-12.333.json
+ok data/wind_n1/Region6_68.5_-21.667.json
+ok data/wind_n1/Region6_75.5_-21.667.json
+ok data/wind_n1/Region6_82.5_-21.667.json
+ok data/wind_n1/Region6_68.5_-17.0.json
+ok data/wind_n1/Region6_75.5_-17.0.json
+ok data/wind_n1/Region6_82.5_-17.0.json
+ok data/wind_n1/Region6_68.5_-12.333.json
+ok data/wind_n1/Region6_75.5_-12.333.json
+ok data/wind_n1/Region6_82.5_-12.333.json
+merra2 done {'ok': 12062}
+wind rows 6031

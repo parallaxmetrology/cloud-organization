@@ -1,0 +1,14 @@
+{
+ "protocol": "declared-test-1 wind addendum (W1)",
+ "declared": "2026-10-29, before any wind value was fetched or joined",
+ "question": "Is the kernel's P1 gain explained by low-level wind? Does the kernel still add predictive value for dCF once ERA5 wind at Terra time is in the comparator?",
+ "motivation": "Largest P1 contributors were k_theta and k_gap_theta: directional concentration of image gradients (1 - normalised entropy of an 8-bin gradient-angle histogram). Cloud streets and their anisotropy depend on wind speed, shear and direction, so the kernel could be reading wind from the clouds.",
+ "wind_source": "ERA5 hourly (Open-Meteo archive API, models=era5): wind speed and direction at 10 m and 100 m.",
+ "wind_sampling": "3x3 grid of points per region box at 1/6, 1/2, 5/6 of the lon and lat ranges (lon 180 -> 179.75). Terra time on UTC date D = (10.5 - lon_centre/15) mod 24 h; values averaged over the 3 hours centred on it, then over the 9 points.",
+ "wind_features_W": ["u10", "v10", "speed10", "u100", "v100", "speed100", "shear = speed100 - speed10", "speed10_sd across the 9 points", "dir10_sin", "dir10_cos"],
+ "data": "P1 analysis set exactly as declared-test-1 (4,663 pairs). Nothing else changes: same 29 kernel coordinates, same folds (leave-one-year-out), ridge primary, HGB secondary, 2,000 year-bootstrap, 200 within-year kernel permutations.",
+ "primary": "dR2_W = R2(B + P1x + W + kernel) - R2(B + P1x + W), ridge.",
+ "decision_rule": "Same as declared-test-1: dR2_W >= 0.02 and lower 95% bound > 0 -> gain NOT explained by wind (SCOPED_CONTRIBUTION_DEMONSTRATED holds over wind); lower bound > 0 and dR2_W < 0.02 -> DETECTABLE_BELOW_WORTHWHILE over wind; else NOT_SUPPORTED_IN_TESTED_SCOPE over wind (the gain is largely wind information).",
+ "also_reported": ["fraction of the original gain retained: dR2_W / 0.0718", "R2 of B + W without kernel (does wind itself predict dCF)", "HGB version", "drop-one loss of k_theta and k_gap_theta over B+W (descriptive)", "Spearman of k_theta, k_gap_theta with speed10 and shear on Terra scenes (descriptive)"],
+ "missing": "Wind missing for a day-region: median-imputed inside folds (same pipeline)."
+}

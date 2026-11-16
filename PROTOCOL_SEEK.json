@@ -1,0 +1,33 @@
+{
+ "protocol": "SK1: does the kernel see ambiguity? A seek test aimed at the program's own object (disagreement between observers)",
+ "declared": "2026-10-31, before any statistic relating the kernel, the ambiguity score or human disagreement to the per-pass instrument disagreement level was computed. Status of inputs: per-pass FP/FN for the SFFG regions (orig, r1) were computed on 2026-10-30 inside s26 as components of the change outcome Tthr; only their means and SDs were printed; the level was never an outcome. New-region per-pass values were computed by s36 'prep' with only row and error counts printed. A dry run with the outcome replaced by noise checked the pipeline. Human-disagreement results (P2) are known and motivate the test; they cannot confirm it.",
+ "why": "P2 (labeler disagreement) was the one test aimed at the thesis's own object. Under boosting the kernel roughly doubled explained variance (0.033 to 0.065, gain 0.032 [0.011, 0.052]); the linear primary model showed 0.007 [-0.000, 0.015]. The outcome's repeatability (Terra/Aqua Spearman 0.23-0.28) bounds what any predictor can reach. SK1 asks whether what the kernel reads in human disagreement is a property of the scene that a second, different kind of observer also registers, in years and regions where that was never looked at.",
+ "bearings": {
+  "humans": "labeler disagreement 1 - iou_mean, scenes with >= 3 classifications, SFFG regions 2007-2017 (seen)",
+  "instruments": "D_inst = FP + FN = mean over the MODIS common area of |image cloud mask (2x2 block mean) - MODIS cloud fraction| at a single pass (Terra or Aqua). Samples: orig (SFFG regions 2007-2017), r1 (SFFG regions, 2003-2006 + 2018-2021, never labelled), n1 (new regions R4-R6 2007-2017, never labelled)."
+ },
+ "units": "one row per pass: the Terra and the Aqua scene of each pair with image common area >= 50% and MODIS common area >= 50% (the M1 set); scene needs >= 4 valid windows",
+ "comparator_Cs": "the sample's B (image statistics, gap geometry, day of year, region-season dummies, 14 cloudmetrics) + cimg, cfm (image and MODIS cloud fraction on the common area), cimg*cfm, cimg(1-cimg), cfm(1-cfm), MODIS common-area fraction, glint fractions < 25 and < 40 deg (geometry only), satellite. Disagreement is mechanically largest at mid cover; the cover terms carry that.",
+ "independence_audit": "The image mask and the kernel come from the same pixels; the comparator therefore holds the image cover and its interaction with MODIS cover. Humans judged pattern classes, instruments cloud/no cloud: they share the scene, not the method.",
+ "ambiguity_score": "HGB(random_state=0) fitted once on all labelled scenes (orig), inputs = the 29 kernel coordinates only, target = 1 - iou_mean. Frozen, then applied to every row of every sample. In orig it is in-sample with respect to the labelled scenes (reported, not decisive).",
+ "tests": {
+  "SK1a_transfer": "Gain from adding the ambiguity score (one column) to Cs for D_inst. Leave-one-year-out; ridge (as s11) and HGB (as s11) co-primary. Refit year bootstrap: ridge 500, HGB 200 draws (folds = original year). A sample passes if, for either model, the point gain > 0 and the 1.25th percentile of the bootstrap > 0 (Bonferroni over the two models). Direction: Spearman of the score with the ridge comparator residual, year-bootstrap 95% interval.",
+  "SK1b_direct": "Gain from adding the 29 kernel coordinates to Cs for D_inst. Same models, bootstrap and pass rule. Conditional permutation (kernel = part explained by Cs + within-year-permuted remainder), ridge, 200 draws, reported.",
+  "SK1c_bearing_check": "Labelled orig scenes: Spearman of human disagreement with D_inst at the same pass, raw and between LOYO ridge residuals (human on B + n_class; instrument on Cs). Year-bootstrap 95% intervals.",
+  "SK1d_where_exploratory": "Labelled scenes: boosting gain of all kernel coordinates, generic (k_tex, k_tonal, k_blob, k_edge_density) and distinctive groups on human disagreement over B + n_class. Contact sheet of the six most and six least ambiguous new-region scenes by score. For looking, not deciding.",
+  "USE_readout": "Per sample: flag the 10% of passes with the highest predicted value from (i) the comparator, (ii) comparator + ambiguity score, (iii) comparator + kernel (all boosting, out of fold), (iv) the ambiguity score alone. Precision = share of flagged passes that fall in the true top 10% of D_inst (chance = 10%); lift over chance; D_inst by ambiguity decile; per region. Descriptive: what the score would do as a quality flag for cloud retrievals or for routing scenes to more labelers."
+ },
+ "primary_samples": "r1 and n1 (never labelled, D_inst never an outcome). orig reported, secondary.",
+ "readings_declared_in_advance": {
+  "SEES_AMBIGUITY_REPLICATED": "SK1a passes with positive direction (interval above 0) in both r1 and n1",
+  "SEES_AMBIGUITY": "SK1a passes with positive direction in one of r1, n1",
+  "INVERSE_AMBIGUITY": "else, SK1a passes with negative direction (interval below 0) in r1 or n1: the score marks scenes instruments agree on",
+  "DIRECT_ONLY": "else, SK1b passes in r1 or n1: the kernel predicts instrument disagreement, but not through what it learned from humans",
+  "DIFFERENT_AMBIGUITIES": "else, SK1c partial interval includes 0: humans and instruments disagree about different things here (an operating window)",
+  "NOT_FOUND_IN_TESTED_SCOPE": "otherwise (an operating window for this representation and outcome)"
+ },
+ "gain_scale_note": "The 0.02 threshold set for cloud change is not used here; gains are reported with the comparator R2 and the use readout.",
+ "seeds": "numpy default_rng(20261101) + fixed offsets per test",
+ "scripts": ["scripts/s36_seek.py (stages prep, run; dry = noise outcome, few draws)"],
+ "outputs": ["out/inst_outcome_n1.csv", "out/s36_seek.json", "out/writeup_fig/sk1_contact.jpg"]
+}

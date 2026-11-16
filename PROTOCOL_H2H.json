@@ -1,0 +1,48 @@
+{
+  "name": "H2H: the kernel against conventional organization metrics and an established image embedding",
+  "frozen": "2026-11-02, after the embedding files exist and noise-outcome dry runs (out/s82_h2h_dry.json), before any statistic relating an embedding to any outcome",
+  "declared_exposure": "Known at declaration: entries 1-32. Every task below has been tested with the kernel (K) over a comparator that already contains the conventional metrics (CONV); those results are known. The CONV-only gain over the reduced comparator has not been computed as a reported quantity. No embedding has been related to any outcome.",
+  "question": "On the line's frozen outcomes, measured the same way: how much do conventional organization metrics, the kernel, and a general-purpose image embedding each add over cover/tonal/season/meteorology terms; does the kernel add beyond conventional metrics plus the embedding; does the embedding add beyond conventional metrics plus the kernel; and what does each cost to compute on the same hardware?",
+  "tasks": {
+    "P1": "afternoon MODIS cloud change dCFm from the Terra morning image (PROTOCOL_NEWREGIONS comparator: B + P1 extras + MODIS morning cover + wind + MERRA-2 met), samples orig, r1, n1",
+    "SK2c": "Terra cancelling disagreement D_cancel (comparator B + scene cover/glint terms as SK2c), samples r1, n1",
+    "AQ": "Aqua cancelling disagreement D_cancel (comparator B + scene cover/glint terms), samples r1, n1",
+    "LF": "lidar departure E_P (comparator B + scene cover/glint + passive track terms, PROTOCOL_LF), sample n1"
+  },
+  "rows": "for each task-sample, the rows of its frozen test that also have an embedding with at least 4 valid tiles; all arms are fit on the same rows. SK2c rows are the s36 Terra rows (without the s39 window-file filter).",
+  "blocks": {
+    "C0": "the task comparator with the 13 conventional metrics removed",
+    "CONV": "iorg, scai, cop, open_sky, num_obj, mean_len, max_len, mean_ecc, orientation, fractal_dim, spec_slope, spec_aniso, spec_len_median (computed on the image mask, already in every frozen comparator)",
+    "K": "the 29 window-median kernel coordinates",
+    "E": "DINOv2 ViT-S/14 (lvd142m) tile-median CLS embedding, 6 x 4 tiles of 350 px, PCA to 29 components fitted on all orig Terra scenes (images only); same image as K (Terra morning for P1/SK2c, Aqua for AQ/LF)"
+  },
+  "gains": {
+    "g_CONV": "C0+CONV vs C0",
+    "g_K": "C0+K vs C0",
+    "g_E": "C0+E vs C0",
+    "g_K_over_CONV": "C0+CONV+K vs C0+CONV (the original tests' form)",
+    "g_E_over_CONV": "C0+CONV+E vs C0+CONV",
+    "g_K_over_CONV_E": "C0+CONV+E+K vs C0+CONV+E (primary)",
+    "g_E_over_CONV_K": "C0+CONV+K+E vs C0+CONV+K (primary)"
+  },
+  "models": "ridge (RidgeCV, as s36) and histogram gradient boosting (as s36); out-of-fold leaving one year out",
+  "intervals": "ridge: refit year-block bootstrap, 500 draws, all gains on the same draw, seed 20261104, plus the paired difference g_K - g_E per draw. Boosting: point gains only, compared with a noise floor (the same gains on 10 standard-normal outcomes per task-sample, seed 20261104); a boosting gain is ABOVE_NOISE when it exceeds the largest of its 10 noise gains",
+  "readings": {
+    "per task-sample": "a gain is BOUNDED when the ridge point gain > 0 and its 2.5% bootstrap quantile > 0",
+    "KERNEL_BEYOND_EMBEDDING": "g_K_over_CONV_E BOUNDED (ridge) in at least 5 of the 8 task-samples",
+    "EMBEDDING_BEYOND_KERNEL": "g_E_over_CONV_K BOUNDED (ridge) in at least 5 of the 8 task-samples",
+    "boosting": "reported per gain as ABOVE_NOISE or not; not part of the readings",
+    "note": "both readings are reported; they are not exclusive"
+  },
+  "secondary": [
+    "E with 64 PCA components and E as the tile-mean instead of the median (ridge only)",
+    "cost: wall time per scene for CONV, K (vendor kernel + window extraction) and E on the same machine (Apple M1 Max, 32 GB; E on the Metal GPU), measured on the same 100 scenes"
+  ],
+  "caveats_declared": [
+    "DINOv2-S is a general-purpose natural-image model, not trained on satellite imagery; a remote-sensing foundation model on multispectral data is a different comparison",
+    "PCA to 29 components matches the kernel block's size; the embedding's full 384 dimensions are only in the secondary",
+    "the kernel results on these tasks are already known; the embedding results are not"
+  ],
+  "status": "frozen; results recorded whichever way they fall",
+  "design_change_before_freeze": "The first dry run (12 ridge, 4 boosting draws) showed boosting gains of up to +0.02 R2 on pure-noise outcomes, bounded on 4 draws in 7 of 8 task-samples, and none for ridge (out/s82_h2h_dry_v1.json). Readings were therefore moved to ridge only, and boosting is reported against a measured noise floor."
+}

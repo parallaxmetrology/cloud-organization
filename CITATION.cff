@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Learned image embeddings as a baseline for cloud-organization metrics: afternoon cloud change over the trade-wind oceans"
+type: article
+authors:
+  - family-names: Parrish
+    given-names: Russell
+    orcid: https://orcid.org/0009-0008-9781-7995
+version: "preprint draft"
+date-released: 2026-11-15
+license: CC-BY-4.0
+url: https://parallaxmetrology.com/Cloud_Organization_PAPER.html
+repository-code: https://github.com/parallaxmetrology/cloud-organization
+keywords: [cloud organization, trade-wind cumulus, image embeddings, self-supervised learning, MODIS, organization metrics, pre-specified analysis]
+abstract: >
+  From morning MODIS Terra scenes over six trade-wind regions, pretrained image embeddings predict the change
+  in cloud fraction to the Aqua overpass three hours later better than 13 standard organization metrics, out of
+  sample by year, in an original sample, additional years and new regions, and beyond viewing geometry, cloud
+  properties and nonlinear cover. A satellite-trained DINOv3 model gives the largest gains; an embedding trained
+  on cloud imagery does not add beyond the metrics. Each confirmatory analysis was fixed and hashed before it was run.

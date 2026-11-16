@@ -1,0 +1,12 @@
+r1 3554 errors 0
+n1 5978 errors 0
+r1 Terra {'n': 3554, 'L1_ridge_R2': 0.84, 'L1_hgb_R2': 0.8075, 'L1+coxmunk_ridge_R2': 0.8494, 'L1+coxmunk_hgb_R2': 0.8133}
+  rho leftover {'cm_mean': -0.044, 'cm_clear': -0.044, 'cm_q90': -0.06, 'cm_a05': -0.047, 'cm_a15': 0.043}  rho FP {'cm_mean': 0.023, 'cm_clear': 0.188, 'cm_q90': 0.027, 'cm_a05': 0.014, 'cm_a15': 0.196}
+r1 Aqua {'n': 3554, 'L1_ridge_R2': 0.8613, 'L1_hgb_R2': 0.8364, 'L1+coxmunk_ridge_R2': 0.8692, 'L1+coxmunk_hgb_R2': 0.8394}
+  rho leftover {'cm_mean': -0.009, 'cm_clear': -0.031, 'cm_q90': -0.013, 'cm_a05': -0.023, 'cm_a15': 0.046}  rho FP {'cm_mean': -0.115, 'cm_clear': 0.057, 'cm_q90': -0.087, 'cm_a05': -0.132, 'cm_a15': 0.149}
+r1 persist {'L1_ridge': 0.377, 'L1_hgb': 0.287, 'L1+coxmunk_ridge': 0.335, 'L1+coxmunk_hgb': 0.291} lag1 {'L1_ridge': 0.149, 'L1_hgb': 0.123, 'L1+coxmunk_ridge': 0.093, 'L1+coxmunk_hgb': 0.102}
+n1 Terra {'n': 5978, 'L1_ridge_R2': 0.8812, 'L1_hgb_R2': 0.8468, 'L1+coxmunk_ridge_R2': 0.8893, 'L1+coxmunk_hgb_R2': 0.8529}
+  rho leftover {'cm_mean': -0.052, 'cm_clear': -0.061, 'cm_q90': -0.057, 'cm_a05': -0.051, 'cm_a15': -0.02}  rho FP {'cm_mean': -0.307, 'cm_clear': -0.002, 'cm_q90': -0.304, 'cm_a05': -0.338, 'cm_a15': 0.037}
+n1 Aqua {'n': 5978, 'L1_ridge_R2': 0.8841, 'L1_hgb_R2': 0.8591, 'L1+coxmunk_ridge_R2': 0.8938, 'L1+coxmunk_hgb_R2': 0.8605}
+  rho leftover {'cm_mean': -0.034, 'cm_clear': -0.076, 'cm_q90': -0.032, 'cm_a05': -0.037, 'cm_a15': -0.005}  rho FP {'cm_mean': -0.356, 'cm_clear': -0.078, 'cm_q90': -0.353, 'cm_a05': -0.38, 'cm_a15': 0.027}
+n1 persist {'L1_ridge': 0.411, 'L1_hgb': 0.389, 'L1+coxmunk_ridge': 0.364, 'L1+coxmunk_hgb': 0.394} lag1 {'L1_ridge': 0.141, 'L1_hgb': 0.126, 'L1+coxmunk_ridge': 0.092, 'L1+coxmunk_hgb': 0.129}

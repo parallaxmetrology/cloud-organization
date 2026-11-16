@@ -1,0 +1,24 @@
+jobs 503 rows {'orig': 4659, 'r1': 3554, 'n1': 5978}
+orig n 4659
+  K_from_E         median 0.695  min 0.014  max 0.768
+  K_from_CONV      median 0.679  min 0.003  max 0.855
+  K_from_E64_hgb   median 0.660  min 0.041  max 0.735
+  CONV_from_E      median 0.663  min 0.233  max 0.763
+  E_from_K         median 0.086  min 0.008  max 0.702
+  E_from_CONV      median 0.035  min -0.014  max 0.510
+  E_from_KCONV     median 0.100  min 0.005  max 0.708
+r1 n 3554
+  K_from_E         median 0.710  min 0.007  max 0.798
+  K_from_CONV      median 0.690  min 0.003  max 0.873
+  CONV_from_E      median 0.709  min 0.261  max 0.798
+  E_from_K         median 0.089  min 0.034  max 0.724
+  E_from_CONV      median 0.042  min -0.002  max 0.540
+  E_from_KCONV     median 0.097  min 0.038  max 0.730
+n1 n 5978
+  K_from_E         median 0.709  min 0.051  max 0.857
+  K_from_CONV      median 0.588  min 0.023  max 0.833
+  CONV_from_E      median 0.734  min 0.486  max 0.790
+  E_from_K         median 0.299  min 0.107  max 0.782
+  E_from_CONV      median 0.138  min 0.038  max 0.606
+  E_from_KCONV     median 0.336  min 0.126  max 0.787
+done 205 s

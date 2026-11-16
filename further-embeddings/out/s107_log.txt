@@ -1,0 +1,8 @@
+# 2026-11-15 06:59 torch 2.5.1 device mps arm64 model fixednorm-stage-2 limit 16
+orig	scenes 16	seconds 50	per_scene_ms 3137.5	zero_tile_T180 0	zero_tile_T350 0
+# 2026-11-15 07:04 torch 2.5.1 device mps arm64 model fixednorm-stage-2 limit 96
+orig	scenes 96	seconds 57	per_scene_ms 593.1	zero_tile_T180 1	zero_tile_T350 1
+# 2026-11-15 07:08 torch 2.5.1 device mps arm64 model fixednorm-stage-2 limit None
+orig	scenes 4874	seconds 1288	per_scene_ms 264.2	zero_tile_T180 65	zero_tile_T350 65
+r1	scenes 3630	seconds 978	per_scene_ms 269.5	zero_tile_T180 46	zero_tile_T350 47
+n1	scenes 6031	seconds 1583	per_scene_ms 262.6	zero_tile_T180 27	zero_tile_T350 28

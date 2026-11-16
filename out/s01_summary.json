@@ -1,0 +1,44 @@
+{
+ "scenes": 9744,
+ "classifications": 30310,
+ "scenes_ge2": 8754,
+ "scenes_ge3": 6976,
+ "scenes_ge4": 4741,
+ "day_region_units_all": 4987,
+ "day_region_units_ge3": 4546,
+ "days": 3004,
+ "years": [
+  "2007",
+  "2008",
+  "2009",
+  "2010",
+  "2011",
+  "2012",
+  "2013",
+  "2014",
+  "2015",
+  "2016",
+  "2017"
+ ],
+ "by_region_season": "{('Region1', 'DJF'): 1931, ('Region1', 'MAM'): 1971, ('Region2', 'DJF'): 1936, ('Region3', 'DJF'): 1943, ('Region3', 'SON'): 1963}",
+ "iou_overall_mean_of_pairs": null,
+ "ge3_iou_mean_median": 0.1241378166598536,
+ "ge3_iou_mean_IQR": [
+  0.049441327531738716,
+  0.24217497095073032
+ ],
+ "ge3_D_median": 0.22234706083390293,
+ "ge3_D_IQR": [
+  0.19989703350888804,
+  0.2624830052215697
+ ],
+ "ge3_D_nan": 184,
+ "pattern_iou_median_ge3": {
+  "Sugar": 0.07606586303759574,
+  "Flower": 0.09606568593910367,
+  "Fish": 0.0,
+  "Gravel": 0.0
+ },
+ "terra_aqua_pairs_ge3": 2306,
+ "terra_aqua_D_spearman": 0.08631456509375054
+}

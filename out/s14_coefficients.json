@@ -1,0 +1,185 @@
+{
+ "full_R2": 0.4410244847758955,
+ "alpha": 204.33597178569437,
+ "kernel": [
+  {
+   "coord": "k_theta",
+   "std_coef": -0.0019,
+   "drop_one_loss": 0.007
+  },
+  {
+   "coord": "k_gap_theta",
+   "std_coef": 0.0058,
+   "drop_one_loss": 0.005
+  },
+  {
+   "coord": "k_g4_oent",
+   "std_coef": -0.0042,
+   "drop_one_loss": 0.0048
+  },
+  {
+   "coord": "k_edge_density",
+   "std_coef": 0.0047,
+   "drop_one_loss": 0.0023
+  },
+  {
+   "coord": "k_tonal_shadow",
+   "std_coef": -0.0027,
+   "drop_one_loss": 0.0018
+  },
+  {
+   "coord": "k_g4_slope",
+   "std_coef": -0.0025,
+   "drop_one_loss": 0.0017
+  },
+  {
+   "coord": "k_tonal_high",
+   "std_coef": -0.0019,
+   "drop_one_loss": 0.0014
+  },
+  {
+   "coord": "k_r_v",
+   "std_coef": 0.0042,
+   "drop_one_loss": 0.0007
+  },
+  {
+   "coord": "k_tex_entropy_coarse",
+   "std_coef": 0.0005,
+   "drop_one_loss": -0.0
+  },
+  {
+   "coord": "k_tex_energy_coarse",
+   "std_coef": 0.0018,
+   "drop_one_loss": -0.0
+  },
+  {
+   "coord": "k_g2_void",
+   "std_coef": 0.0023,
+   "drop_one_loss": -0.0002
+  },
+  {
+   "coord": "k_blob_count",
+   "std_coef": 0.0021,
+   "drop_one_loss": -0.0002
+  },
+  {
+   "coord": "k_blob_density",
+   "std_coef": 0.0021,
+   "drop_one_loss": -0.0002
+  },
+  {
+   "coord": "k_island_spread",
+   "std_coef": -0.0001,
+   "drop_one_loss": -0.0002
+  },
+  {
+   "coord": "k_mu",
+   "std_coef": 0.0003,
+   "drop_one_loss": -0.0003
+  },
+  {
+   "coord": "k_tex_contrast_coarse",
+   "std_coef": -0.0017,
+   "drop_one_loss": -0.0003
+  },
+  {
+   "coord": "k_tex_homogeneity_coarse",
+   "std_coef": 0.0017,
+   "drop_one_loss": -0.0003
+  },
+  {
+   "coord": "k_rho_r",
+   "std_coef": -0.0024,
+   "drop_one_loss": -0.0004
+  },
+  {
+   "coord": "k_g2_cut",
+   "std_coef": 0.0016,
+   "drop_one_loss": -0.0004
+  },
+  {
+   "coord": "k_tex_entropy_fine",
+   "std_coef": 0.0001,
+   "drop_one_loss": -0.0004
+  },
+  {
+   "coord": "k_tex_homogeneity_fine",
+   "std_coef": -0.0002,
+   "drop_one_loss": -0.0004
+  },
+  {
+   "coord": "k_drain_confidence",
+   "std_coef": -0.0007,
+   "drop_one_loss": -0.0004
+  },
+  {
+   "coord": "k_g1_centroid_path_length",
+   "std_coef": 0.0013,
+   "drop_one_loss": -0.0004
+  },
+  {
+   "coord": "k_blob_size_mean",
+   "std_coef": -0.0019,
+   "drop_one_loss": -0.0005
+  },
+  {
+   "coord": "k_tex_energy_fine",
+   "std_coef": 0.001,
+   "drop_one_loss": -0.0007
+  },
+  {
+   "coord": "k_g2_AR",
+   "std_coef": -0.0004,
+   "drop_one_loss": -0.0008
+  },
+  {
+   "coord": "k_tonal_mid",
+   "std_coef": 0.0005,
+   "drop_one_loss": -0.001
+  },
+  {
+   "coord": "k_nils",
+   "std_coef": 0.004,
+   "drop_one_loss": -0.0012
+  },
+  {
+   "coord": "k_g2_nvoids",
+   "std_coef": 0.0005,
+   "drop_one_loss": -0.0033
+  }
+ ],
+ "top_baseline": [
+  {
+   "f": "cf_terra_common",
+   "std_coef": -0.0074
+  },
+  {
+   "f": "rs_Region3_SON",
+   "std_coef": -0.0069
+  },
+  {
+   "f": "aqua_gap_x",
+   "std_coef": 0.0068
+  },
+  {
+   "f": "g_p25",
+   "std_coef": 0.0066
+  },
+  {
+   "f": "gap_x",
+   "std_coef": 0.0063
+  },
+  {
+   "f": "cop",
+   "std_coef": -0.0055
+  },
+  {
+   "f": "rs_Region1_DJF",
+   "std_coef": 0.0054
+  },
+  {
+   "f": "max_len",
+   "std_coef": 0.0051
+  }
+ ]
+}

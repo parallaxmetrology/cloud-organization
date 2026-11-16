@@ -1,0 +1,435 @@
+{
+ "selected": [
+  "k_r_v",
+  "k_mu",
+  "k_rho_r",
+  "k_theta",
+  "k_g2_void",
+  "k_g2_nvoids",
+  "k_g2_AR",
+  "k_g2_cut",
+  "k_g4_oent",
+  "k_g4_slope",
+  "k_tex_entropy_fine",
+  "k_tex_homogeneity_fine",
+  "k_tex_energy_fine",
+  "k_tex_contrast_coarse",
+  "k_tex_entropy_coarse",
+  "k_tex_homogeneity_coarse",
+  "k_tex_energy_coarse",
+  "k_blob_count",
+  "k_blob_density",
+  "k_blob_size_mean",
+  "k_island_spread",
+  "k_drain_confidence",
+  "k_edge_density",
+  "k_nils",
+  "k_gap_theta",
+  "k_tonal_shadow",
+  "k_tonal_mid",
+  "k_tonal_high",
+  "k_g1_centroid_path_length"
+ ],
+ "table": {
+  "k_delta_x": {
+   "sd_terra": 0.012513942021553327,
+   "missing": 0.0,
+   "jpeg_q40": 0.046364994627026646,
+   "worldview": 0.17539364394285173,
+   "grid_shift": 1.126135932771862,
+   "keep": false
+  },
+  "k_delta_y": {
+   "sd_terra": 0.017372825278821256,
+   "missing": 0.0,
+   "jpeg_q40": 0.06246566941632175,
+   "worldview": 0.1416338825757917,
+   "grid_shift": 0.7559959123949442,
+   "keep": false
+  },
+  "k_r_v": {
+   "sd_terra": 0.04166622620967659,
+   "missing": 0.0,
+   "jpeg_q40": 0.1508805012029141,
+   "worldview": 0.14676058460453356,
+   "grid_shift": 0.36804588278866185,
+   "keep": true
+  },
+  "k_mu": {
+   "sd_terra": 0.05322189488648017,
+   "missing": 0.0,
+   "jpeg_q40": 0.08136071603472517,
+   "worldview": 0.1525621638978498,
+   "grid_shift": 0.4488228923530607,
+   "keep": true
+  },
+  "k_rho_r": {
+   "sd_terra": 4.02413291867834,
+   "missing": 0.0,
+   "jpeg_q40": 0.11911498003590826,
+   "worldview": 0.2123929735363152,
+   "grid_shift": 0.40241571987138613,
+   "keep": true
+  },
+  "k_x_p": {
+   "sd_terra": 0.018950429668662932,
+   "missing": 0.0,
+   "jpeg_q40": 0.07881926251435732,
+   "worldview": 0.10888019208336822,
+   "grid_shift": 1.0272715940505472,
+   "keep": false
+  },
+  "k_theta": {
+   "sd_terra": 0.005064465554172317,
+   "missing": 0.0,
+   "jpeg_q40": 0.43640800078630904,
+   "worldview": 0.49364340602252754,
+   "grid_shift": 0.2482349928590658,
+   "keep": true
+  },
+  "k_d_s": {
+   "sd_terra": 0.00010537530611259041,
+   "missing": 0.0,
+   "jpeg_q40": 0.6993135208119745,
+   "worldview": 1.7306280411349073,
+   "grid_shift": 0.9413335104318453,
+   "keep": false
+  },
+  "k_sdi": {
+   "sd_terra": 0.008332199705624682,
+   "missing": 0.0,
+   "jpeg_q40": 0.17780822498481935,
+   "worldview": 0.08496320532925436,
+   "grid_shift": 0.8694223366419231,
+   "keep": false
+  },
+  "k_g2_void": {
+   "sd_terra": 0.0421819787324902,
+   "missing": 0.0,
+   "jpeg_q40": 0.01211819475884443,
+   "worldview": 0.03020505260786597,
+   "grid_shift": 0.45578881779534275,
+   "keep": true
+  },
+  "k_g2_nvoids": {
+   "sd_terra": 0.04077588477337053,
+   "missing": 0.0,
+   "jpeg_q40": 0.0,
+   "worldview": 0.0,
+   "grid_shift": 0.0,
+   "keep": true
+  },
+  "k_g2_AR": {
+   "sd_terra": 0.015406208270516399,
+   "missing": 0.0,
+   "jpeg_q40": 0.0370081900468244,
+   "worldview": 0.10863658375441781,
+   "grid_shift": 0.40712075720650076,
+   "keep": true
+  },
+  "k_g2_cut": {
+   "sd_terra": 0.04256124514616706,
+   "missing": 0.0,
+   "jpeg_q40": 0.019001225587624297,
+   "worldview": 0.03208697528476179,
+   "grid_shift": 0.3908695508850451,
+   "keep": true
+  },
+  "k_g4_oent": {
+   "sd_terra": 0.04986635159725394,
+   "missing": 0.0,
+   "jpeg_q40": 0.016972128770250717,
+   "worldview": 0.06347578791528403,
+   "grid_shift": 0.027865568489169316,
+   "keep": true
+  },
+  "k_g4_slope": {
+   "sd_terra": 0.05254877111371984,
+   "missing": 0.0,
+   "jpeg_q40": 0.00906507848822861,
+   "worldview": 0.028806393543326855,
+   "grid_shift": 0.22070910478080827,
+   "keep": true
+  },
+  "k_sci": {
+   "sd_terra": 0.08049690051796199,
+   "missing": 0.0,
+   "jpeg_q40": 0.08359731587840727,
+   "worldview": 0.5953899064205601,
+   "grid_shift": 0.5406017112210355,
+   "keep": false
+  },
+  "k_rc_drc": {
+   "sd_terra": 0.006054590899730504,
+   "missing": 0.0,
+   "jpeg_q40": 0.1860590919699211,
+   "worldview": 0.2550890421537613,
+   "grid_shift": 0.8827377831648658,
+   "keep": false
+  },
+  "k_rc_dr": {
+   "sd_terra": 0.02916781606354533,
+   "missing": 0.0,
+   "jpeg_q40": 0.13573486970986673,
+   "worldview": 0.07057063437884231,
+   "grid_shift": 0.6571075022349666,
+   "keep": false
+  },
+  "k_tex_contrast_fine": {
+   "sd_terra": 0.12098158348803828,
+   "missing": 0.0,
+   "jpeg_q40": 0.0577068365242098,
+   "worldview": 0.03184480391846107,
+   "grid_shift": 0.5377213560267458,
+   "keep": false
+  },
+  "k_tex_entropy_fine": {
+   "sd_terra": 0.5742629097843055,
+   "missing": 0.0,
+   "jpeg_q40": 0.11318484469229546,
+   "worldview": 0.03608464589237143,
+   "grid_shift": 0.4266984880917246,
+   "keep": true
+  },
+  "k_tex_homogeneity_fine": {
+   "sd_terra": 0.033878178549076536,
+   "missing": 0.0,
+   "jpeg_q40": 0.01213034799330951,
+   "worldview": 0.04828682983528709,
+   "grid_shift": 0.39740666671127794,
+   "keep": true
+  },
+  "k_tex_energy_fine": {
+   "sd_terra": 0.03764653751356966,
+   "missing": 0.0,
+   "jpeg_q40": 0.1159291227189485,
+   "worldview": 0.048962181437185115,
+   "grid_shift": 0.40469138867006194,
+   "keep": true
+  },
+  "k_tex_contrast_coarse": {
+   "sd_terra": 0.016651334922016214,
+   "missing": 0.0,
+   "jpeg_q40": 0.05450786262610863,
+   "worldview": 0.051172993393709475,
+   "grid_shift": 0.3157776176609599,
+   "keep": true
+  },
+  "k_tex_entropy_coarse": {
+   "sd_terra": 0.46416431792205215,
+   "missing": 0.0,
+   "jpeg_q40": 0.07565924845481188,
+   "worldview": 0.04140819191003513,
+   "grid_shift": 0.4152738069979378,
+   "keep": true
+  },
+  "k_tex_homogeneity_coarse": {
+   "sd_terra": 0.008325667461008105,
+   "missing": 0.0,
+   "jpeg_q40": 0.05450786262609926,
+   "worldview": 0.051172993393709905,
+   "grid_shift": 0.31577761766095913,
+   "keep": true
+  },
+  "k_tex_energy_coarse": {
+   "sd_terra": 0.036209114347165776,
+   "missing": 0.0,
+   "jpeg_q40": 0.05912244567114869,
+   "worldview": 0.04723434418932007,
+   "grid_shift": 0.36605667678830284,
+   "keep": true
+  },
+  "k_blob_count": {
+   "sd_terra": 24.1114870557916,
+   "missing": 0.0,
+   "jpeg_q40": 0.051842509634831876,
+   "worldview": 0.082948015415731,
+   "grid_shift": 0.4562140847865205,
+   "keep": true
+  },
+  "k_blob_density": {
+   "sd_terra": 3.679120949675232,
+   "missing": 0.0,
+   "jpeg_q40": 0.05184250963483187,
+   "worldview": 0.08294801541573099,
+   "grid_shift": 0.4562140847865205,
+   "keep": true
+  },
+  "k_blob_size_mean": {
+   "sd_terra": 0.3695962479738757,
+   "missing": 0.0,
+   "jpeg_q40": 0.0746609629298646,
+   "worldview": 0.09660331894509794,
+   "grid_shift": 0.25619026775108844,
+   "keep": true
+  },
+  "k_blob_size_cv": {
+   "sd_terra": 0.06547354413921824,
+   "missing": 0.0,
+   "jpeg_q40": 0.05359218427012513,
+   "worldview": 0.1384982281276656,
+   "grid_shift": 0.665724345229724,
+   "keep": false
+  },
+  "k_n_islands": {
+   "sd_terra": 0.48433282637979086,
+   "missing": 0.0,
+   "jpeg_q40": 0.0,
+   "worldview": 0.0,
+   "grid_shift": 1.0323479491103575,
+   "keep": false
+  },
+  "k_island_size_cv": {
+   "sd_terra": 0.1263492945459683,
+   "missing": 0.0,
+   "jpeg_q40": 0.2353115866388522,
+   "worldview": 0.3128676213298096,
+   "grid_shift": 0.9078462641729419,
+   "keep": false
+  },
+  "k_island_spread": {
+   "sd_terra": 0.04467089149451646,
+   "missing": 0.0,
+   "jpeg_q40": 0.07693983250022679,
+   "worldview": 0.1466579443587384,
+   "grid_shift": 0.3782327045611918,
+   "keep": true
+  },
+  "k_resistance_mean": {
+   "sd_terra": 0.06308319446477287,
+   "missing": 0.0,
+   "jpeg_q40": 0.17007892259175084,
+   "worldview": 0.24581052086086758,
+   "grid_shift": 1.2656761139600112,
+   "keep": false
+  },
+  "k_drain_confidence": {
+   "sd_terra": 0.05334765200749887,
+   "missing": 0.0,
+   "jpeg_q40": 2.8027030658156934e-15,
+   "worldview": 3.864027038235012e-15,
+   "grid_shift": 5.458333757540621e-15,
+   "keep": true
+  },
+  "k_ds_low": {
+   "sd_terra": 0.018207210154539553,
+   "missing": 0.0,
+   "jpeg_q40": 0.3769000977403577,
+   "worldview": 1.011204092715133,
+   "grid_shift": 0.4870032664178283,
+   "keep": false
+  },
+  "k_ds_mid": {
+   "sd_terra": 0.014827392802104667,
+   "missing": 0.0,
+   "jpeg_q40": 0.21711254286528386,
+   "worldview": 0.7986232825120578,
+   "grid_shift": 0.6021672053888949,
+   "keep": false
+  },
+  "k_ds_high": {
+   "sd_terra": 0.003414068303587788,
+   "missing": 0.0,
+   "jpeg_q40": 0.9879352464027832,
+   "worldview": 1.7080921447804747,
+   "grid_shift": 0.540834986621854,
+   "keep": false
+  },
+  "k_edge_density": {
+   "sd_terra": 0.039061772379425236,
+   "missing": 0.0,
+   "jpeg_q40": 0.1669952981358992,
+   "worldview": 0.2821341615874928,
+   "grid_shift": 0.4322346137716315,
+   "keep": true
+  },
+  "k_nils": {
+   "sd_terra": 0.09675890577023673,
+   "missing": 0.0,
+   "jpeg_q40": 0.35283068900237835,
+   "worldview": 0.38848051245940596,
+   "grid_shift": 0.24283519894417258,
+   "keep": true
+  },
+  "k_ler": {
+   "sd_terra": 0.001921273722551143,
+   "missing": 0.0,
+   "jpeg_q40": 0.3714219057614323,
+   "worldview": 0.15857171105345957,
+   "grid_shift": 0.6070789160954584,
+   "keep": false
+  },
+  "k_gap_rv": {
+   "sd_terra": 0.013319737413748515,
+   "missing": 0.0,
+   "jpeg_q40": 0.07388973700903262,
+   "worldview": 0.2520270099532895,
+   "grid_shift": 0.5017628652706401,
+   "keep": false
+  },
+  "k_gap_theta": {
+   "sd_terra": 0.004941005423317829,
+   "missing": 0.0,
+   "jpeg_q40": 0.05566216598088892,
+   "worldview": 0.15854165123035818,
+   "grid_shift": 0.13985037415599127,
+   "keep": true
+  },
+  "k_tonal_shadow": {
+   "sd_terra": 0.13196037824193685,
+   "missing": 0.0,
+   "jpeg_q40": 0.0456166643757257,
+   "worldview": 0.04159846643641907,
+   "grid_shift": 0.23025141429192347,
+   "keep": true
+  },
+  "k_tonal_mid": {
+   "sd_terra": 0.06770177642748713,
+   "missing": 0.0,
+   "jpeg_q40": 0.06564262489054568,
+   "worldview": 0.0313844996257802,
+   "grid_shift": 0.18537702651493154,
+   "keep": true
+  },
+  "k_tonal_high": {
+   "sd_terra": 0.0666147052490567,
+   "missing": 0.0,
+   "jpeg_q40": 0.02783083501101287,
+   "worldview": 0.07077965447245249,
+   "grid_shift": 0.2418877512068279,
+   "keep": true
+  },
+  "k_g1_centroid_path_length": {
+   "sd_terra": 0.0012312195200073497,
+   "missing": 0.0,
+   "jpeg_q40": 0.2048712905864624,
+   "worldview": 0.04363990347216447,
+   "grid_shift": 0.48765159914520084,
+   "keep": true
+  },
+  "k_g1_centroid_turn_mean": {
+   "sd_terra": 0.028836780570621962,
+   "missing": 0.0,
+   "jpeg_q40": 0.02519647004048492,
+   "worldview": 0.10900649122906676,
+   "grid_shift": 0.7086367486523919,
+   "keep": false
+  },
+  "k_g3_unsigned_turn_variance": {
+   "sd_terra": 0.003963804939172776,
+   "missing": 0.0,
+   "jpeg_q40": 0.2608597274127814,
+   "worldview": 0.6869510502975611,
+   "grid_shift": 0.5547143401957667,
+   "keep": false
+  },
+  "k_g3_turn_mean_crossing_density": {
+   "sd_terra": 0.005017815202927645,
+   "missing": 0.0,
+   "jpeg_q40": 0.4584342656930448,
+   "worldview": 0.7349170167207273,
+   "grid_shift": 0.5693967801483568,
+   "keep": false
+  }
+ }
+}

@@ -1,0 +1,6 @@
+2026-11-15T14:19:42Z taken before any part was run or any new embedding related to an outcome
+fbfa0208b67229395075a336d65f382c9a97ab8ced02f16ec346d0528cc15173  DRAFT_PROTOCOL_EMB4.md
+b41dd68b6d15034a07d8856cea24772983373d65fd453746947439a18dc9acb8  scripts/emb_common.py
+a10251756acb60ad1008e4356b1352b1748c3e39281131e68e8cd647e290cc76  scripts/s107_embed_convml.py
+e3c1b4b0e0314a4aad4a0a5f91af51f9453039ba67a28d6d90ea2f55865c1d4d  scripts/s108_embed_dinov3.py
+e4aa0e174c082a1fd0ada3117bf7957143e8d88fde6c8b47c857da5de773ed84  scripts/s109_emb4_test.py

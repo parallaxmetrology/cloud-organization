@@ -1,0 +1,53 @@
+{
+ "SK2c": {
+  "n": 4659,
+  "features": 101,
+  "cells": 12,
+  "r0": {
+   "hits": 117,
+   "null_mean": 0.0,
+   "null_q95": 0.0,
+   "null_max": 0
+  },
+  "r1": {
+   "hits": 92,
+   "null_mean": 0.0,
+   "null_q95": 0.0,
+   "null_max": 0
+  }
+ },
+ "VMc": {
+  "n": 929,
+  "features": 101,
+  "cells": 12,
+  "r0": {
+   "hits": 25,
+   "null_mean": 4.025,
+   "null_q95": 9.149999999999991,
+   "null_max": 12
+  },
+  "r1": {
+   "hits": 7,
+   "null_mean": 3.55,
+   "null_q95": 10.049999999999997,
+   "null_max": 13
+  }
+ },
+ "VMo": {
+  "n": 929,
+  "features": 101,
+  "cells": 12,
+  "r0": {
+   "hits": 16,
+   "null_mean": 5.575,
+   "null_q95": 12.149999999999991,
+   "null_max": 21
+  },
+  "r1": {
+   "hits": 10,
+   "null_mean": 3.825,
+   "null_q95": 9.049999999999997,
+   "null_max": 10
+  }
+ }
+}

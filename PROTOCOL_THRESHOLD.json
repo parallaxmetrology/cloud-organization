@@ -1,0 +1,31 @@
+{
+ "protocol": "declared-test-1 threshold-component addendum (T1)",
+ "declared": "2026-10-30 ~14:30, before any marker value (glint geometry, cloud optical thickness, partly-cloudy retrieval, aerosol optical depth) for an analysis pair was computed or fetched. Checks made only on out-of-scope dates (2022-06-15 to 2022-06-18, outside every analysis year): colormap decoding of the three GIBS layers (all pixels matched), and the glint geometry (clear-ocean median brightness rises from ~50 at 30-60 deg glint angle to 97-114 below 10 deg, Terra and Aqua). One bug found and fixed in that check: the eroded valid mask turned the image border into a false swath edge; geometry uses the raw gap mask.",
+ "question": "On 2007-2017 the kernel adds 0.072 to image-derived cloud change (P1) and 0.018 to MODIS cloud change (M1). What does the threshold-specific part carry: sun glint, thin cloud, broken-cloud edges, or haze?",
+ "set": "M1 primary set (P1 pairs with MODIS common area >= 50%): 4,659 pairs 2007-2017 (primary), 3,554 untouched-year pairs (secondary). All quantities on the MODIS 2 km grid (1050x700) over the M1 common area mc.",
+ "outcomes": {
+  "Tthr": "dCF_mc - dCFm, where dCF_mc is the image cloud change on mc (cloud mask averaged over each 2x2 image block) and dCFm the MODIS cloud change on mc. Primary.",
+  "dFP, dFN": "per pass FP = mean over mc of max(c_img - c_modis, 0) (image says more cloud), FN = mean of max(c_modis - c_img, 0); Tthr = dFP - dFN exactly. Secondary."
+ },
+ "markers": {
+  "glint": "scripts/glint.py: per pixel glint angle from solar position and approximate view geometry (track centre 1165 km from the nearest swath edge in the row, sensor due E/W, overpass 10.5/13.5 h local at the track centre). Per pass: fraction of mc with glint angle < 25 deg, and < 40 deg. Pure geometry, no cloud information. Pairs with no swath edge in the box get NaN (imputed).",
+  "thin": "GIBS MODIS_{sat}_Cloud_Optical_Thickness (MOD06 COT, colormap MODIS_VIIRS_Cloud_Optical_Thickness.xml, bin mid-points). Per pass: fraction of mc with COT retrieved and COT < 3.6; fraction with COT retrieved.",
+  "broken": "GIBS MODIS_{sat}_Cloud_Optical_Thickness_PCL (partly-cloudy retrievals, cloud edges and sub-pixel cloud). Per pass: fraction of mc with a PCL retrieval.",
+  "haze": "GIBS MODIS_{sat}_Aerosol_Optical_Depth_3km (Dark Target, colormap MODIS_VIIRS_AOD.xml). Per pass: mean AOD over mc pixels with a retrieval; fraction of mc with a retrieval."
+ },
+ "comparator": "Base = B + P1x + Mc as in M1. For attribution, Base + marker block (Terra value, Aqua value and Aqua-minus-Terra for each marker of the block).",
+ "tests": {
+  "T1": "kernel gain on Tthr over Base (2007-2017 primary; 200 permutations).",
+  "T2": "kernel gain on dFP and on dFN over Base (50 permutations).",
+  "T3": "kernel gain on Tthr over Base + each marker block (glint, thin, broken, haze) and over Base + all blocks (50 permutations). Retained fraction = gain / T1 gain.",
+  "T4": "kernel gain on P1 dCF over B + P1x + glint block (glint geometry is known before the afternoon pass, so it is a fair comparator for the headline), and over B + P1x + all blocks (attribution).",
+  "secondary": "T1-T4 on the untouched years."
+ },
+ "model_and_rule": "Unchanged: ridge (RidgeCV) leave-one-year-out, 2,000 year-bootstrap, within-year kernel permutations, HGB secondary, same decision labels.",
+ "readings_declared_in_advance": {
+  "a block accounts for the threshold component": "retained fraction <= 50% over Base + that block (T3)",
+  "partly": "50-80% retained",
+  "not": "> 80% retained",
+  "if T1 is NOT_SUPPORTED": "the kernel does not predict the threshold component itself; the P1-M1 gap then reflects comparator differences rather than kernel content, reported as such"
+ }
+}

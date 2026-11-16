@@ -1,0 +1,24 @@
+all stored outcome, same box-days {'meanD_t': 0.0652, 'R2_t': 0.8322, 'meanD_a': 0.0784, 'R2_a': 0.8559, 'persist': 0.3331, 'lag1': 0.0695, 'sd_t': 0.0075, 'sd_a': 0.0083} cov 2.08e-05
+all Terra ref cf / Aqua ref cf {'meanD_t': 0.0653, 'R2_t': 0.8249, 'meanD_a': 0.0785, 'R2_a': 0.8433, 'persist': 0.3502, 'lag1': 0.0745, 'sd_t': 0.0078, 'sd_a': 0.0088} cov 2.38e-05
+all Terra ref G / Aqua ref G {'meanD_t': 0.1936, 'R2_t': 0.7036, 'meanD_a': 0.199, 'R2_a': 0.8653, 'persist': 0.3042, 'lag1': 0.3924, 'sd_t': 0.0259, 'sd_a': 0.0186} cov 0.000146
+all Terra ref G3 / Aqua ref G3 {'meanD_t': 0.1759, 'R2_t': 0.6893, 'meanD_a': 0.1789, 'R2_a': 0.8435, 'persist': 0.3046, 'lag1': 0.3756, 'sd_t': 0.0251, 'sd_a': 0.0184} cov 0.000141
+all Terra ref cf / Aqua ref G {'meanD_t': 0.0653, 'R2_t': 0.8249, 'meanD_a': 0.199, 'R2_a': 0.8653, 'persist': 0.153, 'lag1': 0.0745, 'sd_t': 0.0078, 'sd_a': 0.0186} cov 2.21e-05
+all Terra ref G / Aqua ref cf {'meanD_t': 0.1936, 'R2_t': 0.7036, 'meanD_a': 0.0785, 'R2_a': 0.8433, 'persist': 0.0248, 'lag1': 0.3924, 'sd_t': 0.0259, 'sd_a': 0.0088} cov 5.61e-06
+all n 776 shared covariance / control (95%) {'G|G': [6.14, 3.85, 9.65], 'G3|G3': [5.9, 3.71, 9.29], 'cf|G': [0.93, 0.39, 1.34], 'G|cf': [0.24, -0.69, 1.07]}
+all leftover corr with control [T, A] {'G|G': [0.21, 0.55], 'G3|G3': [0.21, 0.55], 'cf|G': [1.0, 0.55], 'G|cf': [0.21, 1.0]}
+Region1 stored outcome, same box-days {'meanD_t': 0.062, 'R2_t': 0.7281, 'meanD_a': 0.0779, 'R2_a': 0.7739, 'persist': 0.2756, 'lag1': 0.1407, 'sd_t': 0.0107, 'sd_a': 0.011} cov 3.24e-05
+Region1 Terra ref cf / Aqua ref cf {'meanD_t': 0.0622, 'R2_t': 0.7392, 'meanD_a': 0.0782, 'R2_a': 0.7655, 'persist': 0.3027, 'lag1': 0.174, 'sd_t': 0.0106, 'sd_a': 0.0113} cov 3.62e-05
+Region1 Terra ref G / Aqua ref G {'meanD_t': 0.2018, 'R2_t': 0.7133, 'meanD_a': 0.2041, 'R2_a': 0.8732, 'persist': 0.3308, 'lag1': 0.3221, 'sd_t': 0.0309, 'sd_a': 0.0214} cov 0.000219
+Region1 Terra ref G3 / Aqua ref G3 {'meanD_t': 0.1842, 'R2_t': 0.6885, 'meanD_a': 0.1824, 'R2_a': 0.8487, 'persist': 0.3262, 'lag1': 0.3114, 'sd_t': 0.0304, 'sd_a': 0.0213} cov 0.000211
+Region1 Terra ref cf / Aqua ref G {'meanD_t': 0.0622, 'R2_t': 0.7392, 'meanD_a': 0.2041, 'R2_a': 0.8732, 'persist': 0.0262, 'lag1': 0.174, 'sd_t': 0.0106, 'sd_a': 0.0214} cov 5.96e-06
+Region1 Terra ref G / Aqua ref cf {'meanD_t': 0.2018, 'R2_t': 0.7133, 'meanD_a': 0.0782, 'R2_a': 0.7655, 'persist': 0.0676, 'lag1': 0.3221, 'sd_t': 0.0309, 'sd_a': 0.0113} cov 2.35e-05
+Region1 n 392 shared covariance / control (95%) {'G|G': [6.04, 3.49, 11.29], 'G3|G3': [5.81, 3.34, 10.89], 'cf|G': [0.16, -0.99, 0.73], 'G|cf': [0.65, -0.68, 1.62]}
+Region1 leftover corr with control [T, A] {'G|G': [0.3, 0.48], 'G3|G3': [0.31, 0.49], 'cf|G': [1.0, 0.48], 'G|cf': [0.3, 1.0]}
+Region3 stored outcome, same box-days {'meanD_t': 0.0684, 'R2_t': 0.8108, 'meanD_a': 0.079, 'R2_a': 0.8454, 'persist': 0.5482, 'lag1': 0.1004, 'sd_t': 0.0066, 'sd_a': 0.008} cov 2.88e-05
+Region3 Terra ref cf / Aqua ref cf {'meanD_t': 0.0685, 'R2_t': 0.8048, 'meanD_a': 0.0789, 'R2_a': 0.8314, 'persist': 0.5282, 'lag1': 0.1058, 'sd_t': 0.0068, 'sd_a': 0.0085} cov 3.04e-05
+Region3 Terra ref G / Aqua ref G {'meanD_t': 0.1851, 'R2_t': 0.653, 'meanD_a': 0.1938, 'R2_a': 0.7896, 'persist': 0.0934, 'lag1': 0.4731, 'sd_t': 0.0188, 'sd_a': 0.0174} cov 3.05e-05
+Region3 Terra ref G3 / Aqua ref G3 {'meanD_t': 0.1675, 'R2_t': 0.688, 'meanD_a': 0.1753, 'R2_a': 0.7687, 'persist': 0.091, 'lag1': 0.3952, 'sd_t': 0.017, 'sd_a': 0.0172} cov 2.67e-05
+Region3 Terra ref cf / Aqua ref G {'meanD_t': 0.0685, 'R2_t': 0.8048, 'meanD_a': 0.1938, 'R2_a': 0.7896, 'persist': 0.2909, 'lag1': 0.1058, 'sd_t': 0.0068, 'sd_a': 0.0174} cov 3.42e-05
+Region3 Terra ref G / Aqua ref cf {'meanD_t': 0.1851, 'R2_t': 0.653, 'meanD_a': 0.0789, 'R2_a': 0.8314, 'persist': 0.092, 'lag1': 0.4731, 'sd_t': 0.0188, 'sd_a': 0.0085} cov 1.47e-05
+Region3 n 384 shared covariance / control (95%) {'G|G': [1.0, -0.33, 2.42], 'G3|G3': [0.88, -0.26, 2.12], 'cf|G': [1.13, 0.8, 1.55], 'G|cf': [0.48, -0.09, 1.04]}
+Region3 leftover corr with control [T, A] {'G|G': [0.32, 0.61], 'G3|G3': [0.33, 0.59], 'cf|G': [1.0, 0.61], 'G|cf': [0.32, 1.0]}

@@ -1,0 +1,16 @@
+{
+ "r1": {
+  "tested": 92,
+  "same_sign": 92,
+  "share": 1.0
+ },
+ "n1": {
+  "tested": 69,
+  "same_sign": 69,
+  "share": 1.0
+ },
+ "both_samples": {
+  "tested": 69,
+  "same_sign_in_both": 69
+ }
+}

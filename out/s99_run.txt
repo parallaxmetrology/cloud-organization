@@ -1,0 +1,40 @@
+# start 2026-11-03 05:39 years [2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021] (all jobs submitted first, parallel downloads)
+2003 job 8cf14b2e-b49e-4c28-821e-422073f1e7e7
+2004 job cfd7edba-3fad-4518-a968-65013e43cb55
+2005 job b9aa1fcd-2640-491c-a7cd-65dcac02e35f
+2006 job 225b5c6f-76a0-490c-8b90-0c9b78a59be8
+2007 job 81302073-fe4f-4f48-b688-dedf5f536cc6
+2008 job ced0c904-c1b6-4919-ac38-29d405941692
+2009 job 0d3fc428-3b52-4650-86bf-7622c65dc52e
+2010 job 884d79de-469f-43b7-812c-f74c35da3bb8
+2011 job aedbd0b9-db1f-4dd6-8c7c-1cf32dc779ca
+2012 job f0584e89-2a86-4d35-8929-82888d0c4fc7
+2013 job 56561eb4-1ad6-4619-80e0-07a26295fbef
+2014 job 6436d22a-783b-4895-8b20-cbee22c9fda0
+2015 job 7920a978-92f2-4aa0-a8b4-bf2c9d8201d9
+2016 job 10b71039-4d91-4a89-99cd-b563995bcf2c
+2017 job e5c161be-e2f1-4f1a-a962-e4c605c57186
+2018 job 6bb02a77-9844-4235-81c5-710dbd458c67
+2019 job cbb477e0-454d-4126-8cd6-aebb5c263127
+2020 job a6251c49-5429-43d1-a6f8-2390a26690ac
+2021 job 8bb6306d-fd39-429b-bec2-4f7ca221c2fb
+2003 successful files 359 downloaded 359 failed 0
+2005 successful files 366 downloaded 366 failed 0
+2006 successful files 366 downloaded 366 failed 0
+2007 successful files 366 downloaded 366 failed 0
+2008 successful files 365 downloaded 365 failed 0
+2009 successful files 366 downloaded 366 failed 0
+2010 successful files 366 downloaded 366 failed 0
+2011 successful files 366 downloaded 366 failed 0
+2012 successful files 367 downloaded 367 failed 0
+2013 successful files 366 downloaded 366 failed 0
+2014 successful files 366 downloaded 366 failed 0
+2015 successful files 366 downloaded 366 failed 0
+2016 successful files 358 downloaded 358 failed 0
+2017 successful files 366 downloaded 366 failed 0
+2018 successful files 366 downloaded 366 failed 0
+2019 successful files 366 downloaded 366 failed 0
+2020 successful files 367 downloaded 367 failed 0
+2021 successful files 366 downloaded 366 failed 0
+2004 successful files 367 downloaded 367 failed 0
+done

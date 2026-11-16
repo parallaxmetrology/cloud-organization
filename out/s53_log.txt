@@ -1,0 +1,12 @@
+assembled {'n_pairs': 69, 'n_orig': {'rows': 4659, 'years': 11, 'block_missing_share': 0.0}, 'n_r1': {'rows': 3554, 'years': 8, 'block_missing_share': 0.0}, 'n_n1': {'rows': 5978, 'years': 11, 'block_missing_share': 0.0}} 43
+point AQ1_orig GCV {'ridge': 0.0518, 'hgb': -0.007} 57
+point AQ4_orig GCV {'ridge': -0.0048, 'hgb': -0.0032} 70
+point AQ1_r1 GCV {'ridge': 0.0059, 'hgb': -0.0007} 78
+point AQ4_r1 GCV {'ridge': 0.003, 'hgb': -0.0009} 86
+point AQ1_n1 GCV {'ridge': 0.0075, 'hgb': 0.0003} 101
+point AQ4_n1 GCV {'ridge': 0.0041, 'hgb': -0.0009} 116
+bootstrap done 1736
+AQ2/3/use orig {'share_same_sign': 1.0, 'pairs_tested': 69, 'null_mean': 0.6376086956521739, 'null_q99': 0.9566666666666666, 'passes': True} 1754
+AQ2/3/use r1 {'share_same_sign': 1.0, 'pairs_tested': 69, 'null_mean': 0.6482608695652173, 'null_q99': 0.9711594202898549, 'passes': True} 1767
+AQ2/3/use n1 {'share_same_sign': 1.0, 'pairs_tested': 69, 'null_mean': 0.5449275362318841, 'null_q99': 0.9278260869565215, 'passes': True} 1786
+READING QUIET_COORDINATES_CONFIRMED 1786

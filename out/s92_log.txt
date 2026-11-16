@@ -1,0 +1,44 @@
+s70_resolution r1 L1 {'corr': 0.37679, 'cov': 3e-05, 'sd_t': 0.00844, 'sd_a': 0.00933, 'pairs': 3554}
+s70_resolution r1 L1+context {'corr': 0.3431, 'cov': 2e-05, 'sd_t': 0.00673, 'sd_a': 0.00737, 'pairs': 3554}
+s70_resolution r1 L1+context+blur {'corr': 0.33416, 'cov': 2e-05, 'sd_t': 0.00669, 'sd_a': 0.00728, 'pairs': 3554}
+s70_resolution r1 L1+blur {'corr': 0.34277, 'cov': 2e-05, 'sd_t': 0.00772, 'sd_a': 0.00812, 'pairs': 3554}
+s70_resolution r1 matched outcome s3 (L1+context) {'corr': 0.33902, 'cov': 2e-05, 'sd_t': 0.00664, 'sd_a': 0.0073, 'pairs': 3554}
+s70_resolution r1 matched outcome s5 (L1+context) {'corr': 0.33308, 'cov': 2e-05, 'sd_t': 0.00658, 'sd_a': 0.00721, 'pairs': 3554}
+s70_resolution r1 matched outcome s9 (L1+context) {'corr': 0.32317, 'cov': 2e-05, 'sd_t': 0.00654, 'sd_a': 0.00711, 'pairs': 3554}
+s70_resolution r1 matched outcome s15 (L1+context) {'corr': 0.31576, 'cov': 2e-05, 'sd_t': 0.00669, 'sd_a': 0.0072, 'pairs': 3554}
+s70_resolution r1 matched outcome s25 (L1+context) {'corr': 0.31816, 'cov': 2e-05, 'sd_t': 0.00705, 'sd_a': 0.00749, 'pairs': 3554}
+s70_resolution n1 L1 {'corr': 0.41057, 'cov': 2e-05, 'sd_t': 0.00708, 'sd_a': 0.00802, 'pairs': 5978}
+s70_resolution n1 L1+context {'corr': 0.37417, 'cov': 2e-05, 'sd_t': 0.00626, 'sd_a': 0.00675, 'pairs': 5978}
+s70_resolution n1 L1+context+blur {'corr': 0.36934, 'cov': 2e-05, 'sd_t': 0.00624, 'sd_a': 0.0067, 'pairs': 5978}
+s70_resolution n1 L1+blur {'corr': 0.39165, 'cov': 2e-05, 'sd_t': 0.00648, 'sd_a': 0.00695, 'pairs': 5978}
+s70_resolution n1 matched outcome s3 (L1+context) {'corr': 0.37054, 'cov': 1e-05, 'sd_t': 0.00605, 'sd_a': 0.00655, 'pairs': 5978}
+s70_resolution n1 matched outcome s5 (L1+context) {'corr': 0.36671, 'cov': 1e-05, 'sd_t': 0.00586, 'sd_a': 0.00633, 'pairs': 5978}
+s70_resolution n1 matched outcome s9 (L1+context) {'corr': 0.36554, 'cov': 1e-05, 'sd_t': 0.00566, 'sd_a': 0.00607, 'pairs': 5978}
+s70_resolution n1 matched outcome s15 (L1+context) {'corr': 0.34814, 'cov': 1e-05, 'sd_t': 0.00573, 'sd_a': 0.00608, 'pairs': 5978}
+s70_resolution n1 matched outcome s25 (L1+context) {'corr': 0.30616, 'cov': 1e-05, 'sd_t': 0.00621, 'sd_a': 0.00648, 'pairs': 5978}
+s71_threshold r1 L1+context, T=30 {'corr': 0.3431, 'cov': 2e-05, 'sd_t': 0.00673, 'sd_a': 0.00737, 'pairs': 3554}
+s71_threshold r1 L1+context+bands, T=30 {'corr': 0.32153, 'cov': 1e-05, 'sd_t': 0.00586, 'sd_a': 0.0066, 'pairs': 3554}
+s71_threshold r1 L1+context, T=20 {'corr': 0.34542, 'cov': 9e-05, 'sd_t': 0.01454, 'sd_a': 0.01703, 'pairs': 3554}
+s71_threshold r1 L1+context, T=25 {'corr': 0.35392, 'cov': 3e-05, 'sd_t': 0.00894, 'sd_a': 0.00991, 'pairs': 3554}
+s71_threshold r1 L1+context, T=35 {'corr': 0.32454, 'cov': 1e-05, 'sd_t': 0.00545, 'sd_a': 0.00601, 'pairs': 3554}
+s71_threshold r1 L1+context, T=40 {'corr': 0.35652, 'cov': 1e-05, 'sd_t': 0.00458, 'sd_a': 0.00505, 'pairs': 3554}
+s71_threshold r1 L1+context, T=50 {'corr': 0.40097, 'cov': 1e-05, 'sd_t': 0.0034, 'sd_a': 0.00387, 'pairs': 3554}
+s71_threshold n1 L1+context, T=30 {'corr': 0.37417, 'cov': 2e-05, 'sd_t': 0.00626, 'sd_a': 0.00675, 'pairs': 5978}
+s71_threshold n1 L1+context+bands, T=30 {'corr': 0.37066, 'cov': 1e-05, 'sd_t': 0.00578, 'sd_a': 0.00607, 'pairs': 5978}
+s71_threshold n1 L1+context, T=20 {'corr': 0.36825, 'cov': 4e-05, 'sd_t': 0.00954, 'sd_a': 0.01095, 'pairs': 5978}
+s71_threshold n1 L1+context, T=25 {'corr': 0.37136, 'cov': 3e-05, 'sd_t': 0.008, 'sd_a': 0.00869, 'pairs': 5978}
+s71_threshold n1 L1+context, T=35 {'corr': 0.38474, 'cov': 1e-05, 'sd_t': 0.00513, 'sd_a': 0.00548, 'pairs': 5978}
+s71_threshold n1 L1+context, T=40 {'corr': 0.38707, 'cov': 1e-05, 'sd_t': 0.00435, 'sd_a': 0.00466, 'pairs': 5978}
+s71_threshold n1 L1+context, T=50 {'corr': 0.39328, 'cov': 0.0, 'sd_t': 0.00338, 'sd_a': 0.00368, 'pairs': 5978}
+s72_background r1 L1+context, scene background {'corr': 0.3431, 'cov': 2e-05, 'sd_t': 0.00673, 'sd_a': 0.00737, 'pairs': 3554}
+s72_background r1 L1+context + background predictors {'corr': 0.32974, 'cov': 1e-05, 'sd_t': 0.00619, 'sd_a': 0.00685, 'pairs': 3554}
+s72_background r1 L1+context, background p5 {'corr': 0.34083, 'cov': 3e-05, 'sd_t': 0.00958, 'sd_a': 0.01057, 'pairs': 3554}
+s72_background r1 L1+context, background w75 {'corr': 0.45567, 'cov': 1e-05, 'sd_t': 0.00449, 'sd_a': 0.00523, 'pairs': 3554}
+s72_background r1 L1+context, background w301 {'corr': 0.39701, 'cov': 0.00014, 'sd_t': 0.01818, 'sd_a': 0.01908, 'pairs': 3554}
+s72_background r1 L1+context, background clear {'corr': 0.40944, 'cov': 0.00015, 'sd_t': 0.02045, 'sd_a': 0.01845, 'pairs': 3554}
+s72_background n1 L1+context, scene background {'corr': 0.37417, 'cov': 2e-05, 'sd_t': 0.00626, 'sd_a': 0.00675, 'pairs': 5978}
+s72_background n1 L1+context + background predictors {'corr': 0.39289, 'cov': 1e-05, 'sd_t': 0.00598, 'sd_a': 0.00636, 'pairs': 5978}
+s72_background n1 L1+context, background p5 {'corr': 0.34226, 'cov': 3e-05, 'sd_t': 0.00832, 'sd_a': 0.00983, 'pairs': 5978}
+s72_background n1 L1+context, background w75 {'corr': 0.45562, 'cov': 1e-05, 'sd_t': 0.00425, 'sd_a': 0.00508, 'pairs': 5978}
+s72_background n1 L1+context, background w301 {'corr': 0.36591, 'cov': 6e-05, 'sd_t': 0.0122, 'sd_a': 0.01275, 'pairs': 5978}
+s72_background n1 L1+context, background clear {'corr': 0.35233, 'cov': 0.0001, 'sd_t': 0.01812, 'sd_a': 0.01599, 'pairs': 5978}

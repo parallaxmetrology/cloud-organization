@@ -1,0 +1,218 @@
+[
+ {
+  "tag": "Aqua_20070307_Region1",
+  "shape_z": [
+   1400,
+   2100,
+   3
+  ],
+  "shape_w": [
+   1400,
+   2100,
+   3
+  ],
+  "mean_abs_diff": 8.26,
+  "corr": 0.9552,
+  "frac_pix_diff_gt10": 0.265,
+  "black_frac_z": 0.1078,
+  "black_frac_w": 0.1081
+ },
+ {
+  "tag": "Terra_20070307_Region1",
+  "shape_z": [
+   1400,
+   2100,
+   3
+  ],
+  "shape_w": [
+   1400,
+   2100,
+   3
+  ],
+  "mean_abs_diff": 8.43,
+  "corr": 0.9503,
+  "frac_pix_diff_gt10": 0.2661,
+  "black_frac_z": 0.0852,
+  "black_frac_w": 0.0855
+ },
+ {
+  "tag": "Aqua_20080111_Region2",
+  "shape_z": [
+   1400,
+   2100,
+   3
+  ],
+  "shape_w": [
+   1400,
+   2100,
+   3
+  ],
+  "mean_abs_diff": 11.52,
+  "corr": 0.9591,
+  "frac_pix_diff_gt10": 0.3661,
+  "black_frac_z": 0.1198,
+  "black_frac_w": 0.1202
+ },
+ {
+  "tag": "Terra_20080111_Region2",
+  "shape_z": [
+   1400,
+   2100,
+   3
+  ],
+  "shape_w": [
+   1400,
+   2100,
+   3
+  ],
+  "mean_abs_diff": 11.3,
+  "corr": 0.9578,
+  "frac_pix_diff_gt10": 0.3593,
+  "black_frac_z": 0.1202,
+  "black_frac_w": 0.1206
+ },
+ {
+  "tag": "Aqua_20160903_Region3",
+  "shape_z": [
+   1400,
+   2100,
+   3
+  ],
+  "shape_w": [
+   1400,
+   2100,
+   3
+  ],
+  "mean_abs_diff": 9.23,
+  "corr": 0.9483,
+  "frac_pix_diff_gt10": 0.2751,
+  "black_frac_z": 0.143,
+  "black_frac_w": 0.1434
+ },
+ {
+  "tag": "Terra_20160903_Region3",
+  "shape_z": [
+   1400,
+   2100,
+   3
+  ],
+  "shape_w": [
+   1400,
+   2100,
+   3
+  ],
+  "mean_abs_diff": 8.86,
+  "corr": 0.9545,
+  "frac_pix_diff_gt10": 0.2562,
+  "black_frac_z": 0.1426,
+  "black_frac_w": 0.1431
+ },
+ {
+  "tag": "Aqua_20161122_Region3",
+  "shape_z": [
+   1400,
+   2100,
+   3
+  ],
+  "shape_w": [
+   1400,
+   2100,
+   3
+  ],
+  "mean_abs_diff": 7.43,
+  "corr": 0.972,
+  "frac_pix_diff_gt10": 0.2179,
+  "black_frac_z": 0.1432,
+  "black_frac_w": 0.1436
+ },
+ {
+  "tag": "Terra_20161122_Region3",
+  "shape_z": [
+   1400,
+   2100,
+   3
+  ],
+  "shape_w": [
+   1400,
+   2100,
+   3
+  ],
+  "mean_abs_diff": 7.12,
+  "corr": 0.9724,
+  "frac_pix_diff_gt10": 0.2013,
+  "black_frac_z": 0.1421,
+  "black_frac_w": 0.1425
+ },
+ {
+  "tag": "Aqua_20170127_Region2",
+  "shape_z": [
+   1400,
+   2100,
+   3
+  ],
+  "shape_w": [
+   1400,
+   2100,
+   3
+  ],
+  "mean_abs_diff": 10.71,
+  "corr": 0.9623,
+  "frac_pix_diff_gt10": 0.3449,
+  "black_frac_z": 0.1187,
+  "black_frac_w": 0.1191
+ },
+ {
+  "tag": "Terra_20170127_Region2",
+  "shape_z": [
+   1400,
+   2100,
+   3
+  ],
+  "shape_w": [
+   1400,
+   2100,
+   3
+  ],
+  "mean_abs_diff": 10.18,
+  "corr": 0.9651,
+  "frac_pix_diff_gt10": 0.3287,
+  "black_frac_z": 0.1141,
+  "black_frac_w": 0.1145
+ },
+ {
+  "tag": "Aqua_20170924_Region3",
+  "shape_z": [
+   1400,
+   2100,
+   3
+  ],
+  "shape_w": [
+   1400,
+   2100,
+   3
+  ],
+  "mean_abs_diff": 7.49,
+  "corr": 0.968,
+  "frac_pix_diff_gt10": 0.2186,
+  "black_frac_z": 0.1406,
+  "black_frac_w": 0.141
+ },
+ {
+  "tag": "Terra_20170924_Region3",
+  "shape_z": [
+   1400,
+   2100,
+   3
+  ],
+  "shape_w": [
+   1400,
+   2100,
+   3
+  ],
+  "mean_abs_diff": 7.93,
+  "corr": 0.9785,
+  "frac_pix_diff_gt10": 0.239,
+  "black_frac_z": 0.1425,
+  "black_frac_w": 0.143
+ }
+]

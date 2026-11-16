@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Three ways a careful pipeline misleads itself | Parallax Metrology</title>
+<link href="https://www.parallaxmetrology.com/Cloud_Organization_NOTE.html" rel="canonical"/>
+<meta content="A referee that agrees with both sides, a comparator that manufactures persistence, and a noise dry run that checked the wrong thing: mechanisms, corrections, minimal reproductions and a checklist." name="description"/>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"/>
+<style>
+:root { --bg: #fcfcfb; --ink: #1a1a19; --muted: #52514e; --rule: #dcdbd6; --box: #f3f2ee; --accent: #2a78d6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #1a1a19; --ink: #f0efec; --muted: #c3c2b7; --rule: #3a3936; --box: #242422; --accent: #3987e5; } }
+:root[data-theme="dark"] { --bg: #1a1a19; --ink: #f0efec; --muted: #c3c2b7; --rule: #3a3936; --box: #242422; --accent: #3987e5; }
+body { background: var(--bg); color: var(--ink); margin: 0; font: 16px/1.6 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+main { max-width: 720px; margin: 0 auto; padding: 40px 16px 64px; }
+h1 { font-size: 1.6em; line-height: 1.25; margin: 0 0 6px; }
+.meta { color: var(--muted); font-size: 0.9em; margin-bottom: 24px; }
+.abstract { background: var(--box); border-left: 3px solid var(--accent); padding: 12px 16px; font-size: 0.95em; }
+h2 { font-size: 1.15em; margin: 32px 0 8px; border-bottom: 1px solid var(--rule); padding-bottom: 4px; }
+h3 { font-size: 1em; margin: 20px 0 4px; }
+code, pre { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 0.85em; }
+pre { background: var(--box); padding: 10px 12px; overflow-x: auto; line-height: 1.45; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88em; margin: 12px 0; display: block; overflow-x: auto; }
+th, td { border-bottom: 1px solid var(--rule); padding: 4px 8px; text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+.eq { text-align: center; margin: 10px 0; font-style: italic; }
+ol li, ul li { margin-bottom: 4px; }
+a { color: var(--accent); }
+.research-nav { display: flex; flex-wrap: wrap; gap: 8px 20px; border-bottom: 1px solid var(--rule); padding: 0 0 14px; margin: 0 0 24px; font: 13px/1.6 system-ui, sans-serif; }
+.research-nav a { text-underline-offset: 3px; }
+ul.mini { list-style: none; padding-left: 0; }
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Related research" class="research-nav"><a href="portfolio.html#f-cloud">Parallax Metrology · Research portfolio</a><a href="Cloud_Organization_PAPER.html">Research paper</a><a href="Cloud_Organization_LABBOOK.html">Lab book</a></nav>
+<h1>Three ways a careful pipeline misleads itself</h1>
+<p>Companion methods note to the <a href="Cloud_Organization_PAPER.html">cloud-organization study</a>. Each failure below happened in that study's lab book, was caught, corrected and left on the record; none of them changes the paper's result. They are general, so the mechanisms and checks are written for any domain where several instruments, comparators and frozen protocols meet.</p>
+<p class="meta">Technical note · cloud-organization project · 3 November 2026 · site edition 2026-11-03 · minimal reproduction included below</p>
+
+<div class="abstract"><b>Summary.</b> (1) A third instrument used to referee a disagreement between two others can appear to side against both: wherever two instruments disagree, at least one must depart from any referee, and when their errors are of similar size both do; in the study a "both instruments depart from the lidar" reading (partial correlations +0.065 and +0.069) disappeared once the track's own disagreement was held fixed (+0.008, -0.022) and was withdrawn. (2) A comparator that misses the same structure on two passes leaves residuals that agree, which looks like a persistent shared property of the scene; a simulation from the fitted comparator showed misfit alone produces 0.02 to 0.09 against observed persistence of about 0.4 in two samples, but most of a smaller value in a third. (3) A dry run on noise that checks only the named readings can pass a pipeline whose intervals have exploded; in the study, spline terms with fixed knots produced intervals up to 150,696 wide on pure noise, which the readings-only check did not flag. A short checklist closes the note.</div>
+
+<h2>1. A referee that agrees with both sides</h2>
+<h3>Setup</h3>
+<p>Two passive cloud masks, the image mask (I) and the MODIS mask (M), disagree on part of each scene, and part of that disagreement repeats across the two overpasses three hours apart. To ask whether the repeating part is one instrument's error, both were compared with an active lidar (CALIPSO, L) along its track, and the scene's repeating leftover was correlated with each instrument's departure from the lidar, controlling the track cloud amounts of L, I and M (4,947 box-days, rank partial correlations, year bootstrap).</p>
+<h3>Symptom</h3>
+<p>The leftover correlated with both departures (+0.065 for the image mask, +0.069 for MODIS; reading BOTH), and in the two regions where the effect was clearest the same held. It was read as a definitional difference shared by both passive instruments.</p>
+<h3>Mechanism</h3>
+<p class="eq">|I &minus; M| &le; |I &minus; L| + |M &minus; L|</p>
+<p>On any track pixel, wherever I and M disagree, at least one of them departs from L, whichever is right. The leftover itself correlates with the track's I&ndash;M disagreement (Spearman +0.155), so the departures must rise with it; with errors of similar size on both sides, both rise. The comparison could not separate <i>which</i> instrument is wrong from <i>how much</i> they disagree.</p>
+<h3>Correction</h3>
+<p>With the track's own I&ndash;M disagreement added to the controls, the association went to +0.008 and -0.022 (reading NEITHER). The Aqua-pass leftover went from IMAGE SIDE to NEITHER, and every region read NEITHER. The earlier reading was withdrawn in the lab book (entry 36); the repeating leftover's source is open.</p>
+<h3>Minimal reproduction</h3>
+<p>Synthetic truth, two instruments with independent errors whose size varies by scene, a near-perfect referee, and a leftover that partly tracks how much the instruments disagree. Nothing is shared between I and M, yet the leftover correlates with both departures; controlling |I&minus;M| removes it (first line of the output below).</p>
+
+<h2>2. A comparator that manufactures persistence</h2>
+<h3>Setup</h3>
+<p>On each pass, the image mask and the MODIS mask disagree on part of the scene. "Persistence" was the correlation, across Terra and Aqua, of each scene's leftover disagreement after a comparator (cloud amounts and image statistics, the structural kernel's 29 coordinates and a glint term) was regressed out on each pass separately. A persistent leftover was read as a property of the scene that both passes share.</p>
+<h3>Mechanism</h3>
+<p>If the comparator misses the same nonlinear structure on both passes, both residuals contain the same misfit, and they correlate even when the two passes' errors are independent. Persistence then measures the comparator, not the scene.</p>
+<h3>Check</h3>
+<p>Fit a flexible map from the comparator's inputs to each pass's outcome, simulate outcomes as that map plus independent noise of the observed size, and recompute persistence (20 draws). Persistence that misfit alone can produce:</p>
+<table><tr><th>sample</th><th>observed persistence</th><th>misfit, covers only</th><th>misfit, full comparator</th></tr><tr><td>A: 2007-2017</td><td>0.102</td><td>0.037</td><td>0.076</td></tr><tr><td>B: additional years</td><td>0.377</td><td>0.032</td><td>0.078</td></tr><tr><td>C: new regions</td><td>0.411</td><td>0.019</td><td>0.087</td></tr></table>
+<p>In samples B and C misfit explains little of the observed value; in sample A the observed value is small and misfit could account for most of it. A second check concerns what persistence means: across resolution, threshold and background settings of the image mask, the correlation stayed between 0.31 and 0.46 while the shared covariance varied about 32-fold. A stable correlation does not mean an unchanged shared amount, and "about 40% shared" reads a correlation as a variance share, which needs an equal-error model.</p>
+<h3>Minimal reproduction</h3>
+<p>One scene property drives both passes nonlinearly; errors are independent. A linear comparator leaves residuals that correlate strongly across passes; a flexible one leaves none (second line of the output).</p>
+
+<h2>3. A dry run that checked the wrong thing</h2>
+<h3>Practice</h3>
+<p>Every frozen protocol in the study was run once with each outcome replaced by random noise; any named reading other than the null one counted as a pipeline fault to fix before freezing.</p>
+<h3>Failure</h3>
+<p>In the last protocol, a control added cubic splines of morning cloud cover with knots fixed on [0, 1]. Cover never falls below about 0.2, so several basis columns are zero almost everywhere. Inside leave-one-year-out ridge with standardisation, a column that varies on a few training rows is divided by a tiny standard deviation, and predictions for the held-out year explode. On noise, every reading still came out null, so the check passed; but the intervals of the arms containing splines were up to 150,696 wide. In the frozen run the same arms gave intervals up to 48,776,111 wide in two samples.</p>
+<h3>Correction</h3>
+<p>A declared amendment moved the knots to outcome-free percentiles and dropped near-constant columns, was checked on noise first (widest interval 0.039), and re-ran only the two readings that contained the splines; the other readings stand from the frozen run. All three records (frozen run, amendment, re-run) are in the lab book (entry 39).</p>
+<h3>Minimal reproduction</h3>
+<p>Two rare low-cover days in one year are enough: on a pure-noise outcome the out-of-fold R&sup2; with fixed knots falls far below zero and single predictions run to tens of standard deviations, while percentile knots stay at zero (third line of the output).</p>
+
+<h2>4. Checklist</h2>
+<ol>
+<li>When a third instrument referees two others, control the two instruments' own disagreement on the same footprint, and ask what the comparison gives when errors are independent.</li>
+<li>Before reading a shared residual as a shared property, simulate outcomes from the fitted comparator plus independent noise and measure how much "persistence" misfit alone produces.</li>
+<li>Report shared covariance with any persistence correlation; a stable correlation can hide a large change in the shared amount.</li>
+<li>In a noise dry run, check interval widths and the size of predictions, not only the named readings. On noise, an R&sup2; interval much wider than about 0.1 is a fault.</li>
+<li>Fix basis-function knots from the data's own range (outcome-free), and drop near-constant columns before standardising.</li>
+<li>When a frozen run fails mechanically, declare the amendment, test it on noise, re-run only what it touches, and keep the failed run on the record.</li>
+</ol>
+
+<h2>Reproduce</h2>
+<p>The script below uses synthetic data only (numpy, scipy, scikit-learn; seed fixed). Output:</p>
+<ul class="mini"><li><code>1. referee: leftover vs |I-L|, |M-L| given track amounts +0.403 +0.382; adding |I-M| +0.055 +0.041</code></li><li><code>2. misfit: residual correlation across passes, linear comparator +0.671; flexible comparator -0.011 (errors independent)</code></li><li><code>3. dry run on noise: fixed knots R2 -0.344, largest |prediction| 30.6 (smallest column sd 5.4e-07); percentile knots R2 -0.0001, largest |prediction| 0.52</code></li></ul>
+<pre><code>&quot;&quot;&quot;Minimal reproductions for the methods note (paper/methods_note.html): three ways a careful pipeline misleads itself.
+Pure numpy/scipy/sklearn, synthetic data, seed fixed. Run: python methods_note_minimal.py&quot;&quot;&quot;
+import numpy as np
+from scipy.stats import spearmanr, rankdata
+from sklearn.linear_model import LinearRegression, Ridge
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler, SplineTransformer
+
+rng = np.random.default_rng(0)
+
+
+def partial_rank(x, y, Z):
+    &quot;&quot;&quot;Spearman partial correlation of x and y given columns Z (rank, regress out, correlate residuals).&quot;&quot;&quot;
+    r = lambda v: rankdata(v)
+    Zr = np.column_stack([r(z) for z in Z.T]) if Z.size else np.empty((len(x), 0))
+    res = lambda v: r(v) - LinearRegression().fit(Zr, r(v)).predict(Zr) if Zr.shape[1] else r(v) - r(v).mean()
+    return float(np.corrcoef(res(x), res(y))[0, 1])
+
+
+def referee(n=5000):
+    &quot;&quot;&quot;1. A third instrument &#x27;agrees with both sides&#x27;. Truth T; two instruments with independent errors whose size
+    varies by scene; a near-perfect referee L. A scene-level leftover that tracks how much I and M disagree correlates
+    with BOTH departures from L, although nothing is shared between I and M.&quot;&quot;&quot;
+    T = rng.uniform(0.1, 0.9, n); s = rng.uniform(0.01, 0.12, n)          # scene-dependent error size
+    I = T + rng.normal(0, 1, n) * s; M = T + rng.normal(0, 1, n) * s; L = T + rng.normal(0, 0.01, n)
+    D = np.abs(I - M); leftover = D + rng.normal(0, 0.05, n)             # leftover partly tracks disagreement
+    Z = np.column_stack([L, I, M])                                        # controls: track amounts, as in the study
+    before = (partial_rank(leftover, np.abs(I - L), Z), partial_rank(leftover, np.abs(M - L), Z))
+    after = (partial_rank(leftover, np.abs(I - L), np.column_stack([Z, D])), partial_rank(leftover, np.abs(M - L), np.column_stack([Z, D])))
+    return before, after
+
+
+def misfit(n=4000):
+    &quot;&quot;&quot;2. A misfit comparator manufactures persistence. The same scene property x drives both passes nonlinearly;
+    errors are independent. Fit a linear comparator to each pass; its residuals share the misfit.&quot;&quot;&quot;
+    x = rng.uniform(-2, 2, (n, 1)); f = np.sin(2 * x[:, 0]) + 0.5 * x[:, 0] ** 2
+    yt = f + rng.normal(0, 0.6, n); ya = f + rng.normal(0, 0.6, n)
+    rt = yt - LinearRegression().fit(x, yt).predict(x); ra = ya - LinearRegression().fit(x, ya).predict(x)
+    ft = make_pipeline(SplineTransformer(n_knots=8), LinearRegression())
+    rt2 = yt - ft.fit(x, yt).predict(x); ra2 = ya - ft.fit(x, ya).predict(x)
+    return float(np.corrcoef(rt, ra)[0, 1]), float(np.corrcoef(rt2, ra2)[0, 1])
+
+
+def dry_run(n=3000, years=8):
+    &quot;&quot;&quot;3. A noise dry run that only checks readings. Morning cover lives above about 0.2; cubic splines with knots fixed
+    on [0, 1] leave basis columns that are almost always zero. Two rare low-cover days in one year are enough: in the
+    folds that train on other years the column varies on a single row, standardisation divides by a tiny standard
+    deviation, and the held-out year&#x27;s predictions explode. On a pure-noise outcome the gain is still &#x27;not bounded&#x27;, so
+    a readings-only check passes; the out-of-fold R2 and the interval width do not.&quot;&quot;&quot;
+    from sklearn.linear_model import RidgeCV
+    r = np.random.default_rng(0)
+    cover = np.clip(r.beta(5, 2, n) * 0.79 + 0.21, 0.21, 1.0); yr = r.integers(0, years, n)
+    cover[np.nonzero(yr == 3)[0][:2]] = 0.19; cover[np.nonzero(yr == 5)[0][:1]] = 0.205
+    y = r.normal(0, 1, n)
+    def oof(X):
+        p = np.empty(n)
+        for t in range(years):
+            tr, te = yr != t, yr == t
+            p[te] = make_pipeline(StandardScaler(), RidgeCV(alphas=np.logspace(-3, 4, 30))).fit(X[tr], y[tr]).predict(X[te])
+        return 1 - np.sum((y - p) ** 2) / np.sum((y - y.mean()) ** 2), float(np.abs(p).max())
+    fixed = SplineTransformer(n_knots=6, degree=3, knots=np.linspace(0, 1, 6)[:, None], extrapolation=&#x27;linear&#x27;).fit_transform(cover[:, None])
+    quant = SplineTransformer(n_knots=6, degree=3, knots=np.quantile(cover, np.linspace(.05, .95, 6))[:, None], extrapolation=&#x27;linear&#x27;).fit_transform(cover[:, None])
+    quant = quant[:, quant.std(0) &gt;= 1e-3]
+    return oof(fixed), oof(quant), float(fixed.std(0).min())
+
+
+if __name__ == &#x27;__main__&#x27;:
+    b, a = referee(); print(f&#x27;1. referee: leftover vs |I-L|, |M-L| given track amounts {b[0]:+.3f} {b[1]:+.3f}; adding |I-M| {a[0]:+.3f} {a[1]:+.3f}&#x27;)
+    m1, m2 = misfit(); print(f&#x27;2. misfit: residual correlation across passes, linear comparator {m1:+.3f}; flexible comparator {m2:+.3f} (errors independent)&#x27;)
+    (f, fm), (q, qm), sd = dry_run(); print(f&#x27;3. dry run on noise: fixed knots R2 {f:+.3f}, largest |prediction| {fm:.1f} (smallest column sd {sd:.1e}); percentile knots R2 {q:+.4f}, largest |prediction| {qm:.2f}&#x27;)
+</code></pre>
+</main>
+</body>
+</html>

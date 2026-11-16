@@ -1,0 +1,7 @@
+SK2c r0 {'hits': 117, 'null_mean': 0.0, 'null_q95': 0.0, 'null_max': 0}
+SK2c r1 {'hits': 92, 'null_mean': 0.0, 'null_q95': 0.0, 'null_max': 0}
+VMc r0 {'hits': 25, 'null_mean': 4.025, 'null_q95': 9.149999999999991, 'null_max': 12}
+VMc r1 {'hits': 7, 'null_mean': 3.55, 'null_q95': 10.049999999999997, 'null_max': 13}
+VMo r0 {'hits': 16, 'null_mean': 5.575, 'null_q95': 12.149999999999991, 'null_max': 21}
+VMo r1 {'hits': 10, 'null_mean': 3.825, 'null_q95': 9.049999999999997, 'null_max': 10}
+nominations 267

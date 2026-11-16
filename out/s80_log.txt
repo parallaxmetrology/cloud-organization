@@ -1,0 +1,10 @@
+assembled {'stage': 'run', 'n': 4947, 'years': 11, 'n_by_region': {'Region5': 1682, 'Region6': 1644, 'Region4': 1621}, 'block_missing_share': 0.0} 20
+point LF_EP {'ridge': 0.0206, 'hgb': 0.0121} 31
+point LF_EI {'ridge': 0.017, 'hgb': 0.0056} 41
+point LF_EM {'ridge': 0.0222, 'hgb': 0.0147} 50
+point LF_EP_plusL {'ridge': 0.0005, 'hgb': -0.0016} 61
+point LF_EP_plusAQ1 {'ridge': 0.02, 'hgb': 0.0099} 72
+region Region4 {'n': 1621, 'ridge_dR2': 0.04197223112465642, 'ci95': [0.0163197435462838, 0.05508901989843776]}
+region Region5 {'n': 1682, 'ridge_dR2': -0.007963998862722588, 'ci95': [-0.1428617774289239, -0.005212771987156278]}
+region Region6 {'n': 1644, 'ridge_dR2': 0.008609923116346008, 'ci95': [-0.01937333043787968, 0.028610221209032494]}
+reading FLAG_SUPPORTED {'precision_C': 0.6121212121212121, 'precision_C_K': 0.6161616161616161, 'base_rate': 0.10006064281382657}

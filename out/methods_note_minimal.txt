@@ -1,0 +1,3 @@
+1. referee: leftover vs |I-L|, |M-L| given track amounts +0.403 +0.382; adding |I-M| +0.055 +0.041
+2. misfit: residual correlation across passes, linear comparator +0.671; flexible comparator -0.011 (errors independent)
+3. dry run on noise: fixed knots R2 -0.344, largest |prediction| 30.6 (smallest column sd 5.4e-07); percentile knots R2 -0.0001, largest |prediction| 0.52

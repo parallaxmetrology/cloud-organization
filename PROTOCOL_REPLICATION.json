@@ -1,0 +1,12 @@
+{
+ "protocol": "declared-test-1 replication R1 (untouched years)",
+ "declared": "2026-10-29 ~21:50, before any untouched-year image was downloaded",
+ "question": "Does the P1 result (kernel adds out-of-sample prediction of afternoon cloud-cover change beyond conventional statistics + expert organization metrics) replicate on years never used in design, subset selection or testing?",
+ "years": "2003-2006 and 2018-2021 (8 calendar years). Before 2003: Aqua not operating a full year. After 2021: Terra and Aqua overpass times drift away from 10:30/13:30.",
+ "units": "Every calendar day in the same region-season blocks as the original: Region1 DJF+MAM, Region2 DJF, Region3 DJF+SON (DJF = Dec, Jan, Feb of the same calendar year, as in the original file dates). Same bounding boxes.",
+ "images": "NASA Worldview Snapshot, MODIS_{Terra,Aqua}_CorrectedReflectance_TrueColor, EPSG:4326, 2100x1400 JPEG, the same request as the s03 re-render check. These are 2026 re-renders, not the 2019 labeler JPEGs (s04: correlation 0.95-0.98).",
+ "frozen_unchanged": ["scene.py representation (sha256 3a8138b1...), W=256, NMAX=16", "fast_props (A1)", "29 kernel coordinates from out/s09_subset.json (NOT re-selected)", "comparators A, B, P1x", "exclusions: <4 windows; common valid area <50%", "outcome dCF on pixels valid in both images", "ridge with RidgeCV logspace(-3,4,30), leave-one-year-out, 2,000 year-bootstrap, 200 within-year kernel permutations, HGB secondary", "decision rule: dR2 >= 0.02 and lower 95% bound > 0"],
+ "primary": "R1: the declared s11 P1 procedure run entirely within the 8 untouched years (leave-one-year-out over those 8). Replicates if the decision is SCOPED_CONTRIBUTION_DEMONSTRATED.",
+ "secondary": ["R1-transfer: models fitted on all 2007-2017 pairs (labeler JPEGs), applied to the untouched pairs; dR2 on the untouched pairs with a pair-level bootstrap by year. Mixes a rendering shift with the replication, so it is secondary.", "R1-blocks: primary statistic within 2003-2006 and within 2018-2021 separately (descriptive).", "R1-wind: wind addendum W1 repeated within the untouched years (same ERA5 points)."],
+ "not_done": "No labels exist for these years; P2 is not replicated."
+}

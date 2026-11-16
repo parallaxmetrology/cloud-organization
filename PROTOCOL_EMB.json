@@ -1,0 +1,29 @@
+{
+ "name": "EMB: what the general-purpose embedding carries (after external review of entries 1-35)",
+ "date": "2026-11-02",
+ "status": "frozen 2026-11-02 after the noise dry run (all readings null on noise; out/s98_log_dry.txt), before the run stage",
+ "motivation": "Entry 33 found that a DINOv2 embedding of the morning image adds 0.045-0.073 R2 to afternoon MODIS cloud change beyond conventional organization metrics, wind and MERRA-2 meteorology. An external review asked whether that gain is organization or cloud brightness/microphysics, whether the kernel's residue beyond the embedding comes only from the two arms reading different parts of the image, and noted untested uses of the embedding (albedo change, labeller disagreement, human pattern labels, whole-scene scale).",
+ "prior_exposure": "Entry 33 computed g_E_over_CONV on the P1 rows (0.069/0.073/0.045) and the kernel residue K beyond CONV+E on all eight task-samples. Entries 2 and 5 computed the kernel on P2 and CERES albedo. Optical-thickness markers were used in entries 7 and 18. Labelled pattern shares were used as a P2 comparator in entry 2. None of the relations tested here (E beyond microphysics, EW, EK, E on albedo, E on P2, labels on P1) has been computed. Cloud-water-path and cloud-top-height layers and the EK/EW embeddings are new.",
+ "data": {
+  "microphysics": "GIBS MODIS Terra morning layers Cloud_Optical_Thickness, Cloud_Water_Path, Cloud_Top_Height_Day (s25/s96 request form, same boxes), decoded with the published GIBS colormaps; per box-day mean, median, 90th percentile over retrieved pixels and retrieved fraction (12 variables, MP). Fewer than 50 retrieved pixels -> NaN (median-imputed inside each fold).",
+  "embeddings": "E = s81 tile-median DINOv2 ViT-S/14 (entry 33). EK = s97, same model on the kernel's own windows (scene.windows W=256, up to 16), window median. EW = s97, whole scene resized to 336x224. Each reduced to 29 PCA components fitted on SFFG Terra scenes (n_tiles or n_windows >= 4). EK384 = all 384 dims of EK.",
+  "labels": "Rasp et al. pattern boxes: area share of each pattern per scene plus box count (no labeller identity columns read). Scenes without boxes get zero shares."
+ },
+ "rows": "Each task uses the rows and comparator of its original entry, restricted to scenes with E n_tiles >= 4 and EK n_windows >= 4: P1 (entries 2/8/9 via s82 tasks), the eight entry-33 task-samples, CERES dAlb (entry 5, orig and r1), P2 labeller IoU (entry 2, orig).",
+ "model": "ridge (RidgeCV logspace(-3,4,30), median imputation, standard scaling), leave one year out; refit year-block bootstrap 500 draws, seed 20261110; BOUNDED = point > 0 and 2.5% quantile > 0. No boosting readings.",
+ "tests_and_readings": {
+  "R1_MICROPHYSICS (primary)": "On P1 orig/r1/n1: g_E_over_CONV_MP = R2(C0+CONV+MP+E) - R2(C0+CONV+MP). SURVIVES if bounded in >= 2 of 3 samples and median retention (g_E_over_CONV_MP / g_E_over_CONV) >= 0.5; PARTLY_ABSORBED if bounded in >= 2 of 3 with retention < 0.5; ABSORBED otherwise. Also reported: g_MP_over_CONV, g_MP_over_CONV_E.",
+  "R2_WINDOW_MATCH": "On the eight entry-33 task-samples: g_K_over_CONV_EK. KERNEL_RESIDUE_SURVIVES if bounded in both SK2c_n1 and AQ_n1 (the two where entry 33 found a residue); else RESIDUE_EXPLAINED_BY_READING. Also reported: g_K_over_CONV_E (replication) and g_K_over_CONV_EK384.",
+  "R3_SCALE": "On P1: g_EW_over_CONV_E. WHOLE_SCENE_ADDS if bounded in >= 2 of 3; else WHOLE_SCENE_DOES_NOT_ADD. Also g_EW_over_CONV, g_E_over_CONV_EW.",
+  "R4_ALBEDO": "CERES dAlb, entry 5 comparator: g_E. E_ON_ALBEDO if bounded in both orig and r1; else NOT_SUPPORTED. Also g_K (replication), g_E_over_K, g_K_over_E.",
+  "R5_P2": "Labeller IoU, entry 2 comparator: g_E. E_ON_LABELLER_DISAGREEMENT if bounded; else NOT_SUPPORTED. Also g_K, g_E_over_K, g_K_over_E.",
+  "R6_LABELS": "P1 orig: g_LAB_over_CONV (LABELS_ADD if bounded) and g_LAB_over_CONV_E (LABELS_BEYOND_E if bounded); g_E_over_CONV_LAB reported."
+ },
+ "descriptive_not_tested": "Spearman of the embedding's extra P1 prediction (OOF with E minus without) with microphysics, meteorology, kernel coordinates and label shares; top 15 reported.",
+ "dry_run": "s98 dry: every outcome replaced by standard-normal noise, 12 bootstrap draws; any reading other than the null ones on noise is a pipeline fault to fix before freezing.",
+ "scripts": [
+  "scripts/s96_fetch_microphys.py",
+  "scripts/s97_embed_windows_whole.py",
+  "scripts/s98_emb_test.py"
+ ]
+}

@@ -1,0 +1,9 @@
+# 2026-11-02 09:52 timm 1.0.30 torch 2.12.0.dev20260315 device mps arm64 arm model vit_small_patch14_dinov2.lvd142m grid 6x4 tile 350
+# 2026-11-02 09:54 timm 1.0.30 torch 2.12.0.dev20260315 device mps arm64 arm model vit_small_patch14_dinov2.lvd142m grid 6x4 tile 350
+orig	scenes 9744	seconds 1389	per_scene_ms 142.5	zero_tile_scenes 80
+r1	scenes 7260	seconds 1071	per_scene_ms 147.5	zero_tile_scenes 58
+n1	scenes 12062	seconds 1706	per_scene_ms 141.4	zero_tile_scenes 39
+# 2026-11-02 11:54 timm 1.0.30 torch 2.12.0.dev20260315 device mps arm64 arm model vit_small_patch14_dinov2.lvd142m grid 6x4 tile 350
+grey orig	scenes 9744	seconds 1695	per_scene_ms 174.0	zero_tile_scenes 80
+grey r1	scenes 7260	seconds 1342	per_scene_ms 184.9	zero_tile_scenes 58
+grey n1	scenes 12062	seconds 2421	per_scene_ms 200.7	zero_tile_scenes 39

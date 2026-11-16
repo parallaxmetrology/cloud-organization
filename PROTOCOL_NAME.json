@@ -1,0 +1,27 @@
+{
+ "name": "NAME: how much of the embedding's extra prediction can named measures reproduce, and which ones",
+ "date": "2026-11-03",
+ "status": "frozen 2026-11-03 after the second noise dry run (readings null against the calibrated null; out/s106_log_dry.txt), before the run stage",
+ "motivation": "The program's core claim is that nearly any spatial field can be measured with named, inspectable quantities; a learned embedding may predict better, and the value of a named measurement is to say what is being read. Entry 35 found the kernel names the embedding's leading components, but entry 36 showed those components are not where the outcome signal lies. This protocol targets the embedding's outcome-relevant contribution directly.",
+ "prior_exposure": "Entries 33-39: the embedding's gain beyond CONV, beyond CP, beyond all controls (+0.020/+0.023/+0.019), and the descriptive Spearman of its extra prediction with CP and kernel coordinates (entry 37: cloud-top height strongest). Stage-1 R2 of the extra prediction from named blocks, the K vs CONVM comparison and the Shapley split have not been computed.",
+ "target": "delta = out-of-fold P1 prediction with DINOv2 minus without (C0 + CONV), ridge, leave one year out, per sample, rows of entry 39.",
+ "named_blocks": {
+  "K": "kernel 29 coordinates",
+  "CONVM": "13 metrics on the MODIS cloud field + valid and mean cloud fraction (entry 39)",
+  "CP": "cloud optical and cloud-top properties, Level-3 and decoded (24)",
+  "HIGH": "high-cloud share and ice fractions (4)",
+  "GEOM": "region x 16-day phase + Terra angles (entry 39)",
+  "SPL": "cover splines, amended (entry 39 A1)"
+ },
+ "model": "ridge (RidgeCV logspace(-3,4,30), median imputation, standard scaling), leave one year out; year-block bootstrap of the second stage, 200 draws, seed 20261113 (delta held fixed).",
+ "readings": {
+  "N1_REPRODUCTION": "R2(delta | all named blocks), compared with the same quantity on 20 noise outcomes (null). NAMED_REPRODUCE_MOST if >= 0.5 and above the null 95th percentile in >= 2 of 3 samples; NAMED_REPRODUCE_PART if >= 0.2 and above the null 95th percentile in >= 2 of 3; else NAMED_REPRODUCE_LITTLE.",
+  "N2_KERNEL_VS_METRICS": "d = R2(delta | K) - R2(delta | CONVM), compared with d on the noise outcomes. KERNEL_NAMES_MORE if d > 0 and above the null 95th percentile in >= 2 of 3; METRICS_NAME_MORE if d < 0 and below the null 5th percentile in >= 2 of 3; else NO_CLEAR_DIFFERENCE."
+ },
+ "descriptive_not_tested": "R2(delta | each block alone) and from the embedding itself (ceiling) and from C0+CONV (floor); on the outcome, the embedding's gain absorbed by each named block alone and by all, with a Shapley split over the six blocks (64 subsets, points only); Spearman of delta with each named variable, top 20 by mean absolute value with sign agreement across samples.",
+ "dry_run": "s106 dry: the outcome replaced by noise, 12 bootstrap draws, 8 null outcomes; readings other than NAMED_REPRODUCE_LITTLE / NO_CLEAR_DIFFERENCE are a fault to fix before freezing. First dry run (v1, readings against zero) failed this check and led to the calibrated null.",
+ "scripts": [
+  "scripts/s106_name_the_delta.py"
+ ],
+ "null": "The named blocks share variance with the embedding (entry 36: 35-47%), so any fitted embedding direction, even one fitted to noise, is partly reproduced by them. The first dry run (out/s106_log_dry_v1.txt) showed R2(delta | all named) of 0.13-0.18 and a kernel advantage on pure noise. Readings are therefore relative to the same procedure on 20 standard-normal outcomes per sample (seeded), not to zero; the year-block bootstrap intervals are reported but do not decide readings."
+}

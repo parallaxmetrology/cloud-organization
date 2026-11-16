@@ -1,0 +1,253 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\input{numbers.tex}
+\newcommand{\Rsq}{R^2}
+
+\title{A general-purpose image embedding as a baseline for cloud-organization metrics: afternoon cloud change over the trade-wind oceans}
+\author{Russell Parrish\\ \small Independent researcher \\ \small \texttt{[email]}}
+\date{Preprint, November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Mesoscale organization of trade-wind clouds is usually quantified with hand-designed metrics such as Iorg, SCAI and COP. We test how much information about the near-term evolution of a cloud field these metrics carry, compared with a general-purpose image embedding. From morning MODIS Terra true-colour scenes over six trade-wind regions, we predict the change in MODIS cloud fraction to the Aqua overpass three hours later with ridge regression, out of sample by calendar year. Beyond morning cloud amount, image statistics, ERA5 wind and MERRA-2 meteorology, a self-supervised embedding trained on general web images (DINOv2 ViT-S/14, 29 components) adds \EoCA, \EoCB{} and \EoCC{} in $\Rsq$ beyond 13 standard organization metrics in an original sample (2007--2017), in eight additional years and in three new regions, and \EoCONVMA, \EoCONVMB{} and \EoCONVMC{} beyond the same metrics computed on the MODIS cloud field. With viewing geometry, nonlinear cloud cover, both metric sets, cloud optical and cloud-top properties and high-cloud measures all added, a gain of \EoALLC{} to \EoALLB{} remains, bounded in all three samples (about 6\% less squared error); because several controls come from the same instrument as the outcome, and cloud-top properties are partly an expression of organization, this is a conservative estimate. A second embedding (CLIP ViT-B/16) gives similar gains beyond the metrics, bounded in two of three samples. In scenes without high or ice cloud the gain is about half as large (positive in all three samples, bounded only in the new regions); named cloud retrievals reproduce about half of the embedding's reproducible extra prediction, which tracks higher, icier and less retrievable cloud, while the organization metrics and a structural image reader do not name it. The same embedding predicts CERES albedo change, and viewing geometry does not explain it. Under boosted trees the embedding adds little beyond cloud properties, so the result is stated for linear prediction. Each confirmatory analysis was fixed and hashed before it was run. We suggest that organization studies report a learned-embedding baseline alongside metric-based results.
+\end{abstract}
+
+\section{Introduction}
+Shallow cumulus fields in the trades organize into recognisable mesoscale patterns \citep{stevens2020sugar,bony2020sugar}. These have been labelled by crowds \citep{rasp2020combining}, summarised by hand-designed metrics \citep{tompkins2017organization,tobin2012observational,white2018quantifying}, and placed in a continuous space whose four leading dimensions are characteristic length, void size, directional alignment and horizontal variance of cloud-top height \citep{janssens2021four}. Learned representations recover organization regimes with distinct radiative properties and environmental conditions and allow transitions between regimes to be followed \citep{denby2020discovering,denby2023charting,chatterjee2024capturing}, and self-supervised features have been compared with other networks for classifying the patterns \citep{granberg2026comparative}. We are not aware of a test of whether such an embedding adds out-of-sample prediction of how a cloud field evolves beyond established metrics, the large-scale environment, viewing geometry and measured cloud properties.
+
+Cloud cover in the trades has a pronounced daily cycle, mediated partly by the changing frequency of patterns and strongly related to near-surface wind \citep{vial2021daily}. The MODIS instruments on Terra (about 10:30 local time) and Aqua (about 13:30) observe the same field three hours apart. We ask which description of the morning scene better predicts the change in cloud fraction between the two overpasses, 13 organization metrics or a general-purpose image embedding, and then which known quantities account for the difference.
+
+Contributions: (i) an out-of-sample comparison of organization metrics, computed two ways, and two general-purpose embeddings on a physical outcome, in an original sample, additional years and new regions; (ii) controls for viewing geometry, nonlinear cloud cover, cloud optical and cloud-top properties and high cloud, separately and together; (iii) a test, against a noise baseline, of how much of the embedding's extra prediction named measures reproduce, and which ones; (iv) a working practice in which every confirmatory analysis was fixed and hashed before it was run, with amendments recorded (Appendix~\ref{app:protocols}).
+
+\section{Data}
+\paragraph{Scenes.} MODIS Terra corrected-reflectance true-colour images (NASA GIBS) of fixed $21^\circ \times 14^\circ$ boxes at $2100 \times 1400$ pixels (about 1.1\,km per pixel), one box per region and day. Regions 1--3 are the three trade-wind regions of \citet{rasp2020combining}; regions 4--6 (north-east Pacific, South Atlantic and South Indian Ocean trades) were chosen, and their seasons declared, before any of their data were fetched (Figure~\ref{fig:regions}, Table~\ref{tab:samples}). Sample A uses the image files shown to the labellers of \citet{rasp2020combining}; samples B and C use the same GIBS layer requested directly, with the same box and size.
+
+\begin{table}[t]
+\centering\small
+\caption{Samples. Outcome: Aqua minus Terra MODIS cloud fraction. $\Rsq$: out-of-fold, leave one year out, ridge, fitted separately in each sample.}
+\label{tab:samples}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & A & B & C \\
+\midrule
+Years & 2007--2017 & 2003--2006, 2018--2021 & 2007--2017 \\
+Regions & 1--3 & 1--3 & 4--6 \\
+Box-days & \nA & \nB & \nC \\
+Outcome mean (s.d.) & \meanYA{} (\sdYA) & \meanYB{} (\sdYB) & \meanYC{} (\sdYC) \\
+$\Rsq$ comparator & \RcZeroA & \RcZeroB & \RcZeroC \\
+$\Rsq$ comparator + metrics & \RcConvA & \RcConvB & \RcConvC \\
+$\Rsq$ comparator + metrics + DINOv2 & \RcEA & \RcEB & \RcEC \\
+$\Rsq$ all controls & \RallNA & \RallNB & \RallNC \\
+$\Rsq$ all controls + DINOv2 & \RallEA & \RallEB & \RallEC \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Outcome.} The change in MODIS cloud fraction from Terra to Aqua (GIBS cloud-fraction layers, decoded with their published colormaps), over the pixels valid in both passes; box-days with less than half of the box valid in both are excluded. The outcome comes from the MODIS cloud product, not from the true-colour image the predictors are computed on.
+\paragraph{Comparator.} Image statistics (grey-level percentiles, cloud brightness, image cloud cover, swath gaps), morning MODIS cloud fraction, the Aqua swath gap, day-of-year harmonics, region-season indicators, ERA5 \citep{hersbach2020era5,openmeteo} 10\,m and 100\,m wind, direction, shear and wind variability at the Terra overpass, and 15 MERRA-2 \citep{gelaro2017merra2} variables (Appendix~\ref{app:vars}).
+\paragraph{Organization metrics.} Thirteen metrics from the \texttt{cloudmetrics} package \citep{cloudmetrics}: Iorg, SCAI, COP, open-sky fraction, object count, mean and maximum object length, mean eccentricity, orientation, fractal dimension, spectral slope, spectral anisotropy and median spectral length scale. They are computed two ways. \emph{Image mask} (CONV): on a brightness mask of the true-colour scene (more than 30 grey levels above a local 10th-percentile background), on gap-free 256-pixel windows, median over windows; this version was fixed for earlier analyses. \emph{MODIS field} (CONVM): on the MODIS Terra cloud-fraction field over the whole scene, as in \citet{janssens2021four}, with cloud fraction $\geq 0.5$ as the mask and the spectral metrics on the field itself; its valid fraction and mean cloud fraction are included.
+\paragraph{Viewing geometry (GEOM).} MODIS cloud fraction depends on view zenith \citep{maddux2010viewing}, and Terra and Aqua see each box from different angles. Both satellites repeat their ground track every 16 days, so for a fixed box the geometry of both passes is set by the day's phase in that cycle; region-by-phase indicators reproduce Terra's box-mean view zenith with $\Rsq$ 0.995. The block is these indicators plus Terra's box-mean view zenith, sun zenith, relative azimuth, glint angle and view-zenith spread from MOD08\_D3. Aqua's angles could not be retrieved (Appendix~\ref{app:protocols}) and enter through the phase indicators only.
+\paragraph{Cloud optical and cloud-top properties (CP).} Morning Terra cloud optical thickness, cloud water path and daytime cloud-top height \citep{platnick2017modis}, by two processing routes of the same MODIS retrievals: (i) GIBS image layers decoded with their colormaps (quantized, all phases), and (ii) the MOD08\_D3 collection 6.1 Level-3 daily product at $1^\circ$ (liquid phase for optical thickness and water path). Per box-day: mean, median, 90th percentile and retrieved fraction (12 variables each). The two agree closely for cloud-top height (Spearman \agrCTHA{} for the box mean) and moderately for optical thickness (\agrCOTA--\agrCOTC) and water path (\agrCWPA--\agrCWPC).
+\paragraph{High cloud.} Share of retrieved cloud-top-height pixels above 3\,km and above 5\,km (decoded layer), and the Terra and Aqua ice retrieval fractions (MOD08\_D3, MYD08\_D3).
+
+\section{Methods}
+\paragraph{Embeddings.} DINOv2 ViT-S/14 \citep{oquab2023dinov2} (self-supervised on a curated set of web images) and CLIP ViT-B/16 \citep{radford2021clip} (contrastive training on web image-text pairs); no satellite-specific training or fine-tuning was done here. Each scene is cut into a $6 \times 4$ grid of 350-pixel tiles; tiles with at least 10\% no-data pixels are dropped; each tile is resized to 224 pixels and its class-token embedding taken; the scene embedding is the median over valid tiles. Each embedding is reduced to 29 principal components fitted, without the outcome, on the Terra scenes of sample A; for sample A, refitting the components within each training fold gives the same gain (\pcaInFold{} against \EoCA). Scenes with fewer than four valid tiles are excluded.
+\paragraph{Gains.} Ridge regression (penalty chosen by internal cross-validation over 30 values from $10^{-3}$ to $10^{4}$; median imputation and standardisation fitted within training folds), leave one calendar year out, fitted and evaluated separately in each sample. The gain of a block $X$ beyond a set $Z$ is $\Rsq(Z \cup X) - \Rsq(Z)$ on the pooled out-of-fold predictions. Uncertainty: year-block bootstrap with refitting (500 draws). A gain is called \emph{bounded} when its point estimate and its 2.5\% bootstrap quantile are both above zero; this is a predeclared bootstrap criterion used for the named readings, not a correction for multiple comparisons.
+\paragraph{Protocols and chronology.} Each confirmatory analysis was written as a protocol naming its readings (for example, \textsc{survives all controls} or \textsc{not beyond all controls}, by a stated rule), run once on random-normal outcomes, then hashed (SHA-256) with its scripts and inputs before the real run (Appendix~\ref{app:protocols}); protocols were frozen locally, not registered publicly. The outcome, comparator, image-mask metrics and model were fixed while testing a structural image instrument (Appendix~\ref{app:kernel}), over about thirty earlier analyses that also used samples B and C. The embeddings, both cloud-property sets, the MODIS-field metrics, the geometry block and the high-cloud measures were introduced afterwards, so the comparison could not have been tuned in the embedding's favour. Samples B and C were declared before their data were fetched, but they are not untouched for this paper. The primary reading is the gain beyond all controls; the other readings are named in Appendix~\ref{app:protocols}.
+
+\paragraph{Design choices.}
+\begin{itemize}
+\item \emph{Outcome.} A same-day change between two overpasses of the same field removes slow seasonal and regional differences and is measured by a product independent of the image used for prediction. Because the two passes are different instruments with different viewing geometry, geometry is controlled explicitly.
+\item \emph{Comparator.} It contains what is known without the image's structure (cloud amount, wind, thermodynamics, season), so that a gain measures information in the arrangement and appearance of the scene.
+\item \emph{Ridge.} The blocks are many and correlated; ridge is stable and its gains are easy to interpret. A boosted-tree comparison is reported (Appendix~\ref{app:robust}); the claims here are for linear prediction.
+\item \emph{Leave one year out and year-block bootstrap.} Neighbouring days share weather; holding out whole years prevents leakage between them, and resampling years makes the intervals reflect year-to-year variation.
+\item \emph{29 components.} Fixed in advance to match the structural instrument's 29 coordinates. The gain rises to about 64 components and then levels off or falls (Appendix~\ref{app:robust}).
+\item \emph{Nonlinear cover.} Cubic splines of morning MODIS cloud fraction, image cover and their product, with knots at fixed percentiles of each variable (outcome-free).
+\item \emph{Noise baselines for naming.} When named measures are used to reproduce an embedding's contribution, the baseline is not zero, because any fitted embedding direction shares variance with them; a first dry run of the analysis in Section~\ref{sec:name} showed 13--18\% reproduction on pure noise, and readings were judged against noise outcomes thereafter.
+\item \emph{Tile median.} Robust to swath gaps and edge tiles; the tile mean gives the same result (Appendix~\ref{app:robust}).
+\end{itemize}
+
+\section{Results}
+\subsection{Embeddings against organization metrics}
+The comparator alone reaches out-of-fold $\Rsq$ of \RcZeroA, \RcZeroB{} and \RcZeroC{} in samples A, B and C; the image-mask metrics raise this to \RcConvA, \RcConvB{} and \RcConvC, and DINOv2 to \RcEA, \RcEB{} and \RcEC{} (Table~\ref{tab:samples}). Over the comparator, DINOv2 gains \EA, \EB{} and \EC, more than the image-mask metrics (\ConvA, \ConvB, \ConvC) and the MODIS-field metrics (\CONVMoZA, \CONVMoZB, \CONVMoZC) in every sample (Table~\ref{tab:main}, Figure~\ref{fig:main}a). Beyond the image-mask metrics it adds \EoCA, \EoCB{} and \EoCC, each bounded: \mseConvA, \mseConvB{} and \mseConvC{} per cent less squared error. The MODIS-field metrics add \CONVMoCA, \CONVMoCB{} and \CONVMoCC{} beyond the image-mask ones; beyond the MODIS-field metrics DINOv2 adds \EoCONVMA, \EoCONVMB{} and \EoCONVMC{} (reading \ReadEleven), and beyond both \EoCCONVMA, \EoCCONVMB{} and \EoCCONVMC. The gain beyond the metrics is positive in every held-out year (\yrsNA, \yrsNB{} and \yrsNC{} years) and in each of the six regions (\regOneB{} to \regThreeB; Appendix~\ref{app:robust}). In an earlier frozen run, a greyscale version of the embedding gained as much as the colour one (post hoc comparison).
+
+CLIP adds \EtwooCA, \EtwooCB{} and \EtwooCC{} beyond the image-mask metrics, bounded in samples A and C; in B its interval has a long lower tail (reading: \ReadSeven). Each embedding adds beyond the other (DINOv2 beyond CLIP \EoCEtwoA, \EoCEtwoB, \EoCEtwoC, all bounded; CLIP beyond DINOv2 \EtwooCEA, \EtwooCEB, \EtwooCEC, bounded in A and C).
+
+\begin{table}[t]
+\centering\small
+\caption{Out-of-sample $\Rsq$ gains on afternoon cloud-fraction change. Brackets: 95\% year-bootstrap interval; $^{*}$ bounded.}
+\label{tab:main}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+ & A: 2007--2017 & B: additional years & C: new regions \\
+\midrule
+Metrics, image mask, over comparator & \ConvAcell & \ConvBcell & \ConvCcell \\
+Metrics, MODIS field, over comparator & \CONVMoZAcell & \CONVMoZBcell & \CONVMoZCcell \\
+DINOv2 over comparator & \EAcell & \EBcell & \ECcell \\
+DINOv2 beyond image-mask metrics & \EoCAcell & \EoCBcell & \EoCCcell \\
+DINOv2 beyond MODIS-field metrics & \EoCONVMAcell & \EoCONVMBcell & \EoCONVMCcell \\
+CLIP beyond image-mask metrics & \EtwooCAcell & \EtwooCBcell & \EtwooCCcell \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Controls}
+Table~\ref{tab:controls} and Figure~\ref{fig:controls} add each control to the comparator and image-mask metrics.
+
+\emph{Viewing geometry.} Geometry by itself is a strong predictor of the outcome (\GEOMoCA, \GEOMoCB, \GEOMoCC), as expected for a difference between two instruments' cloud fractions. DINOv2 still adds \EoCGEOMA, \EoCGEOMB{} and \EoCGEOMC{} beyond it (reading \ReadTen). Within box-days where Terra views the box closer to nadir (box-mean view zenith at or below the sample median) it adds \NadirA, \NadirB{} and \NadirC{} (\ReadTenb).
+
+\emph{Nonlinear cover.} With cover splines, DINOv2 adds \EoCSPLA, \EoCSPLB{} and \EoCSPLC{} (\ReadThirteen).
+
+\emph{Cloud properties.} The cloud optical and cloud-top properties alone gain about as much as the embedding in samples A and B (decoded \MPoCA, \MPoCB; Level-3 \MPthreeoCA, \MPthreeoCB) and less in C (\MPoCC{} and \MPthreeoCC), so the two overlap in predictive value. Beyond the decoded properties DINOv2 adds \EoCMPA, \EoCMPB{} and \EoCMPC{} (\ReadOne), and beyond the Level-3 properties \EoCMPthreeA, \EoCMPthreeB{} and \EoCMPthreeC{} (\ReadEight), all bounded.
+
+\emph{All controls.} Together, the MODIS-field metrics, geometry, cover splines, Level-3 cloud properties and high-cloud measures add \ALLoCA, \ALLoCB{} and \ALLoCC{} beyond the comparator and image-mask metrics. Beyond all of them DINOv2 adds \EoALLA, \EoALLB{} and \EoALLC, each bounded (primary reading: \ReadFourteen), which is \mseAllA, \mseAllB{} and \mseAllC{} per cent less squared error. CLIP beyond all controls adds \EtwooALLA, \EtwooALLB{} and \EtwooALLC, bounded only in C.
+
+\begin{table}[t]
+\centering\small
+\caption{DINOv2 gain beyond the comparator and image-mask metrics plus each control, and within subsets (fitted separately; $n$ in parentheses). Brackets: 95\% year-bootstrap interval; $^{*}$ bounded.}
+\label{tab:controls}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+DINOv2 beyond metrics + \ldots & A: 2007--2017 & B: additional years & C: new regions \\
+\midrule
+viewing geometry & \EoCGEOMAcell & \EoCGEOMBcell & \EoCGEOMCcell \\
+MODIS-field metrics & \EoCCONVMAcell & \EoCCONVMBcell & \EoCCONVMCcell \\
+cover splines & \EoCSPLAcell & \EoCSPLBcell & \EoCSPLCcell \\
+cloud properties (decoded) & \EoCMPAcell & \EoCMPBcell & \EoCMPCcell \\
+cloud properties (Level-3) & \EoCMPthreeAcell & \EoCMPthreeBcell & \EoCMPthreeCcell \\
+all controls & \EoALLAcell & \EoALLBcell & \EoALLCcell \\
+CLIP beyond all controls & \EtwooALLAcell & \EtwooALLBcell & \EtwooALLCcell \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{DINOv2 beyond comparator and metrics, within subsets}} \\
+Terra near nadir & \NadirAcell{} (\nNadirA) & \NadirBcell{} (\nNadirB) & \NadirCcell{} (\nNadirC) \\
+shallow (no high or ice cloud) & \ShallowAcell{} (\nShallowA) & \ShallowBcell{} (\nShallowB) & \ShallowCcell{} (\nShallowC) \\
+other scenes & \DeepAcell{} (\nDeepA) & \DeepBcell{} (\nDeepB) & \DeepCcell{} (\nDeepC) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Shallow scenes and cloud-top height}\label{sec:shallow}
+In box-days with at most \highMax\% of cloud tops above 3\,km and at most \iceMax\% ice retrievals (about 40\% of each sample), DINOv2 adds \ShallowA, \ShallowB{} and \ShallowC{} beyond the comparator and metrics, positive in all three samples but bounded only in C (reading \ReadTwelve; the subset holds about 40\% of the rows and its intervals are up to twice as wide, and in A the lower bound is $-0.0008$); in the other box-days it adds \DeepA, \DeepB{} and \DeepC. Correlating the embedding's extra out-of-fold prediction with each cloud-property, meteorology and label variable (descriptive), the strongest association in all three samples is with mean morning cloud-top height (Spearman \rhoCTHA, \rhoCTHB, \rhoCTHC), then the 90th percentile of cloud-top height and, negatively, optical thickness (Figure~\ref{fig:describe}); no meteorological variable is among the 15 strongest. Part of the embedding's advantage therefore comes from scenes containing deeper or higher cloud; for shallow cumulus alone the evidence neither establishes the gain nor rules it out.
+
+\subsection{What the embedding's extra prediction is}\label{sec:name}
+To ask what the embedding adds in named terms, we took each scene's out-of-fold extra prediction (with DINOv2 minus without, over comparator and image-mask metrics) and predicted it, out of fold, from named measures only: the structural reader's 29 coordinates (Appendix~\ref{app:kernel}), the MODIS-field metrics, the cloud optical and cloud-top properties, the high-cloud measures, viewing geometry and cover splines. Any direction in the embedding, even one fitted to noise, is partly reproduced by measures that share variance with it, so each result is compared with the same procedure applied to 20 noise outcomes per sample.
+
+All named measures together reproduce \nmAllA, \nmAllB{} and \nmAllC{} of the extra prediction ($\Rsq$), above the noise baseline's 95th percentile in samples A and B (\nmNullQA, \nmNullQB) but not in C (\nmNullQC); reading \ReadNameOne. The embedding itself reproduces only \nmEA, \nmEB{} and \nmEC{} of its own out-of-fold extra prediction, so the named measures reach about half of what is reproducible. The reproduction comes from the cloud properties (\nmCPA, \nmCPB, \nmCPC) and high-cloud measures (\nmHighA, \nmHighB, \nmHighC). The structural reader reproduces \nmKA, \nmKB{} and \nmKC, below what it reproduces of noise-fitted directions (\nmKnullA, \nmKnullB, \nmKnullC), and the MODIS-field metrics behave alike; neither names the outcome-relevant part of the embedding, and neither names it better than the other (\ReadNameTwo). On the outcome, the named measures absorb \nmAbsA, \nmAbsB{} and \nmAbsC{} per cent of the embedding's gain; in a Shapley split over the six blocks, cloud properties and high cloud carry \nmShCPHA, \nmShCPHB{} and \nmShCPHC{} of it and the structural reader \nmShKA, \nmShKB{} and \nmShKC. The named variables that track the extra prediction most, with the same sign in all three samples, are a lower liquid retrieval fraction, more ice retrievals, more cloud tops above 5\,km and 3\,km and higher cloud tops. What the embedding adds is largely the presence of higher, icier and less retrievable cloud in the morning scene, a matter of cloud type and vertical structure rather than horizontal arrangement.
+
+\subsection{Albedo change}
+On the CERES SSF1deg-Hour top-of-atmosphere albedo change between the overpasses (rows and comparator of an earlier stage, which include morning CERES albedo and cloud amounts), DINOv2 gains \AlbAE{} and \AlbBE{} in samples A and B. Viewing geometry adds nothing to albedo change (\AlbGeomA, \AlbGeomB), and DINOv2 adds \AlbEoGeomA{} and \AlbEoGeomB{} beyond it (reading \ReadFifteen). This second outcome, a radiative quantity from a different instrument, shows the same embedding advantage.
+
+\subsection{Pattern labels}
+The crowd labels of \citet{rasp2020combining} (area shares of Sugar, Gravel, Fish and Flower) add nothing bounded to afternoon cloud change, either beyond the metrics (\LABoC) or beyond the metrics and the embedding (\LABoCE). The embedding also predicts how far the labellers agreed on a scene (Appendix~\ref{app:labellers}).
+
+\section{Discussion}
+Under linear prediction, a self-supervised image model trained on general web images carries more information about the three-hour change in cloud fraction over the trade-wind oceans than 13 established organization metrics, whether these are computed on an image mask or on the MODIS cloud field. The advantage holds in additional years and new regions, in every held-out year and region, with viewing geometry controlled, and for a second embedding trained with a different objective. Cloud optical and cloud-top properties overlap with much of it; with every control we could construct, \EoALLC--\EoALLB{} of $\Rsq$ (about 6\% of the remaining squared error) remains.
+
+The controls are generous to the metrics. The MODIS-field metrics and both cloud-property sets come from the same instrument whose afternoon-minus-morning difference is the outcome, while the embedding sees only a JPEG rendering of the morning scene. Cloud-top height and optical thickness are not only nuisance variables: how deep and how thick the clouds are is part of how a field is organized, so controlling for them can remove organization information together with any confound. The gain beyond all controls is therefore a conservative estimate of what the embedding adds, as is the 29-component reduction (Appendix~\ref{app:robust}).
+
+Two qualifications define the scope. First, the advantage is concentrated in scenes with some high or ice cloud; where the field is shallow cumulus alone it is about half as large, positive in all three samples but bounded only in the new regions, and the association with cloud-top height points the same way. Second, a boosted-tree model with the same inputs finds little beyond the cloud properties in two of three samples (Appendix~\ref{app:robust}), so part of the embedding's advantage under ridge may be nonlinear structure that the embedding makes linearly accessible, rather than information absent from the other variables.
+
+For organization research the practical implication is a baseline. A metric proposed to capture an aspect of organization can be checked against a general-purpose embedding at small cost (about 0.2\,s per scene on a laptop GPU), and an effect attributed to organization can be checked for whether an embedding, with geometry and cloud properties controlled, explains it better. Section~\ref{sec:name} names about half of what the embedding adds: higher, icier and less retrievable cloud, which existing retrievals already describe; the horizontal-arrangement measures, including a structural reader, do not name it. Horizontal variance of cloud-top height, one of the four dimensions of \citet{janssens2021four}, remains a candidate for part of the rest. Three further tests could strengthen or bound the result: a same-instrument outcome with fixed geometry (geostationary cloud fraction at the two overpass times), satellite-pretrained or fine-tuned embeddings, and a named description of what the embedding responds to in the scenes where its extra prediction is largest.
+
+\paragraph{Limitations.}
+\begin{itemize}
+\item Scenes are true-colour JPEG renderings, not calibrated radiances; sample A uses an earlier rendering of the same layer than B and C.
+\item The outcome is a difference between two instruments' cloud-fraction products; geometry is controlled through Terra's angles and the 16-day phase, not Aqua's measured angles. A same-instrument outcome with fixed geometry (geostationary cloud fraction at the two times) was not tested.
+\item Fixed boxes mix local evolution with advection (wind is in the comparator).
+\item The Level-3 cloud properties are at $1^\circ$ and liquid-phase for optical thickness and water path; the decoded ones are quantized. Neither is a pixel-level Level-2 control.
+\item Two general-purpose embeddings were tested; satellite-pretrained models were not.
+\item The comparison design was refined on sample A, and samples B and C were used in earlier analyses (Methods).
+\item The associations in Section~\ref{sec:shallow} are correlations of a prediction difference, not a decomposition.
+\end{itemize}
+
+\section*{Data and code availability}
+Imagery, cloud-fraction and cloud-property layers: NASA GIBS; MOD08\_D3 and MYD08\_D3 via NASA Harmony (LAADS DAAC). Wind: ERA5 through the Open-Meteo archive. Meteorology: MERRA-2. CERES: SSF1deg-Hour Edition 4A. Labels: \citet{rasp2020combining} (not redistributed). Scripts, frozen protocols with their hashes and amendments, and the full working record (a laboratory book with every analysis, including withdrawn readings) are available from the author [repository to be added].
+
+\section*{Acknowledgements}
+We acknowledge the use of imagery and data from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS), and from the LAADS DAAC, the NASA Langley Atmospheric Science Data Center, the Copernicus Climate Change Service (ERA5) and the NASA Global Modeling and Assimilation Office (MERRA-2). [Statement on use of AI tools, if required by the venue.]
+
+\appendix
+\section{Refereeing a disagreement with a third instrument}\label{app:referee}
+In an earlier analysis we compared the image cloud mask (I) and the MODIS cloud mask (M) with an independent lidar (CALIPSO, L) along its track, asking whether the scene-level disagreement between I and M that persists across the two overpasses is the error of one instrument. After controlling the track cloud amounts, the persistent disagreement correlated with the departures of both I and M from the lidar (Terra: rank partial correlations \refTerraBeforeI{} and \refTerraBeforeM; reading \refTerraBeforeRead), which we read as a definitional difference shared by both. On a track pixel, $|I - M| \le |I - L| + |M - L|$, so scenes where I and M disagree more must show more departure from L in at least one of them, and the original analysis could not separate attribution of error from the amount of disagreement. Holding the track's own I--M disagreement fixed removed the association (\refTerraAfterI{} and \refTerraAfterM; reading \refTerraAfterRead; $n = \refN$ box-days), and the earlier reading was withdrawn.
+
+\section{A structural instrument as a third arm}\label{app:kernel}
+The comparison was first designed to test a deterministic structural reader of images: 29 named coordinates computed without training on gap-free 256-pixel greyscale windows (tone distribution, texture contrast and homogeneity at two scales, void and island geometry, orientation and drainage-like structure), median over windows. On afternoon cloud change it gains \KA, \KB{} and \KC{} over the comparator, less than DINOv2, and adds \KoCEA, \KoCEB{} and \KoCEC{} beyond metrics and DINOv2 (not bounded). Its only bounded contribution beyond the embedding was on disagreement between cloud products in the new regions; against all 384 embedding dimensions read on the same windows it shrank to +0.004 and +0.001, so it largely reflects the 29-component reduction. With equal block sizes the structural reader accounts for 35--47\% of the embedding's variance, with leading out-of-fold canonical correlations of 0.91--0.94. Its coordinates are named and inspectable, but the embedding's leading components are not where the outcome signal lies (5 components give \PfiveA--\PfiveB{} of gain; Appendix~\ref{app:robust}), and the reader does not name the embedding's outcome-relevant extra prediction either (Section~\ref{sec:name}). In this domain the named measures that explain the embedding are cloud retrievals, not the structural reader.
+
+\section{Robustness and secondary analyses}\label{app:robust}
+Computed on the rows of Table~\ref{tab:main}; not frozen except the boosted-tree rows (frozen, without a reading). Gain of DINOv2 beyond comparator and image-mask metrics.
+
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & A & B & C \\
+\midrule
+5 components & \PfiveA & \PfiveB & \PfiveC \\
+10 components & \PtenA & \PtenB & \PtenC \\
+29 components (as reported) & \PtwentynineA & \PtwentynineB & \PtwentynineC \\
+64 components & \PsixtyfourA & \PsixtyfourB & \PsixtyfourC \\
+128 components & \PonetwentyeightA & \PonetwentyeightB & \PonetwentyeightC \\
+all 384 dimensions & \PallA & \PallB & \PallC \\
+29 components, tile mean & \PmeanA & \PmeanB & \PmeanC \\
+\midrule
+held-out years with positive gain & \yrsPosA{} of \yrsNA & \yrsPosB{} of \yrsNB & \yrsPosC{} of \yrsNC \\
+range over held-out years & \yrMinA{} to \yrMaxA & \yrMinB{} to \yrMaxB & \yrMinC{} to \yrMaxC \\
+region 1 / 4 & \regOneA & \regOneB & \regFourC \\
+region 2 / 5 & \regTwoA & \regTwoB & \regFiveC \\
+region 3 / 6 & \regThreeA & \regThreeB & \regSixC \\
+\midrule
+boosted trees, beyond metrics and Level-3 CP & \hgbA & \hgbB & \hgbC \\
+\quad noise floor (largest of 5) & \hgbNoiseA & \hgbNoiseB & \hgbNoiseC \\
+\bottomrule
+\end{tabular}
+\end{center}
+Per-year and per-region values are the gain within each subset of the pooled out-of-fold predictions. Boosted trees: 300 iterations, learning rate 0.05, 15 leaves, at least 40 rows per leaf, predictions averaged over three seeds; the gain exceeds the noise floor only in sample C.
+
+\section{Protocols}\label{app:protocols}
+\input{protocols.tex}
+Readings named in advance: second model (\ReadSeven); cloud properties decoded (\ReadOne) and Level-3 (\ReadEight); viewing geometry (\ReadTen); near nadir (\ReadTenb); MODIS-field metrics (\ReadEleven); shallow scenes (\ReadTwelve); cover splines (\ReadThirteen); all controls, primary (\ReadFourteen); albedo with geometry (\ReadFifteen); naming the extra prediction (\ReadNameOne, \ReadNameTwo). The headline gain beyond the image-mask metrics was computed in the frozen head-to-head run as a reported gain; that protocol's named readings concerned the structural instrument.
+
+In the frozen run of the last protocol, every arm containing the cover splines produced bootstrap intervals of order $10^{1}$ to $10^{7}$ in two samples: knots fixed on $[0,1]$ left near-constant basis columns (morning cover never falls below about 0.2), which exploded under standardisation. A declared amendment moved the knots to outcome-free percentiles and dropped near-constant columns, checked on noise outcomes before the run; only the two readings containing splines were re-run. Aqua's MYD08\_D3 angles could not be retrieved: the subsetting service's variable names for them do not match the file contents, and it returned files without them. Entry numbers refer to the laboratory book released with the code.
+
+\section{Comparator, geometry and high-cloud variables}\label{app:vars}
+Image: cloud cover from the image mask, grey-level mean, standard deviation and 10th, 25th, 50th, 75th and 90th percentiles, cloud brightness, swath-gap fraction and position. MODIS: morning cloud fraction over the common area, common-area fraction, Aqua swath-gap fraction and position. Calendar: day-of-year sine and cosine, region-season indicators. ERA5: 10\,m and 100\,m wind components and speeds, shear, 10\,m speed variability, 10\,m direction sine and cosine. MERRA-2: SST, EIS, LTS, EIS variability, 700\,hPa relative and specific humidity, 700 and 500\,hPa vertical velocity, total column water vapour, 2\,m air minus sea-surface temperature, 2\,m relative and specific humidity, SST advection, boundary-layer top, 850\,hPa temperature. Geometry: region $\times$ 16-day phase indicators (48), Terra box-mean view zenith, sun zenith, cosine and sine of relative azimuth, glint angle, view-zenith standard deviation. High cloud: share of cloud tops above 3\,km and 5\,km, Terra and Aqua ice retrieval fraction.
+
+\section{Labeller agreement}\label{app:labellers}
+On scenes with at least three labellers, the same embedding predicts mean pairwise box overlap between labellers (gain \PtwoE{} on the comparator of an earlier stage). The endpoint's repeatability between the Terra and Aqua images of the same day is only 0.23--0.28, which limits what any predictor can achieve, so this gain is a sizeable share of the predictable part.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+\clearpage
+\begin{figure}[p]
+\centering\includegraphics[width=\linewidth]{fig/fig1_regions.pdf}
+\caption{Top: regions 1--3 (solid, samples A and B) and 4--6 (dashed, sample C). Bottom: one box-day (region 1, 25 February 2007) seen by Terra and by Aqua about three hours later. Black: no data between swaths. Imagery: NASA GIBS.}
+\label{fig:regions}
+\end{figure}
+\begin{figure}[p]
+\centering\includegraphics[width=\linewidth]{fig/fig2_main.pdf}
+\caption{(a) Out-of-sample $\Rsq$ gain over the comparator of the 13 image-mask organization metrics and of the DINOv2 embedding. (b) Gain of each embedding beyond the comparator and the metrics. Lines: 95\% year-bootstrap intervals.}
+\label{fig:main}
+\end{figure}
+\begin{figure}[p]
+\centering\includegraphics[width=0.85\linewidth]{fig/fig3_microphysics.pdf}
+\caption{DINOv2 gain beyond the comparator and image-mask metrics, alone and with each control added: viewing geometry, the metrics computed on the MODIS cloud field, splines of morning cover, Level-3 cloud optical and cloud-top properties, and all of these with high-cloud measures.}
+\label{fig:controls}
+\end{figure}
+\begin{figure}[p]
+\centering\includegraphics[width=0.75\linewidth]{fig/fig4_describe.pdf}
+\caption{Spearman correlation of the embedding's extra out-of-fold prediction with morning variables; variables shown where they are among the 15 largest in at least one sample. Descriptive, not tested.}
+\label{fig:describe}
+\end{figure}
+\end{document}

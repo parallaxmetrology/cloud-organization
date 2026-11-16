@@ -1,0 +1,33 @@
+2012 85 oof R2 0.318 max|err| 0.027
+2013 104 oof R2 0.238 max|err| 0.102
+2014 133 oof R2 -41.172 max|err| 1.179
+2015 135 oof R2 -0.028 max|err| 0.072
+2016 115 oof R2 0.290 max|err| 0.134
+2017 102 oof R2 0.307 max|err| 0.080
+2018 97 oof R2 0.444 max|err| 0.062
+2019 100 oof R2 0.392 max|err| 0.044
+2020 95 oof R2 0.294 max|err| 0.068
+2021 99 oof R2 0.184 max|err| 0.027
+worst row Region4_MAM_Aqua/Aqua_CorrectedReflectance20140502_-150--129_12-26.jpeg y 0.0 pred 1.1792857140736361
+rs_Region4_MAM    1.000000e+12
+gap_frac          1.058811e+01
+fM                4.819076e+00
+fV_var            3.349600e+00
+frac              2.230015e+00
+fM_var            2.050939e+00
+fMxfV             1.657318e+00
+fV                1.366723e+00
+Name: 87, dtype: float64
+columns constant within a year / all-NaN: ['rs_Region1_DJF', 'rs_Region1_MAM', 'rs_Region2_DJF', 'rs_Region3_DJF', 'rs_Region3_SON']
+alpha chosen (2014 fold): 0.005298316906283708
+fixed alpha 1 comparator R2 0.095
+fixed alpha 10 comparator R2 0.286
+fixed alpha 100 comparator R2 0.234
+fixed alpha 1000 comparator R2 0.124
+2014 columns far outside the training range: []
+VM1_B without the pass: R2_C -0.167 dR2 -0.0083
+VM2_B without the pass: R2_C -0.213 dR2 0.0379
+VM1_A fixed alpha 10: R2_C 0.458 dR2 -0.0094 years with positive gain 4 of 10
+VM2_A fixed alpha 10: R2_C 0.460 dR2 -0.0115 years with positive gain 2 of 10
+VM1_B fixed alpha 10: R2_C 0.286 dR2 -0.0148 years with positive gain 2 of 10
+VM2_B fixed alpha 10: R2_C 0.272 dR2 -0.0008 years with positive gain 6 of 10

@@ -1,0 +1,12 @@
+resid_all {'rho_I': -0.003, 'rho_M': -0.016, 'diff': -0.013, 'prho_I': 0.065, 'prho_M': 0.069, 'pdiff': 0.005} pCI M [0.046, 0.093] pCI I [0.039, 0.098] pdiff [-0.029, 0.035] -> BOTH
+resid_low {'rho_I': -0.003, 'rho_M': -0.017, 'diff': -0.014, 'prho_I': 0.065, 'prho_M': 0.057, 'pdiff': -0.008} pCI M [0.038, 0.076] pCI I [0.037, 0.1] pdiff [-0.036, 0.018] -> BOTH
+resid_cad70 {'rho_I': -0.01, 'rho_M': -0.028, 'diff': -0.018, 'prho_I': 0.057, 'prho_M': 0.051, 'pdiff': -0.006} pCI M [0.027, 0.073] pCI I [0.031, 0.088] pdiff [-0.036, 0.02] -> BOTH
+resid_a_all {'rho_I': -0.012, 'rho_M': -0.046, 'diff': -0.035, 'prho_I': 0.031, 'prho_M': -0.01, 'pdiff': -0.041} pCI M [-0.047, 0.025] pCI I [0.004, 0.062] pdiff [-0.079, -0.003] -> IMAGE_SIDE
+resid_a_low {'rho_I': 0.008, 'rho_M': -0.016, 'diff': -0.024, 'prho_I': 0.035, 'prho_M': -0.006, 'pdiff': -0.041} pCI M [-0.04, 0.03] pCI I [0.007, 0.066] pdiff [-0.076, -0.008] -> IMAGE_SIDE
+resid_a_cad70 {'rho_I': -0.026, 'rho_M': -0.06, 'diff': -0.034, 'prho_I': 0.015, 'prho_M': -0.028, 'pdiff': -0.043} pCI M [-0.06, 0.005] pCI I [-0.011, 0.047] pdiff [-0.078, -0.008] -> NEITHER
+side all {'n': 4947, 'L_in_FP': 0.633, 'L_in_FN': 0.316, 'nFP': 38208, 'nFN': 302919, 'L': 0.432, 'I': 0.498, 'M': 0.61, 'E_I': 0.178, 'E_M': 0.24, 'S_I': 0.066, 'S_M': 0.178}
+side high {'n': 563, 'L_in_FP': 0.627, 'L_in_FN': 0.354, 'nFP': 5270, 'nFN': 37386, 'L': 0.433, 'I': 0.485, 'M': 0.601, 'E_I': 0.178, 'E_M': 0.238, 'S_I': 0.052, 'S_M': 0.169}
+side low {'n': 543, 'L_in_FP': 0.637, 'L_in_FN': 0.253, 'nFP': 3777, 'nFN': 33749, 'L': 0.404, 'I': 0.496, 'M': 0.61, 'E_I': 0.189, 'E_M': 0.262, 'S_I': 0.092, 'S_M': 0.206}
+region Region4 1621 {'rho_I': -0.048, 'rho_M': -0.098, 'diff': -0.05, 'prho_I': -0.011, 'prho_M': -0.017, 'pdiff': -0.006} NEITHER
+region Region5 1682 {'rho_I': 0.015, 'rho_M': 0.034, 'diff': 0.019, 'prho_I': 0.116, 'prho_M': 0.128, 'pdiff': 0.013} BOTH
+region Region6 1644 {'rho_I': 0.028, 'rho_M': 0.019, 'diff': -0.008, 'prho_I': 0.098, 'prho_M': 0.105, 'pdiff': 0.007} BOTH

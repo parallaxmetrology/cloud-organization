@@ -1,0 +1,61 @@
+{
+ "n_wind_missing": 0,
+ "W1": {
+  "n": 4663,
+  "years": 11,
+  "R2_A": 0.34118214910213673,
+  "R2_B": 0.39378713126659004,
+  "R2_kernel": 0.2865376094331462,
+  "R2_A+kernel": 0.43544443985320147,
+  "R2_B+kernel": 0.4551730135925899,
+  "dR2_ridge": 0.06138588232599984,
+  "dR2_ridge_ci95": [
+   0.007052654508022968,
+   0.12170235933239273
+  ],
+  "dR2_A+kernel_vs_B": 0.04165730858661143,
+  "decision": "SCOPED_CONTRIBUTION_DEMONSTRATED",
+  "null_dR2_q95": -0.0012813774505820443,
+  "null_dR2_mean": -0.004271352619005336,
+  "real_above_null_frac": 1.0,
+  "HGB_R2_B": 0.474099210920206,
+  "HGB_R2_B+kernel": 0.49271760551588084,
+  "HGB_dR2": 0.018618394595674825,
+  "HGB_dR2_ci95": [
+   -0.0028403248873943047,
+   0.039899865064066974
+  ],
+  "dR2_by_region_season": {
+   "Region1_DJF": 0.0618,
+   "Region1_MAM": 0.0223,
+   "Region2_DJF": 0.0843,
+   "Region3_DJF": 0.1609,
+   "Region3_SON": 0.0036
+  },
+  "fraction_of_original_gain_retained": 0.8544292922997602
+ },
+ "R2_B_noW": 0.3691801755051174,
+ "R2_W_only": 0.07108713024029556,
+ "drop_one_over_BW": {
+  "k_theta": 0.0019921370142644834,
+  "k_gap_theta": 0.002518619680868306,
+  "k_g4_oent": 0.007321925029721177
+ },
+ "spearman_with_wind": {
+  "k_theta": {
+   "speed10": 0.254,
+   "shear": 0.239,
+   "speed100": 0.252
+  },
+  "k_gap_theta": {
+   "speed10": 0.15,
+   "shear": 0.142,
+   "speed100": 0.149
+  },
+  "spec_aniso": {
+   "speed10": -0.07,
+   "shear": -0.064,
+   "speed100": -0.069
+  }
+ }
+}

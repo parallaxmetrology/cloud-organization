@@ -1,0 +1,4 @@
+jobs 5377
+error
+NaN           4947
+few pixels     430

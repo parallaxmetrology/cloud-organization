@@ -1,0 +1,35 @@
+{
+ "status": "FROZEN on Russell go-ahead 2026-11-01, hashed in PROTOCOL_AQ.sha256 after a noise-outcome dry run (out/s53_aq_dry.json) once all Aqua window readings exist",
+ "protocol": "AQ: confirmation of the quiet-coordinate nominations (entry 14) on Aqua passes",
+ "declared": "Before any statistic relating any kernel reading or window spread to cancelling disagreement on Aqua passes. Known at declaration: entries 1-14, including the s50 sweep (discovery: SFFG Terra 2007-2017) and its s51 sign replication on Terra passes of the untouched years and new regions. Exposure of the Aqua passes: their total image-vs-MODIS disagreement (D_inst) entered the pooled SK1 test (29-coordinate block, all passes, entry 11); cancelling disagreement (2 min(FP, FN)) has never been computed for Aqua; none of the nominated features, spreads or regimes has been examined on Aqua. Independence: Aqua images are a separate capture about 3 hours after Terra by the second MODIS instrument, against the Aqua MODIS cloud product; they share days and regions with the Terra passes, so weather is shared and this is a partly independent bearing (new instrument, time of day and scene geometry; same days).",
+ "units": "Aqua passes of the SK1 sets (orig SFFG 2007-2017, r1 untouched years 2003-2006 and 2018-2021, n1 new regions 2007-2017), common area >= 0.5, n_windows >= 4.",
+ "outcome": "D_cancel = 2 * min(FP, FN), image cloud mask (2 x 2 block mean) vs MODIS Aqua cloud fraction on the common area (as SK2 for Terra).",
+ "comparator": "Cs = sample B + cimg, cfm, cimg*cfm, cimg(1-cimg), cfm(1-cfm), MODIS common fraction, Aqua glint-area fractions < 25 and < 40 deg; plus the 29 window-median kernel coordinates (Cs + 29).",
+ "nominated": {
+  "added_block_AQ1": "16 columns: window medians of the 6 nominated coordinates outside the 29 (k_g1_centroid_turn_mean, k_g3_unsigned_turn_variance, k_gap_rv, k_rc_dr, k_sdi, k_tex_contrast_fine) and the 10 nominated across-window IQRs (sp_k_delta_y, sp_k_edge_density, sp_k_gap_rv, sp_k_mu, sp_k_rc_dr, sp_k_rc_drc, sp_k_sdi, sp_k_tex_energy_fine, sp_k_tonal_mid, sp_k_x_p). Spreads computed from s38-style per-window readings (W = 256, up to 16 windows).",
+  "pairs_AQ2": "the 69 (feature, cell) pairs of out/s51_replicate.csv present in both replication samples, each with its discovery sign; cells: cover_high, cover_mid (image-cover terciles within sample), glint_low (glint-area tercile within sample), season_DJF, all."
+ },
+ "tests": {
+  "AQ1": "Gain on D_cancel from the 16-column block over Cs + 29, per sample (primary).",
+  "AQ2": "Per sample, share of the 69 pairs whose Spearman with the residual (outcome minus ridge penalty 10, leave one year out, on Cs + 29) has the discovery sign. Passes if the share is >= 0.75 and above the 99th percentile of the same share with the residual shuffled within year (200 draws) (primary).",
+  "AQ3": "Reported: AQ1 gain (ridge) within the declared regime (image-cover top tercile or glint-area bottom tercile) and outside it.",
+  "AQ4": "Reported: gain from the 6 dropped-coordinate medians and their 6 spreads alone (12 columns) over Cs + 29."
+ },
+ "machinery": "Leave one year out; ridge (s11, GCV penalty) and boosting (s11) co-primary; if the ridge comparator R2 is negative in a sample, ridge with fixed penalty 10 replaces GCV ridge for that sample (declared rule, motivated by the entry-13 failure). Refit year bootstrap (ridge 500, boosting 200); a test passes if, for either model, point gain > 0 and the 1.25th percentile > 0. Conditional permutation (ridge, 200) reported. Boosting point gains read through bounds only.",
+ "readings_declared_in_advance": {
+  "QUIET_COORDINATES_CONFIRMED (replicated)": "AQ1 and AQ2 pass in all three samples",
+  "QUIET_COORDINATES_CONFIRMED": "AQ1 and AQ2 pass in at least two samples",
+  "DIRECTION_CONFIRMED_ONLY": "AQ2 passes in at least two samples; AQ1 in fewer than two",
+  "NOT_CONFIRMED_IN_TESTED_SCOPE": "otherwise; operating window: the Terra pattern does not carry to the afternoon instrument and capture"
+ },
+ "use_readout": "Per sample: share of the 10% of passes flagged by Cs + 29 and by Cs + 29 + block (boosting, out of fold) in the true top 10% of D_cancel; within the declared regime as well.",
+ "seeds": "numpy default_rng(20261107) + fixed offsets",
+ "scripts": [
+  "scripts/s52_extract_aqua_windows.py (images only)",
+  "scripts/s53_aq.py (run; dry = noise outcome)",
+  "scripts/s36_seek.py, scripts/s50_sweep.py (unchanged helpers)"
+ ],
+ "outputs": [
+  "out/s53_aq.json"
+ ]
+}

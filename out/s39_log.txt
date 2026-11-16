@@ -1,0 +1,10 @@
+assembled {'n_orig': {'rows': 4659, 'years': 11}, 'n_r1': {'rows': 3554, 'years': 8}, 'n_n1': {'rows': 5978, 'years': 11}, 'n_labelled_terra': 3410} 73
+point SK2a_orig {'ridge': 0.0006, 'hgb': -0.0083} 93
+point SK2c_orig {'ridge': 0.0325, 'hgb': -0.01} 102
+point SK2a_r1 {'ridge': 0.0015, 'hgb': -0.0073} 115
+point SK2c_r1 {'ridge': 0.0137, 'hgb': 0.0} 121
+point SK2a_n1 {'ridge': 0.0014, 'hgb': -0.0026} 143
+point SK2c_n1 {'ridge': 0.0172, 'hgb': 0.0031} 154
+point SK2b_orig {'ridge': -0.0159, 'hgb': 0.0001} 168
+bootstrap done 2149
+READING NOT_FOUND_IN_TESTED_SCOPE 2318

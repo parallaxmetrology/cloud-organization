@@ -1,0 +1,14 @@
+{
+ "protocol": "declared-test-1 CERES addendum (C1)",
+ "declared": "2026-10-29 ~22:30, before any CERES value for an analysis date was read (one sample file, 2010-01-15, was opened to check variables and coverage)",
+ "question": "Does the kernel's Terra-time reading improve out-of-sample prediction of the CERES-measured afternoon change in TOA albedo (an instrument independent of the images) beyond conventional statistics, expert organization metrics and CERES-side morning state?",
+ "data": "CERES SSF1deg-Hour Edition4A, Terra-MODIS (C3880506126-LARC_CLOUD) and Aqua-MODIS (C3880505675-LARC_CLOUD): hourly 1-degree grids from each satellite's own CERES instrument. Variables: num_footprints, all_toa_alb, clr_toa_alb, cld_amount layer 5 (total) and layer 4 (low), sza_cent_footprint, estim_inversion_strength. Values outside valid_range set missing.",
+ "pass_value": "Per satellite, day and region box (same boxes as the images): per 1-degree cell, footprint-weighted mean over GMT hours with footprints and solar zenith < 80 degrees, within the alignment window below; then box mean over cells.",
+ "alignment": "Expected overpass GMT = local 10.5 h (Terra) / 13.5 h (Aqua) at the box centre longitude, on image date D shifted by an offset in {-1, 0, +1} days; hours within +-3 h. The offset is chosen per region and satellite as the one maximising Spearman correlation between the image cf_tile and CERES total cloud amount at that pass, on 2007 dates only (levels, never changes). Frozen once chosen and recorded in out/ceres_alignment.json.",
+ "outcomes": {"primary": "dAlb = albedo(Aqua) - albedo(Terra), box mean over cells observed by both passes", "secondary": ["dCFc = CERES-MODIS total cloud amount change (fraction) over common cells", "dLowc = low-layer (layer 4) cloud amount change", "agreement of image dCF with dCFc and dAlb (Spearman), reported as outcome validity"]},
+ "exclusions": "P1 analysis set as declared (4,663 pairs, 2007-2017); plus common CERES cells < 30% of box cells.",
+ "comparator": "B + P1x + C, with C = [alb_terra_common, clr_alb_terra_common, cfc_terra_common, low_terra_common, mu0_terra, mu0_aqua, d_mu0, ceres_common_frac] (CERES morning state and solar geometry; mu0 = mean cos solar zenith).",
+ "kernel": "the same 29 coordinates (out/s09_subset.json).",
+ "model_and_rule": "Unchanged from declared-test-1: ridge (RidgeCV logspace(-3,4,30)) leave-one-year-out over 2007-2017, 2,000 year-bootstrap, 200 within-year kernel permutations, HGB secondary; dR2 >= 0.02 with lower 95% bound > 0 -> SCOPED_CONTRIBUTION_DEMONSTRATED; lower bound > 0 and dR2 < 0.02 -> DETECTABLE_BELOW_WORTHWHILE; else NOT_SUPPORTED_IN_TESTED_SCOPE.",
+ "also_reported": ["same with ERA5 wind (W1 features) and CERES EIS at Terra time added to the comparator", "secondary outcomes dCFc and dLowc under the same rule", "R1 untouched years (2003-2006, 2018-2021): the same CERES test within those years, once R1 images are extracted"]
+}

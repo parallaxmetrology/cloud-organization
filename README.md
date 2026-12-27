@@ -8,6 +8,8 @@ Code, frozen protocols, results and the full working record for the preprint
   [parallaxmetrology.com](https://parallaxmetrology.com/Cloud_Organization_PAPER.html)); LaTeX source in [`paper/`](paper/).
 - **Lab book:** [`LABBOOK.html`](LABBOOK.html). Every analysis in order, entries 1 to 41, including withdrawn readings and dead ends.
 
+[Follow two cloud scenes for three hours](https://parallaxmetrology.com/trade-wind-clouds.html) and see what the satellite image adds beyond conventional measurements.
+
 ## The question
 
 Mesoscale organization of trade-wind clouds is usually quantified with hand-designed metrics (Iorg, SCAI, COP and
@@ -73,9 +75,10 @@ Gains are in out-of-sample R². "Bounded" means the point estimate and the 2.5% 
   a token from `secrets/earthdata_token.txt`, which you supply.
 - **Crowd labels** of Rasp et al. (2020) are not redistributed; obtain them from the original authors' release.
 - **Large derived tables and embeddings** (`out/*.csv`, `out/*.npz`, about 1.8 GB) are not in this repository. Because
-  of this, 26 entries in the `.sha256` lists point to files that are absent here; the 75 entries for files that are
-  present verify, apart from three scripts (`scene.py`, `s35_audit.py`, `s105_emb3_test.py`) that were changed after
-  their first protocol under recorded amendments.
+  of this, 26 of the 104 entries in the top-level checksum lists refer to files omitted here.
+  Of the 78 remaining entries, 75 match directly. Three record earlier script versions. For the current
+  `scene.py` and `s35_audit.py`, see [the amendments](PROTOCOL_AMENDMENTS.md). For `s105_emb3_test.py`,
+  see [the amended list](PROTOCOL_EMB3_A1.sha256).
 - **The structural reader** used in entries 1 to 34 (`vendor/kernel_1.0.0` in the working project) is not included
   here. Its coordinates derive from the Structural Topology Kernel, published at
   [parallaxmetrology/structural-topology-kernel](https://github.com/parallaxmetrology/structural-topology-kernel).
